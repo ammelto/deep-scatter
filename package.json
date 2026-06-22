@@ -1,0 +1,48 @@
+{
+  "name": "paradigm",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit && tsc -p e2e/tsconfig.json",
+    "lint": "eslint .",
+    "lint:fix": "node tools/ci/lint-inventory.mjs --fix",
+    "lint:enforce": "node tools/ci/lint-inventory.mjs --enforce",
+    "format": "prettier --write .",
+    "test:e2e": "playwright test -c e2e/playwright.config.ts",
+    "test:py": "uv run --project service pytest e2e/invariants/py"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "jotai": "^2.20.1",
+    "miniplex": "^2.0.0",
+    "miniplex-react": "^2.0.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "three": "^0.184.0",
+    "three-globe": "^2.45.2"
+  },
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.4.1",
+    "@eslint/js": "^9.20.0",
+    "@playwright/test": "^1.50.0",
+    "@types/bun": "^1.3.14",
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.184.1",
+    "@vitejs/plugin-react": "^6.0.2",
+    "eslint": "^9.20.0",
+    "eslint-plugin-playwright": "^2.2.0",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "prettier": "^3.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.24.0",
+    "vite": "^8.0.16"
+  }
+}

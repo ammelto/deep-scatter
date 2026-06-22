@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+out
+playwright-report
+test-results
+bun.lock
+service/uv.lock
+e2e/invariants/py
+e2e/fixtures/*.golden.json
+_sample_data
+.claude

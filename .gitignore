@@ -1,0 +1,43 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+
+# logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env.*
+.env
+!.env.example
+
+# build artifacts
+*.tsbuildinfo
+
+# test artifacts
+playwright-report
+test-results
+
+# python
+.venv
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# claude
+.claude/settings.local.json
