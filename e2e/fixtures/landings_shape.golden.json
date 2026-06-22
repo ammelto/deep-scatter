@@ -1,0 +1,12 @@
+{
+  "keys": [
+    "id",
+    "name",
+    "lat",
+    "lng",
+    "mass",
+    "recclass",
+    "fall",
+    "year"
+  ]
+}
