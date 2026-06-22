@@ -1,0 +1,40 @@
+[project]
+name = "paradigm-service"
+version = "0.1.0"
+description = "Python middleware that fetches NASA meteorite landing data and serves globe-ready locations."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "sqlalchemy[asyncio]>=2.0",
+    "asyncpg>=0.29",
+    "boto3>=1.34",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "aiosqlite>=0.20",
+    "ruff>=0.6",
+]
+
+[tool.uvicorn]
+# Defaults documented for reference; see README for the run command.
+
+# NOTE: pytest config now lives in e2e/invariants/py/pytest.ini, the federated
+# home for the backend invariant suite. Run it from the repo root with:
+#   uv run --project service pytest e2e/invariants/py
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+# Sensible defaults: pyflakes (F), pycodestyle (E/W), isort (I), bugbear (B),
+# pyupgrade (UP). Expand as the service grows.
+select = ["E", "W", "F", "I", "B", "UP"]

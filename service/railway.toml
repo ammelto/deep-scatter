@@ -1,0 +1,12 @@
+# Railway config for the BACKEND service (`service`).
+# Set this service's Root Directory to "/service" in the Railway dashboard so it
+# picks up this file and builds service/Dockerfile. Keep it PRIVATE (no public
+# domain). See DEPLOY.md for env vars.
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/healthz"
+restartPolicyType = "on_failure"
