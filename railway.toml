@@ -1,0 +1,11 @@
+# Railway config for the FRONTEND service (`web`).
+# Set this service's Root Directory to "/" in the Railway dashboard so it picks
+# up this file and builds the root Dockerfile. See DEPLOY.md for env vars.
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/healthz"
+restartPolicyType = "on_failure"

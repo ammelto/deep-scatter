@@ -1,0 +1,163 @@
+# Local mirror of the production topology: two containers, one process each —
+# the Python backend (`service`) and the frontend. NOT the deploy artifact;
+# Railway builds each service straight from its Dockerfile (see DEPLOY.md).
+#
+#   dev  — hot-reloading Vite server + backend.
+#          docker compose up dev            → http://localhost:5173
+#
+#   web  — production build served by Bun (server.ts) + backend, the way Railway
+#          runs it: the browser hits one origin and Bun proxies /api to `service`.
+#          docker compose --profile prod up --build web   → http://localhost:3000
+#
+# `service` is backed by Postgres + MinIO (S3) for the terrain-tile cache — the
+# same shape as prod (Railway Postgres + Railway-hosted MinIO). The Postgres/MinIO
+# creds here are local-only throwaways; only STADIA_KEY is a real secret and is
+# read from the environment (put it in `.env` — see `.env.example`).
+#
+# The frontend exposes /debug_ingest for agentic debugging.
+
+services:
+  # The Python backend. No profile, so it starts as a dependency of either
+  # frontend. Not published to the host in prod — reached only over the compose
+  # network at http://service:8000, mirroring Railway's private network.
+  service:
+    build:
+      context: ./service
+    expose:
+      - "8000"
+    ports:
+      # Convenience for hitting the API directly during local dev.
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      # Docker Desktop disables IPv6 in containers, so the prod-default `::` bind
+      # is unreachable locally (healthcheck + frontend proxy both fail). Bind IPv4
+      # here; Railway leaves this unset and keeps the IPv6-only `::` default.
+      UVICORN_HOST: "0.0.0.0"
+      # Tile cache: Postgres metadata + MinIO/S3 objects. Mirrors the prod env vars
+      # the service reads (see config.py). Creds match the postgres/minio services.
+      DATABASE_URL: postgresql://paradigm:paradigm@postgres:5432/paradigm
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_ACCESS_KEY: paradigm
+      S3_SECRET_KEY: paradigmsecret
+      S3_BUCKET: paradigm-tiles
+      S3_REGION: us-east-1
+      # Real secret — supplied from the environment (.env / shell), never committed.
+      STADIA_KEY: ${STADIA_KEY:-}
+    # Override the image's 30s-interval healthcheck (kept for prod) with a fast
+    # probe: Docker fires the FIRST check only after one full interval, so a 30s
+    # interval makes `dev`/`web` block ~30s on `service_healthy` with no output —
+    # which looks like a hang. (Docker 24 here predates HEALTHCHECK --start-interval.)
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,os,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:'+os.environ.get('PORT','8000')+'/healthz').status==200 else 1)",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      # Wait until the bucket exists so the first tile request can be stored.
+      createbuckets:
+        condition: service_completed_successfully
+    init: true
+    restart: unless-stopped
+
+  # Postgres for the cache metadata (cached_assets / impact_sites / site_assets).
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: paradigm
+      POSTGRES_PASSWORD: paradigm
+      POSTGRES_DB: paradigm
+    # Not published to the host (avoids clashing with a local Postgres on 5432);
+    # `service` reaches it over the compose network. Add a `ports` mapping to a
+    # free host port if you want to inspect it directly.
+    volumes:
+      - paradigm_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paradigm -d paradigm"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  # MinIO: S3-compatible object store for the cached tile bytes. Same API as the
+  # Railway-hosted MinIO in prod, so app code is identical across environments.
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: paradigm
+      MINIO_ROOT_PASSWORD: paradigmsecret
+    ports:
+      - "9000:9000" # S3 API
+      - "9001:9001" # web console
+    volumes:
+      - paradigm_minio:/data
+    restart: unless-stopped
+
+  # One-shot: wait for MinIO to accept connections, then create the bucket. Gating
+  # `service` on this (service_completed_successfully) avoids a MinIO healthcheck
+  # and guarantees the bucket exists before the first tile is cached.
+  createbuckets:
+    image: minio/mc
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 paradigm paradigmsecret; do
+        echo 'waiting for minio...'; sleep 1;
+      done;
+      mc mb --ignore-existing local/paradigm-tiles;
+      "
+
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "5173:5173"
+    volumes:
+      # Bind-mount the source for live edits, but keep the image's
+      # linux-built node_modules (anonymous volume shadows the host's).
+      - .:/app
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+      # Vite dev-proxy target for /api (see vite.config.ts).
+      PARADIGM_SERVICE: http://service:8000
+    depends_on:
+      service:
+        condition: service_healthy
+    init: true
+
+  web:
+    profiles: ["prod"]
+    build:
+      context: .
+      target: production
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      # Bun /api reverse-proxy target (see server.ts).
+      SERVICE_URL: http://service:8000
+    depends_on:
+      service:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+
+volumes:
+  paradigm_pgdata:
+  paradigm_minio:
