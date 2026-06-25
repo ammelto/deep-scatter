@@ -2,7 +2,6 @@ import { registerSystem } from "../core";
 import { globeConfigSystem } from "./globeConfigSystem";
 import { controlsZoomSystem } from "./controlsZoomSystem";
 import { cameraFlySystem } from "./cameraFlySystem";
-import { rotationSystem } from "./rotationSystem";
 import { tileEngineSystem } from "./tileEngineSystem";
 
 export { runSystems, registerSystem, type System } from "../core";
@@ -17,9 +16,8 @@ export function bootstrapSystems(): void {
   if (booted) return;
   booted = true;
 
-  registerSystem(globeConfigSystem); // jotai → component data + globe config
+  registerSystem(globeConfigSystem); // jotai → globe config
   registerSystem(controlsZoomSystem); // camera altitude → drag-orbit speed
   registerSystem(cameraFlySystem); // fly-to target → camera transform
-  registerSystem(rotationSystem); // component data → globe transform
   registerSystem(tileEngineSystem); // final camera/globe POV → tile loading
 }

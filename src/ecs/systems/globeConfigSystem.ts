@@ -1,12 +1,7 @@
 import { world } from "../core";
-import { globe, spin } from "../components";
+import { globe } from "../components";
 import { store } from "../../state/store";
-import {
-  atmosphereAtom,
-  autoRotateAtom,
-  rotateSpeedAtom,
-  tilesEnabledAtom,
-} from "../../state/atoms";
+import { atmosphereAtom, tilesEnabledAtom } from "../../state/atoms";
 import { hybridTiles } from "../../scene/tileSources";
 
 /**
@@ -20,20 +15,15 @@ interface TileEngineToggle {
 }
 
 /**
- * The jotai → ECS bridge. Matches every entity composed of *both* a `globe` and
- * a `spin` component, then writes UI configuration onto them. three-globe is
- * powered by Kapsule, which diffs config props internally, so calling setters
- * every frame is cheap.
+ * The jotai → ECS bridge. Matches every entity composed of a `globe` component,
+ * then writes UI configuration onto it. three-globe is powered by Kapsule, which
+ * diffs config props internally, so calling setters every frame is cheap.
  */
 export function globeConfigSystem(): void {
-  const autoRotate = store.get(autoRotateAtom);
-  const rotateSpeed = store.get(rotateSpeedAtom);
   const atmosphere = store.get(atmosphereAtom);
   const tilesEnabled = store.get(tilesEnabledAtom);
 
-  for (const [, globeData, spinData] of world.view(globe, spin)) {
-    // Drive the data component that rotationSystem consumes.
-    spinData.speed = autoRotate ? rotateSpeed : 0;
+  for (const [, globeData] of world.view(globe)) {
     // Drive three-globe configuration directly.
     globeData.object.showAtmosphere(atmosphere);
     // Enable/clear the tile engine. Passing null tears the tiles down, leaving

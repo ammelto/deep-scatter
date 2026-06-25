@@ -4,13 +4,14 @@ import type ThreeGlobe from "three-globe";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useAtomValue, useSetAtom } from "jotai";
 import {
-  autoRotateAtom,
-  flyTargetAtom,
+  flySceneAtom,
+  hasStrewnfieldAtom,
   hoveredLandingAtom,
   landingsAtom,
   showPointsAtom,
 } from "../state/atoms";
-import { setActiveTileSite } from "./tileSources";
+import { flyToLanding } from "./flyTo";
+import { pickInstance } from "./pickInstance";
 
 // Sit the discs a hair above the surface so they lie *on* the map without
 // z-fighting the tile/globe mesh (polygonOffset on the material does the rest).
@@ -29,12 +30,24 @@ const SIZE_REF_DISTANCE = 350; // camera distance at the initial view (see Scene
 const MIN_DISC_RADIUS = 0.008;
 const MAX_DISC_RADIUS = 3.3;
 
+// Floor for the *on-screen* pick radius, in CSS pixels. The drawn disc shrinks to a
+// pinpoint on approach and foreshortens to a sliver at a grazing camera angle, which
+// would leave it almost unclickable; a screen-space floor keeps every marker a
+// comfortable click target at any zoom or angle. Kept well under the e2e off-marker
+// probe distance so a cursor clear of a marker still selects nothing (no desync).
+const MIN_PICK_RADIUS_PX = 12;
+
 // Scratch reused each frame; LandingPoints is a singleton so this is safe.
 const _center = new THREE.Vector3();
 // +Z is the face normal of a CircleGeometry; we rotate it onto each surface normal.
 const _faceNormal = new THREE.Vector3(0, 0, 1);
 
-/** A soft round sprite so markers read as discs with a feathered edge. */
+/**
+ * A white dot ringed by a stark black border, so a marker stays legible at any
+ * zoom and over any terrain (a feathered tint used to wash out against bright
+ * deserts and ice). The material draws the texture unmodified (`color: #fff`), so
+ * the white core stays white and the black ring stays black.
+ */
 function makeCircleTexture(): THREE.Texture {
   const size = 64;
   const canvas = document.createElement("canvas");
@@ -44,9 +57,12 @@ function makeCircleTexture(): THREE.Texture {
     throw new Error("2d canvas context unavailable");
   }
   const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  gradient.addColorStop(0, "rgba(255,255,255,1)");
-  gradient.addColorStop(0.45, "rgba(255,255,255,0.85)");
-  gradient.addColorStop(1, "rgba(255,255,255,0)");
+  // White core, a sharp step to an opaque black ring, then a feathered alpha edge.
+  gradient.addColorStop(0.0, "rgba(255,255,255,1)");
+  gradient.addColorStop(0.4, "rgba(255,255,255,1)");
+  gradient.addColorStop(0.42, "rgba(0,0,0,1)");
+  gradient.addColorStop(0.78, "rgba(0,0,0,1)");
+  gradient.addColorStop(1.0, "rgba(0,0,0,0)");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, size, size);
   const texture = new THREE.CanvasTexture(canvas);
@@ -72,12 +88,13 @@ function makeCircleTexture(): THREE.Texture {
 export function LandingPoints({ globe }: { globe: ThreeGlobe }) {
   const landings = useAtomValue(landingsAtom);
   const show = useAtomValue(showPointsAtom);
+  const onlyStrewnfield = useAtomValue(hasStrewnfieldAtom);
   const hovered = useAtomValue(hoveredLandingAtom);
   const setHovered = useSetAtom(hoveredLandingAtom);
-  const setFlyTarget = useSetAtom(flyTargetAtom);
-  const setAutoRotate = useSetAtom(autoRotateAtom);
+  const setFlyScene = useSetAtom(flySceneAtom);
 
   const camera = useThree((s) => s.camera);
+  const size = useThree((s) => s.size);
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const markerRef = useRef<THREE.Mesh>(null);
 
@@ -93,7 +110,8 @@ export function LandingPoints({ globe }: { globe: ThreeGlobe }) {
   const material = useMemo(() => {
     const m = new THREE.MeshBasicMaterial({
       map: sprite,
-      color: "#ff9f45",
+      // Draw the sprite as-authored (white dot + black ring); see makeCircleTexture.
+      color: "#ffffff",
       transparent: true,
       depthWrite: false,
       side: THREE.DoubleSide,
@@ -116,8 +134,18 @@ export function LandingPoints({ globe }: { globe: ThreeGlobe }) {
     return m;
   }, [sprite, uScale]);
 
+  // The subset actually drawn/picked. With the "has strewnfield" filter on, only
+  // mapped falls remain; otherwise it's every landing. Everything below indexes
+  // `visible` (not `landings`) so hover/click stay aligned with what's rendered.
+  const visible = useMemo(
+    () => (onlyStrewnfield ? landings.filter((l) => l.has_strewnfield) : landings),
+    [landings, onlyStrewnfield],
+  );
+
   // Place every instance: position on the surface, rotated so the disc lies flat
-  // against it. Rebuilt only when the landings change.
+  // against it. Rebuilt when the visible landings change *or* the layer toggles on
+  // — the mesh unmounts while hidden (`show` is false), so a fresh mount must
+  // repopulate its instance matrices, which `visible`/`globe` alone wouldn't trigger.
   useLayoutEffect(() => {
     const mesh = meshRef.current;
     if (!mesh) return;
@@ -125,18 +153,18 @@ export function LandingPoints({ globe }: { globe: ThreeGlobe }) {
     const position = new THREE.Vector3();
     const quaternion = new THREE.Quaternion();
     const unitScale = new THREE.Vector3(1, 1, 1);
-    for (let i = 0; i < landings.length; i++) {
-      const { x, y, z } = globe.getCoords(landings[i].lat, landings[i].lng, MARKER_ALTITUDE);
+    for (let i = 0; i < visible.length; i++) {
+      const { x, y, z } = globe.getCoords(visible[i].lat, visible[i].lng, MARKER_ALTITUDE);
       position.set(x, y, z);
       // The outward normal at a surface point is just its direction from centre.
       quaternion.setFromUnitVectors(_faceNormal, position.clone().normalize());
       matrix.compose(position, quaternion, unitScale);
       mesh.setMatrixAt(i, matrix);
     }
-    mesh.count = landings.length;
+    mesh.count = visible.length;
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
-  }, [landings, globe]);
+  }, [visible, globe, show]);
 
   // Local-space position of the hovered point, to anchor the highlight marker.
   const highlightPos = useMemo(() => {
@@ -162,14 +190,21 @@ export function LandingPoints({ globe }: { globe: ThreeGlobe }) {
 
   if (!show || landings.length === 0) return null;
 
-  // Resolve the landing under a pointer event, rejecting the far hemisphere: an
-  // intersection farther than the globe centre is behind the globe and must not
-  // be pickable through it. Returns null when nothing valid is hit.
+  // Resolve the landing under a pointer event via the shared screen-space pick
+  // (far-hemisphere reject + drawn-radius gate; see pickInstance). Indexes
+  // `visible`, the subset actually drawn, so hover/click stay aligned with it.
   const pickLanding = (event: ThreeEvent<MouseEvent>) => {
-    if (event.instanceId === undefined) return null;
-    const center = globe.getWorldPosition(new THREE.Vector3());
-    if (event.distance > event.camera.position.distanceTo(center)) return null;
-    return landings[event.instanceId] ?? null;
+    const mesh = meshRef.current;
+    if (!mesh) return null;
+    const id = pickInstance(
+      event,
+      mesh,
+      globe.getWorldPosition(_center),
+      size,
+      uScale.value,
+      MIN_PICK_RADIUS_PX,
+    );
+    return id === null ? null : (visible[id] ?? null);
   };
 
   const handleMove = (event: ThreeEvent<PointerEvent>) => {
@@ -179,17 +214,14 @@ export function LandingPoints({ globe }: { globe: ThreeGlobe }) {
     setHovered({ landing, x: event.nativeEvent.clientX, y: event.nativeEvent.clientY });
   };
 
-  // Clicking a landing flies the camera down to it. Stop auto-rotation so the
-  // target stays put under the camera while it eases in (cameraFlySystem).
+  // Clicking a landing starts the scripted camera scene at Step 1 (zoom in); the
+  // stepper advances the phases. The globe no longer auto-rotates, so the point
+  // stays put under the camera through the scene.
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
     const landing = pickLanding(event);
     if (!landing) return;
     event.stopPropagation();
-    setAutoRotate(false);
-    // Tag terrain tile requests with this site so the backend links cached tiles
-    // to it; cameraFlySystem clears the tag on arrival.
-    setActiveTileSite(landing.id);
-    setFlyTarget({ lat: landing.lat, lng: landing.lng });
+    flyToLanding(landing, setFlyScene);
   };
 
   return (
