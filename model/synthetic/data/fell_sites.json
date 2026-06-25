@@ -1,0 +1,8654 @@
+{
+  "_note": "NASA observed-fall (fall=='Fell') impact sites used to seed the synthetic strewn-field generator. Coordinates are decimal degrees; mass is grams; fall_date (ISO, when known) is scraped from the Meteoritical Bulletin. Strewn-field test-set names are excluded. Regenerate with `scripts/export_landings.py`.",
+  "_source": "https://data.nasa.gov/docs/legacy/meteorite_landings/Meteorite_Landings.json",
+  "sites": [
+    {
+      "name": "Aachen",
+      "lat": 50.775,
+      "lng": 6.08333,
+      "year": 1880,
+      "fall_date": null,
+      "mass": 21.0
+    },
+    {
+      "name": "Aarhus",
+      "lat": 56.18333,
+      "lng": 10.23333,
+      "year": 1951,
+      "fall_date": null,
+      "mass": 720.0
+    },
+    {
+      "name": "Abee",
+      "lat": 54.21667,
+      "lng": -113.0,
+      "year": 1952,
+      "fall_date": null,
+      "mass": 107000.0
+    },
+    {
+      "name": "Acapulco",
+      "lat": 16.88333,
+      "lng": -99.9,
+      "year": 1976,
+      "fall_date": null,
+      "mass": 1914.0
+    },
+    {
+      "name": "Achiras",
+      "lat": -33.16667,
+      "lng": -64.95,
+      "year": 1902,
+      "fall_date": null,
+      "mass": 780.0
+    },
+    {
+      "name": "Adhi Kot",
+      "lat": 32.1,
+      "lng": 71.8,
+      "year": 1919,
+      "fall_date": null,
+      "mass": 4239.0
+    },
+    {
+      "name": "Adzhi-Bogdo (stone)",
+      "lat": 44.83333,
+      "lng": 95.16667,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 910.0
+    },
+    {
+      "name": "Aguada",
+      "lat": -31.6,
+      "lng": -65.23333,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 1620.0
+    },
+    {
+      "name": "Aguila Blanca",
+      "lat": -30.86667,
+      "lng": -64.55,
+      "year": 1920,
+      "fall_date": null,
+      "mass": 1440.0
+    },
+    {
+      "name": "Aioun el Atrouss",
+      "lat": 16.39806,
+      "lng": -9.57028,
+      "year": 1974,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Akaba",
+      "lat": 29.51667,
+      "lng": 35.05,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 779.0
+    },
+    {
+      "name": "Akbarpur",
+      "lat": 29.71667,
+      "lng": 77.95,
+      "year": 1838,
+      "fall_date": null,
+      "mass": 1800.0
+    },
+    {
+      "name": "Akwanga",
+      "lat": 8.91667,
+      "lng": 8.43333,
+      "year": 1959,
+      "fall_date": "1959-07-02",
+      "mass": 3000.0
+    },
+    {
+      "name": "Akyumak",
+      "lat": 39.91667,
+      "lng": 42.81667,
+      "year": 1981,
+      "fall_date": "1981-08-02",
+      "mass": 50000.0
+    },
+    {
+      "name": "Al Rais",
+      "lat": 24.41667,
+      "lng": 39.51667,
+      "year": 1957,
+      "fall_date": "1957-12-10",
+      "mass": 160.0
+    },
+    {
+      "name": "Al Zarnkh",
+      "lat": 13.66033,
+      "lng": 28.96,
+      "year": 2001,
+      "fall_date": "2001-02-08",
+      "mass": 700.0
+    },
+    {
+      "name": "Albareto",
+      "lat": 44.65,
+      "lng": 11.01667,
+      "year": 1766,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Alberta",
+      "lat": 2.0,
+      "lng": 22.66667,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 625.0
+    },
+    {
+      "name": "Alby sur Ch\u00e9ran",
+      "lat": 45.82133,
+      "lng": 6.01533,
+      "year": 2002,
+      "fall_date": null,
+      "mass": 252.0
+    },
+    {
+      "name": "Aldsworth",
+      "lat": 51.78333,
+      "lng": -1.78333,
+      "year": 1835,
+      "fall_date": null,
+      "mass": 700.0
+    },
+    {
+      "name": "Aleppo",
+      "lat": 36.23333,
+      "lng": 37.13333,
+      "year": 1873,
+      "fall_date": null,
+      "mass": 3200.0
+    },
+    {
+      "name": "Alessandria",
+      "lat": 44.88333,
+      "lng": 8.75,
+      "year": 1860,
+      "fall_date": null,
+      "mass": 908.0
+    },
+    {
+      "name": "Alexandrovsky",
+      "lat": 50.95,
+      "lng": 31.81667,
+      "year": 1900,
+      "fall_date": null,
+      "mass": 9251.0
+    },
+    {
+      "name": "Alfianello",
+      "lat": 45.26667,
+      "lng": 10.15,
+      "year": 1883,
+      "fall_date": null,
+      "mass": 228000.0
+    },
+    {
+      "name": "Allegan",
+      "lat": 42.53333,
+      "lng": -85.88333,
+      "year": 1899,
+      "fall_date": null,
+      "mass": 32000.0
+    },
+    {
+      "name": "Allende",
+      "lat": 26.96667,
+      "lng": -105.31667,
+      "year": 1969,
+      "fall_date": null,
+      "mass": 2000000.0
+    },
+    {
+      "name": "Alta'ameem",
+      "lat": 35.27333,
+      "lng": 44.21556,
+      "year": 1977,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Ambapur Nagla",
+      "lat": 27.66667,
+      "lng": 78.25,
+      "year": 1895,
+      "fall_date": null,
+      "mass": 6400.0
+    },
+    {
+      "name": "Andhara",
+      "lat": 26.58333,
+      "lng": 85.56667,
+      "year": 1880,
+      "fall_date": null,
+      "mass": 2700.0
+    },
+    {
+      "name": "Andover",
+      "lat": 44.61667,
+      "lng": -70.75,
+      "year": 1898,
+      "fall_date": null,
+      "mass": 3200.0
+    },
+    {
+      "name": "Andreevka",
+      "lat": 48.7,
+      "lng": 37.5,
+      "year": 1969,
+      "fall_date": null,
+      "mass": 600.0
+    },
+    {
+      "name": "Andura",
+      "lat": 20.88333,
+      "lng": 76.86667,
+      "year": 1939,
+      "fall_date": null,
+      "mass": 17900.0
+    },
+    {
+      "name": "Angra dos Reis (stone)",
+      "lat": -22.96667,
+      "lng": -44.31667,
+      "year": 1869,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Ankober",
+      "lat": 9.53333,
+      "lng": 39.71667,
+      "year": 1942,
+      "fall_date": null,
+      "mass": 6500.0
+    },
+    {
+      "name": "Anlong",
+      "lat": 25.15,
+      "lng": 105.18333,
+      "year": 1971,
+      "fall_date": null,
+      "mass": 2500.0
+    },
+    {
+      "name": "Aomori",
+      "lat": 40.81056,
+      "lng": 140.78556,
+      "year": 1984,
+      "fall_date": null,
+      "mass": 320.0
+    },
+    {
+      "name": "Appley Bridge",
+      "lat": 53.58333,
+      "lng": -2.71667,
+      "year": 1914,
+      "fall_date": null,
+      "mass": 15000.0
+    },
+    {
+      "name": "Apt",
+      "lat": 43.86667,
+      "lng": 5.38333,
+      "year": 1803,
+      "fall_date": null,
+      "mass": 3200.0
+    },
+    {
+      "name": "Arbol Solo",
+      "lat": -33.0,
+      "lng": -66.0,
+      "year": 1954,
+      "fall_date": null,
+      "mass": 810.0
+    },
+    {
+      "name": "Archie",
+      "lat": 38.5,
+      "lng": -94.3,
+      "year": 1932,
+      "fall_date": null,
+      "mass": 5070.0
+    },
+    {
+      "name": "Arroyo Aguiar",
+      "lat": -31.41667,
+      "lng": -60.66667,
+      "year": 1950,
+      "fall_date": null,
+      "mass": 7450.0
+    },
+    {
+      "name": "Asco",
+      "lat": 42.45,
+      "lng": 9.03333,
+      "year": 1805,
+      "fall_date": null,
+      "mass": 41.0
+    },
+    {
+      "name": "Ash Creek",
+      "lat": 31.805,
+      "lng": -97.01,
+      "year": 2009,
+      "fall_date": null,
+      "mass": 9500.0
+    },
+    {
+      "name": "Ashdon",
+      "lat": 52.05,
+      "lng": 0.3,
+      "year": 1923,
+      "fall_date": null,
+      "mass": 1300.0
+    },
+    {
+      "name": "Assisi",
+      "lat": 43.03333,
+      "lng": 12.55,
+      "year": 1886,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Atarra",
+      "lat": 25.25417,
+      "lng": 80.625,
+      "year": 1920,
+      "fall_date": null,
+      "mass": 1280.0
+    },
+    {
+      "name": "Atemajac",
+      "lat": 20.06667,
+      "lng": -103.66667,
+      "year": 1896,
+      "fall_date": null,
+      "mass": 94.2
+    },
+    {
+      "name": "Athens",
+      "lat": 34.75,
+      "lng": -87.0,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 265.0
+    },
+    {
+      "name": "Atoka",
+      "lat": 34.31667,
+      "lng": -96.15,
+      "year": 1945,
+      "fall_date": null,
+      "mass": 1384.2
+    },
+    {
+      "name": "Aubres",
+      "lat": 44.38333,
+      "lng": 5.16667,
+      "year": 1836,
+      "fall_date": null,
+      "mass": 800.0
+    },
+    {
+      "name": "Aumale",
+      "lat": 36.16667,
+      "lng": 3.66667,
+      "year": 1865,
+      "fall_date": null,
+      "mass": 50000.0
+    },
+    {
+      "name": "Aumieres",
+      "lat": 44.33333,
+      "lng": 3.23333,
+      "year": 1842,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Avanhandava",
+      "lat": -21.46028,
+      "lng": -49.95083,
+      "year": 1952,
+      "fall_date": null,
+      "mass": 9330.0
+    },
+    {
+      "name": "Avce",
+      "lat": 46.0,
+      "lng": 13.5,
+      "year": 1908,
+      "fall_date": null,
+      "mass": 1230.0
+    },
+    {
+      "name": "Avilez",
+      "lat": 25.0,
+      "lng": -103.5,
+      "year": 1855,
+      "fall_date": null,
+      "mass": 146.0
+    },
+    {
+      "name": "Awere",
+      "lat": 2.71667,
+      "lng": 32.83333,
+      "year": 1968,
+      "fall_date": null,
+      "mass": 134.0
+    },
+    {
+      "name": "Aztec",
+      "lat": 36.8,
+      "lng": -108.0,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 2830.0
+    },
+    {
+      "name": "A\u00efr",
+      "lat": 19.08333,
+      "lng": 8.38333,
+      "year": 1925,
+      "fall_date": null,
+      "mass": 24000.0
+    },
+    {
+      "name": "Bachmut",
+      "lat": 48.6,
+      "lng": 38.0,
+      "year": 1814,
+      "fall_date": null,
+      "mass": 18000.0
+    },
+    {
+      "name": "Bahjoi",
+      "lat": 28.48333,
+      "lng": 78.5,
+      "year": 1934,
+      "fall_date": null,
+      "mass": 10322.0
+    },
+    {
+      "name": "Bald Mountain",
+      "lat": 35.96667,
+      "lng": -82.48333,
+      "year": 1929,
+      "fall_date": null,
+      "mass": 3700.0
+    },
+    {
+      "name": "Baldwyn",
+      "lat": 34.5,
+      "lng": -88.66667,
+      "year": 1922,
+      "fall_date": null,
+      "mass": 345.0
+    },
+    {
+      "name": "Bali",
+      "lat": 5.38333,
+      "lng": 16.38333,
+      "year": 1907,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Ban Rong Du",
+      "lat": 16.66667,
+      "lng": 101.18333,
+      "year": 1993,
+      "fall_date": "1993-06-13",
+      "mass": 16700.0
+    },
+    {
+      "name": "Bandong",
+      "lat": -6.91667,
+      "lng": 107.6,
+      "year": 1871,
+      "fall_date": null,
+      "mass": 11500.0
+    },
+    {
+      "name": "Bansur",
+      "lat": 27.7,
+      "lng": 76.33333,
+      "year": 1892,
+      "fall_date": null,
+      "mass": 15000.0
+    },
+    {
+      "name": "Banswal",
+      "lat": 30.4,
+      "lng": 78.2,
+      "year": 1913,
+      "fall_date": null,
+      "mass": 14.0
+    },
+    {
+      "name": "Banten",
+      "lat": -6.33333,
+      "lng": 106.0,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 629.0
+    },
+    {
+      "name": "Barbotan",
+      "lat": 43.95,
+      "lng": -0.05,
+      "year": 1790,
+      "fall_date": null,
+      "mass": 6400.0
+    },
+    {
+      "name": "Barcelona (stone)",
+      "lat": 41.36667,
+      "lng": 2.16667,
+      "year": 1704,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Barea",
+      "lat": 42.38333,
+      "lng": -2.5,
+      "year": 1842,
+      "fall_date": null,
+      "mass": 3200.0
+    },
+    {
+      "name": "Barnaul",
+      "lat": 52.73333,
+      "lng": 84.08333,
+      "year": 1904,
+      "fall_date": null,
+      "mass": 23.2
+    },
+    {
+      "name": "Barntrup",
+      "lat": 52.0,
+      "lng": 9.1,
+      "year": 1886,
+      "fall_date": null,
+      "mass": 17.0
+    },
+    {
+      "name": "Baroti",
+      "lat": 31.61667,
+      "lng": 76.8,
+      "year": 1910,
+      "fall_date": null,
+      "mass": 4500.0
+    },
+    {
+      "name": "Barwell",
+      "lat": 52.56528,
+      "lng": -1.33972,
+      "year": 1965,
+      "fall_date": null,
+      "mass": 44000.0
+    },
+    {
+      "name": "Bassikounou",
+      "lat": 15.78333,
+      "lng": -5.9,
+      "year": 2006,
+      "fall_date": null,
+      "mass": 29560.0
+    },
+    {
+      "name": "Baszk\u00f3wka",
+      "lat": 52.03333,
+      "lng": 20.93583,
+      "year": 1994,
+      "fall_date": "1994-08-25",
+      "mass": 15500.0
+    },
+    {
+      "name": "Bath",
+      "lat": 45.41667,
+      "lng": -98.31667,
+      "year": 1892,
+      "fall_date": null,
+      "mass": 21000.0
+    },
+    {
+      "name": "Bath Furnace",
+      "lat": 38.25,
+      "lng": -83.75,
+      "year": 1902,
+      "fall_date": null,
+      "mass": 86000.0
+    },
+    {
+      "name": "Battle Mountain",
+      "lat": 40.66813,
+      "lng": -117.18913,
+      "year": 2012,
+      "fall_date": "2012-08-22",
+      "mass": 2900.0
+    },
+    {
+      "name": "Bawku",
+      "lat": 11.08333,
+      "lng": -0.18333,
+      "year": 1989,
+      "fall_date": "1989-12-29",
+      "mass": 1557.0
+    },
+    {
+      "name": "Baxter",
+      "lat": 36.75,
+      "lng": -93.5,
+      "year": 1916,
+      "fall_date": null,
+      "mass": 611.0
+    },
+    {
+      "name": "Beardsley",
+      "lat": 39.8,
+      "lng": -101.2,
+      "year": 1929,
+      "fall_date": null,
+      "mass": 16000.0
+    },
+    {
+      "name": "Beaver Creek",
+      "lat": 51.16667,
+      "lng": -117.33333,
+      "year": 1893,
+      "fall_date": null,
+      "mass": 14000.0
+    },
+    {
+      "name": "Beddgelert",
+      "lat": 53.01667,
+      "lng": -4.1,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 794.0
+    },
+    {
+      "name": "Bells",
+      "lat": 33.6,
+      "lng": -96.46667,
+      "year": 1961,
+      "fall_date": "1961-09-09",
+      "mass": 375.0
+    },
+    {
+      "name": "Belville",
+      "lat": -32.33333,
+      "lng": -64.86667,
+      "year": 1937,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Benares (a)",
+      "lat": 25.36667,
+      "lng": 82.91667,
+      "year": 1798,
+      "fall_date": null,
+      "mass": 3700.0
+    },
+    {
+      "name": "Benguerir",
+      "lat": 32.25,
+      "lng": -8.15,
+      "year": 2004,
+      "fall_date": "2004-11-22",
+      "mass": 25000.0
+    },
+    {
+      "name": "Benld",
+      "lat": 39.08333,
+      "lng": -89.15,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 1770.5
+    },
+    {
+      "name": "Benoni",
+      "lat": -26.16667,
+      "lng": 28.41667,
+      "year": 1943,
+      "fall_date": null,
+      "mass": 3880.0
+    },
+    {
+      "name": "Bensour",
+      "lat": 30.0,
+      "lng": -7.0,
+      "year": 2002,
+      "fall_date": null,
+      "mass": 45000.0
+    },
+    {
+      "name": "Benton",
+      "lat": 45.95,
+      "lng": -67.55,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 2840.0
+    },
+    {
+      "name": "Berduc",
+      "lat": -31.91,
+      "lng": -58.32833,
+      "year": 2008,
+      "fall_date": null,
+      "mass": 270.0
+    },
+    {
+      "name": "Berlanguillas",
+      "lat": 41.68333,
+      "lng": -3.8,
+      "year": 1811,
+      "fall_date": null,
+      "mass": 1440.0
+    },
+    {
+      "name": "Berthoud",
+      "lat": 40.30583,
+      "lng": -105.02325,
+      "year": 2004,
+      "fall_date": null,
+      "mass": 960.0
+    },
+    {
+      "name": "Bethlehem",
+      "lat": 42.53333,
+      "lng": -73.83333,
+      "year": 1859,
+      "fall_date": null,
+      "mass": 13.9
+    },
+    {
+      "name": "Beuste",
+      "lat": 43.21667,
+      "lng": -0.23333,
+      "year": 1859,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Beyrout",
+      "lat": 33.88333,
+      "lng": 35.5,
+      "year": 1921,
+      "fall_date": null,
+      "mass": 1100.0
+    },
+    {
+      "name": "Bhagur",
+      "lat": 20.88333,
+      "lng": 74.83333,
+      "year": 1877,
+      "fall_date": null,
+      "mass": 18.0
+    },
+    {
+      "name": "Bhawad",
+      "lat": 26.50833,
+      "lng": 73.11528,
+      "year": 2002,
+      "fall_date": "2002-06-06",
+      "mass": 678.0
+    },
+    {
+      "name": "Bherai",
+      "lat": 20.83333,
+      "lng": 71.46667,
+      "year": 1893,
+      "fall_date": null,
+      "mass": 100.0
+    },
+    {
+      "name": "Bhola",
+      "lat": 22.68333,
+      "lng": 90.65,
+      "year": 1940,
+      "fall_date": null,
+      "mass": 1047.0
+    },
+    {
+      "name": "Bholghati",
+      "lat": 22.08333,
+      "lng": 86.9,
+      "year": 1905,
+      "fall_date": null,
+      "mass": 2500.0
+    },
+    {
+      "name": "Bialystok",
+      "lat": 53.1,
+      "lng": 23.2,
+      "year": 1827,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Bielokrynitschie",
+      "lat": 50.13333,
+      "lng": 27.16667,
+      "year": 1887,
+      "fall_date": null,
+      "mass": 1900.0
+    },
+    {
+      "name": "Bilanga",
+      "lat": 12.45,
+      "lng": -0.08333,
+      "year": 1999,
+      "fall_date": "1999-10-27",
+      "mass": 25000.0
+    },
+    {
+      "name": "Binningup",
+      "lat": -33.15639,
+      "lng": 115.67639,
+      "year": 1984,
+      "fall_date": null,
+      "mass": 488.1
+    },
+    {
+      "name": "Birni N'konni",
+      "lat": 13.76667,
+      "lng": 5.3,
+      "year": 1923,
+      "fall_date": null,
+      "mass": 560.0
+    },
+    {
+      "name": "Bishopville",
+      "lat": 34.16667,
+      "lng": -80.28333,
+      "year": 1843,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Bishunpur",
+      "lat": 25.38333,
+      "lng": 82.6,
+      "year": 1895,
+      "fall_date": null,
+      "mass": 1039.0
+    },
+    {
+      "name": "Bjelaja Zerkov",
+      "lat": 49.78333,
+      "lng": 30.16667,
+      "year": 1796,
+      "fall_date": null,
+      "mass": 1850.0
+    },
+    {
+      "name": "Bjurb\u00f6le",
+      "lat": 60.4,
+      "lng": 25.8,
+      "year": 1899,
+      "fall_date": null,
+      "mass": 330000.0
+    },
+    {
+      "name": "Black Moshannan Park",
+      "lat": 40.91667,
+      "lng": -78.08333,
+      "year": 1941,
+      "fall_date": null,
+      "mass": 705.0
+    },
+    {
+      "name": "Blackwell",
+      "lat": 36.83333,
+      "lng": -97.33333,
+      "year": 1906,
+      "fall_date": null,
+      "mass": 2381.0
+    },
+    {
+      "name": "Blanket",
+      "lat": 31.83333,
+      "lng": -98.83333,
+      "year": 1909,
+      "fall_date": null,
+      "mass": 5100.0
+    },
+    {
+      "name": "Blansko",
+      "lat": 49.36667,
+      "lng": 16.63333,
+      "year": 1833,
+      "fall_date": null,
+      "mass": 470.0
+    },
+    {
+      "name": "Bloomington",
+      "lat": 40.48,
+      "lng": -89.00417,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 67.8
+    },
+    {
+      "name": "Bo Xian",
+      "lat": 33.83333,
+      "lng": 115.83333,
+      "year": 1977,
+      "fall_date": null,
+      "mass": 7500.0
+    },
+    {
+      "name": "Bocas",
+      "lat": 23.0,
+      "lng": -102.0,
+      "year": 1804,
+      "fall_date": null,
+      "mass": 56.0
+    },
+    {
+      "name": "Bogou",
+      "lat": 12.5,
+      "lng": 0.7,
+      "year": 1962,
+      "fall_date": null,
+      "mass": 8800.0
+    },
+    {
+      "name": "Boguslavka",
+      "lat": 44.55,
+      "lng": 131.63333,
+      "year": 1916,
+      "fall_date": null,
+      "mass": 256000.0
+    },
+    {
+      "name": "Borgo San Donino",
+      "lat": 44.86667,
+      "lng": 10.05,
+      "year": 1808,
+      "fall_date": null,
+      "mass": 1676.0
+    },
+    {
+      "name": "Bori",
+      "lat": 21.95,
+      "lng": 78.03333,
+      "year": 1894,
+      "fall_date": null,
+      "mass": 8600.0
+    },
+    {
+      "name": "Boriskino",
+      "lat": 54.23333,
+      "lng": 52.48333,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 1342.0
+    },
+    {
+      "name": "Borkut",
+      "lat": 48.15,
+      "lng": 24.28333,
+      "year": 1852,
+      "fall_date": null,
+      "mass": 7000.0
+    },
+    {
+      "name": "Borodino",
+      "lat": 55.46667,
+      "lng": 35.86667,
+      "year": 1812,
+      "fall_date": null,
+      "mass": 500.0
+    },
+    {
+      "name": "Botschetschki",
+      "lat": 51.33333,
+      "lng": 33.88333,
+      "year": 1823,
+      "fall_date": null,
+      "mass": 614.0
+    },
+    {
+      "name": "Boumdeid (2003)",
+      "lat": 17.71067,
+      "lng": -11.3715,
+      "year": 2003,
+      "fall_date": null,
+      "mass": 190.0
+    },
+    {
+      "name": "Boumdeid (2011)",
+      "lat": 17.17493,
+      "lng": -11.34133,
+      "year": 2011,
+      "fall_date": null,
+      "mass": 3599.0
+    },
+    {
+      "name": "Bovedy",
+      "lat": 54.56667,
+      "lng": -6.33333,
+      "year": 1969,
+      "fall_date": null,
+      "mass": 5460.0
+    },
+    {
+      "name": "Bradford Woods",
+      "lat": 40.5,
+      "lng": -80.08333,
+      "year": 1886,
+      "fall_date": null,
+      "mass": 762.0
+    },
+    {
+      "name": "Braunau",
+      "lat": 50.6,
+      "lng": 16.3,
+      "year": 1847,
+      "fall_date": null,
+      "mass": 39000.0
+    },
+    {
+      "name": "Breitscheid",
+      "lat": 50.66694,
+      "lng": 8.18361,
+      "year": 1956,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Bremerv\u00f6rde",
+      "lat": 53.4,
+      "lng": 9.1,
+      "year": 1855,
+      "fall_date": null,
+      "mass": 7250.0
+    },
+    {
+      "name": "Brient",
+      "lat": 52.13333,
+      "lng": 59.31667,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 219.0
+    },
+    {
+      "name": "Bruderheim",
+      "lat": 53.9,
+      "lng": -112.88333,
+      "year": 1960,
+      "fall_date": null,
+      "mass": 303000.0
+    },
+    {
+      "name": "Bukhara",
+      "lat": 39.77978,
+      "lng": 64.60035,
+      "year": 2001,
+      "fall_date": null,
+      "mass": 5300.0
+    },
+    {
+      "name": "Bunburra Rockhole",
+      "lat": -31.35,
+      "lng": 129.19,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 324.0
+    },
+    {
+      "name": "Bununu",
+      "lat": 10.01667,
+      "lng": 9.58333,
+      "year": 1942,
+      "fall_date": null,
+      "mass": 357.0
+    },
+    {
+      "name": "Bur-Gheluai",
+      "lat": 5.0,
+      "lng": 48.0,
+      "year": 1919,
+      "fall_date": null,
+      "mass": 120000.0
+    },
+    {
+      "name": "Burnwell",
+      "lat": 37.62194,
+      "lng": -82.23722,
+      "year": 1990,
+      "fall_date": "1990-09-04",
+      "mass": 1504.0
+    },
+    {
+      "name": "Bursa",
+      "lat": 40.2,
+      "lng": 29.23333,
+      "year": 1946,
+      "fall_date": null,
+      "mass": 25000.0
+    },
+    {
+      "name": "Buschhof",
+      "lat": 46.45,
+      "lng": 25.78333,
+      "year": 1863,
+      "fall_date": null,
+      "mass": 5000.0
+    },
+    {
+      "name": "Bustee",
+      "lat": 26.78333,
+      "lng": 82.83333,
+      "year": 1852,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Butsura",
+      "lat": 27.08333,
+      "lng": 84.08333,
+      "year": 1861,
+      "fall_date": null,
+      "mass": 29000.0
+    },
+    {
+      "name": "Buzzard Coulee",
+      "lat": 52.996,
+      "lng": -109.84817,
+      "year": 2008,
+      "fall_date": "2008-11-20",
+      "mass": 41000.0
+    },
+    {
+      "name": "B\u00e9r\u00e9ba",
+      "lat": 11.65,
+      "lng": -3.65,
+      "year": 1924,
+      "fall_date": null,
+      "mass": 18000.0
+    },
+    {
+      "name": "Cabezo de Mayo",
+      "lat": 37.98333,
+      "lng": -1.16667,
+      "year": 1870,
+      "fall_date": null,
+      "mass": 25000.0
+    },
+    {
+      "name": "Cabin Creek",
+      "lat": 35.5,
+      "lng": -93.5,
+      "year": 1886,
+      "fall_date": null,
+      "mass": 48500.0
+    },
+    {
+      "name": "Cacak",
+      "lat": 43.83889,
+      "lng": 20.33333,
+      "year": 1919,
+      "fall_date": null,
+      "mass": 212.0
+    },
+    {
+      "name": "Cali",
+      "lat": 3.405,
+      "lng": -76.51,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 478.0
+    },
+    {
+      "name": "Calivo",
+      "lat": 11.75,
+      "lng": 122.33333,
+      "year": 1916,
+      "fall_date": null,
+      "mass": 2400.0
+    },
+    {
+      "name": "Campos Sales",
+      "lat": -7.03333,
+      "lng": -40.16667,
+      "year": 1991,
+      "fall_date": "1991-01-31",
+      "mass": 23680.0
+    },
+    {
+      "name": "Cangas de Onis",
+      "lat": 43.38333,
+      "lng": -5.15,
+      "year": 1866,
+      "fall_date": null,
+      "mass": 34000.0
+    },
+    {
+      "name": "Canon City",
+      "lat": 38.47028,
+      "lng": -105.24139,
+      "year": 1973,
+      "fall_date": null,
+      "mass": 1400.0
+    },
+    {
+      "name": "Cape Girardeau",
+      "lat": 37.26667,
+      "lng": -89.58333,
+      "year": 1846,
+      "fall_date": null,
+      "mass": 2300.0
+    },
+    {
+      "name": "Capilla del Monte",
+      "lat": -30.88333,
+      "lng": -64.55,
+      "year": 1934,
+      "fall_date": null,
+      "mass": 750.0
+    },
+    {
+      "name": "Carancas",
+      "lat": -16.66444,
+      "lng": -69.04389,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 342.0
+    },
+    {
+      "name": "Caratash",
+      "lat": 38.5,
+      "lng": 27.0,
+      "year": 1902,
+      "fall_date": null,
+      "mass": 8.0
+    },
+    {
+      "name": "Castalia",
+      "lat": 36.08333,
+      "lng": -78.06667,
+      "year": 1874,
+      "fall_date": null,
+      "mass": 7300.0
+    },
+    {
+      "name": "Castel Berardenga",
+      "lat": 43.35,
+      "lng": 11.5,
+      "year": 1791,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Castine",
+      "lat": 44.38333,
+      "lng": -68.75,
+      "year": 1848,
+      "fall_date": null,
+      "mass": 94.0
+    },
+    {
+      "name": "Castrovillari",
+      "lat": 39.8,
+      "lng": 16.2,
+      "year": 1583,
+      "fall_date": null,
+      "mass": 15000.0
+    },
+    {
+      "name": "Caswell County",
+      "lat": 36.5,
+      "lng": -79.25,
+      "year": 1810,
+      "fall_date": null,
+      "mass": 1360.0
+    },
+    {
+      "name": "Ca\u00f1ellas",
+      "lat": 41.25,
+      "lng": 1.66667,
+      "year": 1861,
+      "fall_date": null,
+      "mass": 945.0
+    },
+    {
+      "name": "Ceniceros",
+      "lat": 26.46667,
+      "lng": -105.23333,
+      "year": 1988,
+      "fall_date": "1988-08-20",
+      "mass": 1025.0
+    },
+    {
+      "name": "Centerville",
+      "lat": 43.2,
+      "lng": -96.91667,
+      "year": 1956,
+      "fall_date": null,
+      "mass": 45.6
+    },
+    {
+      "name": "Cereseto",
+      "lat": 45.08333,
+      "lng": 8.3,
+      "year": 1840,
+      "fall_date": null,
+      "mass": 6460.0
+    },
+    {
+      "name": "Chadong",
+      "lat": 28.53333,
+      "lng": 109.31667,
+      "year": 1998,
+      "fall_date": "1998-09-17",
+      "mass": 3700.0
+    },
+    {
+      "name": "Chail",
+      "lat": 25.36667,
+      "lng": 81.66667,
+      "year": 1814,
+      "fall_date": null,
+      "mass": 0.5
+    },
+    {
+      "name": "Chainpur",
+      "lat": 25.85,
+      "lng": 83.48333,
+      "year": 1907,
+      "fall_date": null,
+      "mass": 8200.0
+    },
+    {
+      "name": "Chajari",
+      "lat": -30.78333,
+      "lng": -58.05,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 18300.0
+    },
+    {
+      "name": "Chandakapur",
+      "lat": 20.26667,
+      "lng": 76.01667,
+      "year": 1838,
+      "fall_date": null,
+      "mass": 8800.0
+    },
+    {
+      "name": "Chandpur",
+      "lat": 27.28333,
+      "lng": 79.05,
+      "year": 1885,
+      "fall_date": null,
+      "mass": 1100.0
+    },
+    {
+      "name": "Changde",
+      "lat": 29.08333,
+      "lng": 111.75,
+      "year": 1977,
+      "fall_date": null,
+      "mass": 1810.0
+    },
+    {
+      "name": "Chantonnay",
+      "lat": 46.68333,
+      "lng": 1.05,
+      "year": 1812,
+      "fall_date": null,
+      "mass": 31500.0
+    },
+    {
+      "name": "Charlotte",
+      "lat": 36.16667,
+      "lng": -87.33333,
+      "year": 1835,
+      "fall_date": null,
+      "mass": 4300.0
+    },
+    {
+      "name": "Charwallas",
+      "lat": 29.48333,
+      "lng": 75.5,
+      "year": 1834,
+      "fall_date": null,
+      "mass": 12000.0
+    },
+    {
+      "name": "Chassigny",
+      "lat": 47.71667,
+      "lng": 5.36667,
+      "year": 1815,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Chaves",
+      "lat": 41.93333,
+      "lng": -7.46667,
+      "year": 1925,
+      "fall_date": null,
+      "mass": 2945.0
+    },
+    {
+      "name": "Chela",
+      "lat": -3.66667,
+      "lng": 32.5,
+      "year": 1988,
+      "fall_date": "1988-07-12",
+      "mass": 2936.0
+    },
+    {
+      "name": "Chergach ",
+      "lat": 23.69639,
+      "lng": -5.01472,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 100000.0
+    },
+    {
+      "name": "Chernyi Bor",
+      "lat": 53.7,
+      "lng": 30.1,
+      "year": 1964,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Cherokee Springs",
+      "lat": 35.03333,
+      "lng": -81.88333,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 8400.0
+    },
+    {
+      "name": "Chervettaz",
+      "lat": 46.55,
+      "lng": 6.81667,
+      "year": 1901,
+      "fall_date": null,
+      "mass": 705.0
+    },
+    {
+      "name": "Chervony Kut",
+      "lat": 50.83333,
+      "lng": 34.0,
+      "year": 1939,
+      "fall_date": null,
+      "mass": 1700.0
+    },
+    {
+      "name": "Chetrinahatti",
+      "lat": 14.5,
+      "lng": 76.5,
+      "year": 1880,
+      "fall_date": null,
+      "mass": 72.0
+    },
+    {
+      "name": "Chiang Khan",
+      "lat": 17.9,
+      "lng": 101.63333,
+      "year": 1981,
+      "fall_date": null,
+      "mass": 367.0
+    },
+    {
+      "name": "Chicora",
+      "lat": 40.93333,
+      "lng": -79.73333,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 303.0
+    },
+    {
+      "name": "Chisenga",
+      "lat": -10.05944,
+      "lng": 33.395,
+      "year": 1988,
+      "fall_date": null,
+      "mass": 3920.0
+    },
+    {
+      "name": "Chitado",
+      "lat": -17.35,
+      "lng": 13.96667,
+      "year": 1966,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Chitenay",
+      "lat": 47.47083,
+      "lng": 0.97667,
+      "year": 1978,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Ch\u00e2teau-Renard",
+      "lat": 47.93333,
+      "lng": 2.91667,
+      "year": 1841,
+      "fall_date": null,
+      "mass": 30000.0
+    },
+    {
+      "name": "Cilimus",
+      "lat": -6.95,
+      "lng": 108.1,
+      "year": 1979,
+      "fall_date": null,
+      "mass": 1600.0
+    },
+    {
+      "name": "Claxton",
+      "lat": 32.1025,
+      "lng": -81.87278,
+      "year": 1984,
+      "fall_date": null,
+      "mass": 1455.0
+    },
+    {
+      "name": "Colby (Wisconsin)",
+      "lat": 44.9,
+      "lng": -90.28333,
+      "year": 1917,
+      "fall_date": null,
+      "mass": 104000.0
+    },
+    {
+      "name": "Cold Bokkeveld",
+      "lat": -33.13333,
+      "lng": 19.38333,
+      "year": 1838,
+      "fall_date": null,
+      "mass": 5200.0
+    },
+    {
+      "name": "Coleman",
+      "lat": 43.76111,
+      "lng": -84.50778,
+      "year": 1994,
+      "fall_date": "1994-10-20",
+      "mass": 469.0
+    },
+    {
+      "name": "Collescipoli",
+      "lat": 42.53333,
+      "lng": 12.61667,
+      "year": 1890,
+      "fall_date": null,
+      "mass": 5000.0
+    },
+    {
+      "name": "Conquista",
+      "lat": -19.85,
+      "lng": -47.55,
+      "year": 1965,
+      "fall_date": null,
+      "mass": 20350.0
+    },
+    {
+      "name": "Cosina",
+      "lat": 21.16667,
+      "lng": -100.86667,
+      "year": 1844,
+      "fall_date": null,
+      "mass": 1200.0
+    },
+    {
+      "name": "Cranganore",
+      "lat": 10.2,
+      "lng": 76.26667,
+      "year": 1917,
+      "fall_date": null,
+      "mass": 1460.0
+    },
+    {
+      "name": "Crescent",
+      "lat": 35.95,
+      "lng": -97.58333,
+      "year": 1936,
+      "fall_date": null,
+      "mass": 78.4
+    },
+    {
+      "name": "Cronstad",
+      "lat": -27.7,
+      "lng": 27.3,
+      "year": 1877,
+      "fall_date": null,
+      "mass": 3650.0
+    },
+    {
+      "name": "Cross Roads",
+      "lat": 35.63333,
+      "lng": -78.13333,
+      "year": 1892,
+      "fall_date": null,
+      "mass": 167.0
+    },
+    {
+      "name": "Crumlin",
+      "lat": 54.61667,
+      "lng": -6.21667,
+      "year": 1902,
+      "fall_date": null,
+      "mass": 4255.0
+    },
+    {
+      "name": "Cumberland Falls",
+      "lat": 36.83333,
+      "lng": -84.35,
+      "year": 1919,
+      "fall_date": null,
+      "mass": 17000.0
+    },
+    {
+      "name": "Cynthiana",
+      "lat": 38.4,
+      "lng": -84.25,
+      "year": 1877,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Dahmani",
+      "lat": 35.61667,
+      "lng": 8.83333,
+      "year": 1981,
+      "fall_date": null,
+      "mass": 18000.0
+    },
+    {
+      "name": "Dandapur",
+      "lat": 26.91667,
+      "lng": 83.96667,
+      "year": 1878,
+      "fall_date": null,
+      "mass": 5650.0
+    },
+    {
+      "name": "Daniel's Kuil",
+      "lat": -28.2,
+      "lng": 24.56667,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 1064.0
+    },
+    {
+      "name": "Danville",
+      "lat": 34.4,
+      "lng": -87.06667,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Darmstadt",
+      "lat": 49.86667,
+      "lng": 8.65,
+      "year": 1804,
+      "fall_date": null,
+      "mass": 100.0
+    },
+    {
+      "name": "Dashoguz",
+      "lat": 41.98444,
+      "lng": 59.685,
+      "year": 1998,
+      "fall_date": "1998-09-05",
+      "mass": 7000.0
+    },
+    {
+      "name": "Daule",
+      "lat": -1.87089,
+      "lng": -79.95756,
+      "year": 2008,
+      "fall_date": "2008-03-23",
+      "mass": 6580.0
+    },
+    {
+      "name": "De Cewsville",
+      "lat": 43.0,
+      "lng": -80.0,
+      "year": 1887,
+      "fall_date": null,
+      "mass": 340.0
+    },
+    {
+      "name": "Deal",
+      "lat": 40.25,
+      "lng": -74.0,
+      "year": 1829,
+      "fall_date": null,
+      "mass": 28.0
+    },
+    {
+      "name": "Delhi",
+      "lat": 28.56667,
+      "lng": 77.25,
+      "year": 1897,
+      "fall_date": null,
+      "mass": 0.8
+    },
+    {
+      "name": "Demina",
+      "lat": 51.46667,
+      "lng": 84.76667,
+      "year": 1911,
+      "fall_date": null,
+      "mass": 16400.0
+    },
+    {
+      "name": "Denver",
+      "lat": 39.7825,
+      "lng": -104.93056,
+      "year": 1967,
+      "fall_date": null,
+      "mass": 230.0
+    },
+    {
+      "name": "Dergaon",
+      "lat": 26.68333,
+      "lng": 93.86667,
+      "year": 2001,
+      "fall_date": "2001-03-02",
+      "mass": 12500.0
+    },
+    {
+      "name": "Desuri",
+      "lat": 25.73333,
+      "lng": 73.61667,
+      "year": 1962,
+      "fall_date": null,
+      "mass": 25400.0
+    },
+    {
+      "name": "Devgaon",
+      "lat": 19.0,
+      "lng": 81.0,
+      "year": 2001,
+      "fall_date": "2001-02-12",
+      "mass": 12000.0
+    },
+    {
+      "name": "Devri-Khera",
+      "lat": 24.225,
+      "lng": 76.525,
+      "year": 1994,
+      "fall_date": "1994-10-30",
+      "mass": 1140.0
+    },
+    {
+      "name": "Dhajala",
+      "lat": 22.37778,
+      "lng": 71.42722,
+      "year": 1976,
+      "fall_date": null,
+      "mass": 45000.0
+    },
+    {
+      "name": "Dharwar",
+      "lat": 14.88333,
+      "lng": 75.6,
+      "year": 1848,
+      "fall_date": null,
+      "mass": 1800.0
+    },
+    {
+      "name": "Dhurmsala",
+      "lat": 32.23333,
+      "lng": 76.46667,
+      "year": 1860,
+      "fall_date": null,
+      "mass": 32000.0
+    },
+    {
+      "name": "Didim",
+      "lat": 37.35172,
+      "lng": 27.32997,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 3396.0
+    },
+    {
+      "name": "Diep River",
+      "lat": -33.75,
+      "lng": 18.56667,
+      "year": 1906,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Distrito Quebracho",
+      "lat": -31.88333,
+      "lng": -60.46667,
+      "year": 1957,
+      "fall_date": null,
+      "mass": 400.0
+    },
+    {
+      "name": "Djati-Pengilon",
+      "lat": -7.5,
+      "lng": 111.5,
+      "year": 1884,
+      "fall_date": null,
+      "mass": 166000.0
+    },
+    {
+      "name": "Djermaia",
+      "lat": 12.73333,
+      "lng": 15.05,
+      "year": 1961,
+      "fall_date": "1961-02-25",
+      "mass": 3950.0
+    },
+    {
+      "name": "Djoumine",
+      "lat": 36.95,
+      "lng": 9.55,
+      "year": 1999,
+      "fall_date": "1999-10-31",
+      "mass": 10000.0
+    },
+    {
+      "name": "Dokachi",
+      "lat": 23.5,
+      "lng": 90.33333,
+      "year": 1903,
+      "fall_date": null,
+      "mass": 3840.0
+    },
+    {
+      "name": "Dolgovoli",
+      "lat": 50.75,
+      "lng": 25.3,
+      "year": 1864,
+      "fall_date": null,
+      "mass": 1600.0
+    },
+    {
+      "name": "Domanitch",
+      "lat": 40.0,
+      "lng": 29.0,
+      "year": 1907,
+      "fall_date": null,
+      "mass": 438.0
+    },
+    {
+      "name": "Dong Ujimqin Qi",
+      "lat": 45.5,
+      "lng": 119.03333,
+      "year": 1995,
+      "fall_date": "1995-09-07",
+      "mass": 128800.0
+    },
+    {
+      "name": "Donga Kohrod",
+      "lat": 21.86667,
+      "lng": 82.45,
+      "year": 1899,
+      "fall_date": null,
+      "mass": 230.0
+    },
+    {
+      "name": "Dongtai",
+      "lat": 32.91667,
+      "lng": 120.78333,
+      "year": 1970,
+      "fall_date": null,
+      "mass": 5500.0
+    },
+    {
+      "name": "Doroninsk",
+      "lat": 51.2,
+      "lng": 112.3,
+      "year": 1805,
+      "fall_date": null,
+      "mass": 3891.0
+    },
+    {
+      "name": "Dosso",
+      "lat": 13.05,
+      "lng": 3.16667,
+      "year": 1962,
+      "fall_date": null,
+      "mass": 1250.0
+    },
+    {
+      "name": "Douar Mghila",
+      "lat": 32.33333,
+      "lng": -6.3,
+      "year": 1932,
+      "fall_date": null,
+      "mass": 1161.0
+    },
+    {
+      "name": "Dowa",
+      "lat": -13.66667,
+      "lng": 33.91667,
+      "year": 1976,
+      "fall_date": null,
+      "mass": 642.0
+    },
+    {
+      "name": "Drake Creek",
+      "lat": 36.4,
+      "lng": -86.5,
+      "year": 1827,
+      "fall_date": null,
+      "mass": 5000.0
+    },
+    {
+      "name": "Dresden (Ontario)",
+      "lat": 42.52,
+      "lng": -82.26,
+      "year": 1939,
+      "fall_date": null,
+      "mass": 47700.0
+    },
+    {
+      "name": "Dubrovnik",
+      "lat": 42.45833,
+      "lng": 18.44167,
+      "year": 1951,
+      "fall_date": null,
+      "mass": 1900.0
+    },
+    {
+      "name": "Dunbogan",
+      "lat": -31.66667,
+      "lng": 152.83333,
+      "year": 1999,
+      "fall_date": "1999-12-14",
+      "mass": 30.0
+    },
+    {
+      "name": "Dundrum",
+      "lat": 52.55,
+      "lng": -8.03333,
+      "year": 1865,
+      "fall_date": null,
+      "mass": 2270.0
+    },
+    {
+      "name": "Dunhua",
+      "lat": 43.33333,
+      "lng": 128.25,
+      "year": 1976,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Durala",
+      "lat": 30.3,
+      "lng": 76.63333,
+      "year": 1815,
+      "fall_date": null,
+      "mass": 13200.0
+    },
+    {
+      "name": "Duruma",
+      "lat": -4.0,
+      "lng": 39.5,
+      "year": 1853,
+      "fall_date": null,
+      "mass": 577.0
+    },
+    {
+      "name": "Duwun",
+      "lat": 33.43333,
+      "lng": 127.26667,
+      "year": 1943,
+      "fall_date": null,
+      "mass": 2117.0
+    },
+    {
+      "name": "Dwaleni",
+      "lat": -27.2,
+      "lng": 31.31667,
+      "year": 1970,
+      "fall_date": null,
+      "mass": 3230.0
+    },
+    {
+      "name": "Dyalpur",
+      "lat": 26.25,
+      "lng": 82.0,
+      "year": 1872,
+      "fall_date": null,
+      "mass": 300.0
+    },
+    {
+      "name": "Dyarrl Island",
+      "lat": -3.0,
+      "lng": 151.0,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 188.0
+    },
+    {
+      "name": "Eagle",
+      "lat": 40.78167,
+      "lng": -96.47167,
+      "year": 1947,
+      "fall_date": null,
+      "mass": 10000.0
+    },
+    {
+      "name": "Ehole",
+      "lat": -17.3,
+      "lng": 15.83333,
+      "year": 1961,
+      "fall_date": null,
+      "mass": 2400.0
+    },
+    {
+      "name": "Eichst\u00e4dt",
+      "lat": 48.9,
+      "lng": 11.21667,
+      "year": 1785,
+      "fall_date": null,
+      "mass": 3000.0
+    },
+    {
+      "name": "Ekeby",
+      "lat": 56.03333,
+      "lng": 13.0,
+      "year": 1939,
+      "fall_date": null,
+      "mass": 3336.0
+    },
+    {
+      "name": "Ekh Khera",
+      "lat": 28.26667,
+      "lng": 78.78333,
+      "year": 1916,
+      "fall_date": null,
+      "mass": 840.0
+    },
+    {
+      "name": "El Idrissia",
+      "lat": 34.41667,
+      "lng": 3.25,
+      "year": 1989,
+      "fall_date": null,
+      "mass": 10000.0
+    },
+    {
+      "name": "El Paso de Aguila",
+      "lat": 25.37,
+      "lng": -97.37,
+      "year": 1977,
+      "fall_date": null,
+      "mass": 17226.0
+    },
+    {
+      "name": "El Tigre",
+      "lat": 19.96722,
+      "lng": -103.05167,
+      "year": 1993,
+      "fall_date": "1993-12-23",
+      "mass": 5000.0
+    },
+    {
+      "name": "Elbert",
+      "lat": 39.24667,
+      "lng": -104.58817,
+      "year": 1998,
+      "fall_date": "1998-01-11",
+      "mass": 680.5
+    },
+    {
+      "name": "Elbogen",
+      "lat": 50.18333,
+      "lng": 12.73333,
+      "year": 1400,
+      "fall_date": null,
+      "mass": 107000.0
+    },
+    {
+      "name": "Elenovka",
+      "lat": 47.83333,
+      "lng": 37.66667,
+      "year": 1951,
+      "fall_date": null,
+      "mass": 54640.0
+    },
+    {
+      "name": "Ellemeet",
+      "lat": 51.75,
+      "lng": 4.0,
+      "year": 1925,
+      "fall_date": null,
+      "mass": 1470.0
+    },
+    {
+      "name": "Emmaville",
+      "lat": -29.46667,
+      "lng": 151.61667,
+      "year": 1900,
+      "fall_date": null,
+      "mass": 127.0
+    },
+    {
+      "name": "Enshi",
+      "lat": 30.3,
+      "lng": 109.5,
+      "year": 1974,
+      "fall_date": null,
+      "mass": 8000.0
+    },
+    {
+      "name": "Ensisheim",
+      "lat": 47.86667,
+      "lng": 7.35,
+      "year": 1492,
+      "fall_date": null,
+      "mass": 127000.0
+    },
+    {
+      "name": "Erakot",
+      "lat": 19.03333,
+      "lng": 81.89167,
+      "year": 1940,
+      "fall_date": null,
+      "mass": 113.0
+    },
+    {
+      "name": "Erevan",
+      "lat": 40.3,
+      "lng": 44.5,
+      "year": 1911,
+      "fall_date": null,
+      "mass": 107.2
+    },
+    {
+      "name": "Ergheo",
+      "lat": 1.16667,
+      "lng": 44.16667,
+      "year": 1889,
+      "fall_date": null,
+      "mass": 20000.0
+    },
+    {
+      "name": "Erxleben",
+      "lat": 52.21667,
+      "lng": 11.25,
+      "year": 1812,
+      "fall_date": null,
+      "mass": 2250.0
+    },
+    {
+      "name": "Esnandes",
+      "lat": 46.25,
+      "lng": -1.1,
+      "year": 1837,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Essebi",
+      "lat": 2.88333,
+      "lng": 30.83333,
+      "year": 1957,
+      "fall_date": null,
+      "mass": 500.0
+    },
+    {
+      "name": "Estherville",
+      "lat": 43.41667,
+      "lng": -94.83333,
+      "year": 1879,
+      "fall_date": null,
+      "mass": 320000.0
+    },
+    {
+      "name": "Farmington",
+      "lat": 39.75,
+      "lng": -97.03333,
+      "year": 1890,
+      "fall_date": null,
+      "mass": 89400.0
+    },
+    {
+      "name": "Farmville",
+      "lat": 35.55,
+      "lng": -77.53333,
+      "year": 1934,
+      "fall_date": null,
+      "mass": 56000.0
+    },
+    {
+      "name": "Favars",
+      "lat": 44.38333,
+      "lng": 2.81667,
+      "year": 1844,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Fayetteville",
+      "lat": 36.05,
+      "lng": -94.16667,
+      "year": 1934,
+      "fall_date": null,
+      "mass": 2360.0
+    },
+    {
+      "name": "Feid Chair",
+      "lat": 36.88333,
+      "lng": 8.45,
+      "year": 1875,
+      "fall_date": null,
+      "mass": 380.0
+    },
+    {
+      "name": "Felix",
+      "lat": 32.53333,
+      "lng": -87.16667,
+      "year": 1900,
+      "fall_date": null,
+      "mass": 3200.0
+    },
+    {
+      "name": "Fenghsien-Ku",
+      "lat": 34.6,
+      "lng": 116.75,
+      "year": 1924,
+      "fall_date": null,
+      "mass": 82.0
+    },
+    {
+      "name": "Ferguson",
+      "lat": 36.1,
+      "lng": -81.41667,
+      "year": 1889,
+      "fall_date": null,
+      "mass": 220.0
+    },
+    {
+      "name": "Fermo",
+      "lat": 43.18111,
+      "lng": 13.75333,
+      "year": 1996,
+      "fall_date": "1996-09-25",
+      "mass": 10200.0
+    },
+    {
+      "name": "Fisher",
+      "lat": 47.81667,
+      "lng": -96.85,
+      "year": 1894,
+      "fall_date": null,
+      "mass": 17600.0
+    },
+    {
+      "name": "Florence",
+      "lat": 30.83333,
+      "lng": -97.76667,
+      "year": 1922,
+      "fall_date": null,
+      "mass": 3640.0
+    },
+    {
+      "name": "Forest City",
+      "lat": 43.25,
+      "lng": -93.66667,
+      "year": 1890,
+      "fall_date": null,
+      "mass": 152000.0
+    },
+    {
+      "name": "Forest Vale",
+      "lat": -33.35,
+      "lng": 146.85833,
+      "year": 1942,
+      "fall_date": null,
+      "mass": 26000.0
+    },
+    {
+      "name": "Forksville",
+      "lat": 36.78333,
+      "lng": -78.08333,
+      "year": 1924,
+      "fall_date": null,
+      "mass": 6067.0
+    },
+    {
+      "name": "Forsbach",
+      "lat": 50.95,
+      "lng": 7.31667,
+      "year": 1900,
+      "fall_date": null,
+      "mass": 240.0
+    },
+    {
+      "name": "Forsyth",
+      "lat": 33.01667,
+      "lng": -83.96667,
+      "year": 1829,
+      "fall_date": null,
+      "mass": 16300.0
+    },
+    {
+      "name": "Fort Flatters",
+      "lat": 28.25,
+      "lng": 7.0,
+      "year": 1944,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Frankfort (stone)",
+      "lat": 34.48333,
+      "lng": -87.83333,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 650.0
+    },
+    {
+      "name": "Fuhe",
+      "lat": 31.47556,
+      "lng": 113.56694,
+      "year": 1945,
+      "fall_date": "1945-06",
+      "mass": 23000.0
+    },
+    {
+      "name": "Fukutomi",
+      "lat": 33.18333,
+      "lng": 130.2,
+      "year": 1882,
+      "fall_date": null,
+      "mass": 11620.0
+    },
+    {
+      "name": "Futtehpur",
+      "lat": 25.95,
+      "lng": 80.81667,
+      "year": 1822,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Fuyang",
+      "lat": 32.9,
+      "lng": 115.9,
+      "year": 1977,
+      "fall_date": null,
+      "mass": 2500.0
+    },
+    {
+      "name": "F\u00fcnen",
+      "lat": 55.33333,
+      "lng": 10.33333,
+      "year": 1654,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Galapian",
+      "lat": 44.3,
+      "lng": 0.4,
+      "year": 1826,
+      "fall_date": null,
+      "mass": 132.7
+    },
+    {
+      "name": "Galim (a)",
+      "lat": 7.05,
+      "lng": 12.43333,
+      "year": 1952,
+      "fall_date": null,
+      "mass": 36.1
+    },
+    {
+      "name": "Galim (b)",
+      "lat": 7.05,
+      "lng": 12.43333,
+      "year": 1952,
+      "fall_date": null,
+      "mass": 28.0
+    },
+    {
+      "name": "Galkiv",
+      "lat": 51.68333,
+      "lng": 30.78333,
+      "year": 1995,
+      "fall_date": "1995-01-12",
+      "mass": 5000.0
+    },
+    {
+      "name": "Gambat",
+      "lat": 27.35,
+      "lng": 68.53333,
+      "year": 1897,
+      "fall_date": null,
+      "mass": 6400.0
+    },
+    {
+      "name": "Gao-Guenie",
+      "lat": 11.65,
+      "lng": -2.18333,
+      "year": 1960,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Garhi Yasin",
+      "lat": 27.88333,
+      "lng": 68.53333,
+      "year": 1917,
+      "fall_date": null,
+      "mass": 380.0
+    },
+    {
+      "name": "Garland",
+      "lat": 41.68333,
+      "lng": -112.13333,
+      "year": 1950,
+      "fall_date": null,
+      "mass": 102.0
+    },
+    {
+      "name": "Gashua",
+      "lat": 12.85,
+      "lng": 11.03333,
+      "year": 1984,
+      "fall_date": null,
+      "mass": 4162.0
+    },
+    {
+      "name": "Gasseltepaoua",
+      "lat": 14.15083,
+      "lng": -2.04167,
+      "year": 2000,
+      "fall_date": "2000-08-22",
+      "mass": null
+    },
+    {
+      "name": "Geidam",
+      "lat": 12.91667,
+      "lng": 11.91667,
+      "year": 1950,
+      "fall_date": "1950-07-06",
+      "mass": 725.0
+    },
+    {
+      "name": "Gifu",
+      "lat": 35.53333,
+      "lng": 136.88333,
+      "year": 1909,
+      "fall_date": null,
+      "mass": 14290.0
+    },
+    {
+      "name": "Girgenti",
+      "lat": 37.31667,
+      "lng": 13.56667,
+      "year": 1853,
+      "fall_date": null,
+      "mass": 18000.0
+    },
+    {
+      "name": "Git-Git",
+      "lat": 9.6,
+      "lng": 9.91667,
+      "year": 1947,
+      "fall_date": null,
+      "mass": 480.0
+    },
+    {
+      "name": "Glanerbrug",
+      "lat": 52.2,
+      "lng": 6.86667,
+      "year": 1990,
+      "fall_date": null,
+      "mass": 670.0
+    },
+    {
+      "name": "Glanggang",
+      "lat": -7.25,
+      "lng": 107.7,
+      "year": 1939,
+      "fall_date": null,
+      "mass": 1303.0
+    },
+    {
+      "name": "Glasatovo",
+      "lat": 57.35,
+      "lng": 37.61667,
+      "year": 1918,
+      "fall_date": null,
+      "mass": 152000.0
+    },
+    {
+      "name": "Glatton",
+      "lat": 52.45972,
+      "lng": -0.3,
+      "year": 1991,
+      "fall_date": "1991-05-05",
+      "mass": 767.0
+    },
+    {
+      "name": "Gnadenfrei",
+      "lat": 50.66667,
+      "lng": 16.76667,
+      "year": 1879,
+      "fall_date": null,
+      "mass": 1750.0
+    },
+    {
+      "name": "Gopalpur",
+      "lat": 24.23333,
+      "lng": 89.05,
+      "year": 1865,
+      "fall_date": null,
+      "mass": 1600.0
+    },
+    {
+      "name": "Gorlovka",
+      "lat": 48.28333,
+      "lng": 38.08333,
+      "year": 1974,
+      "fall_date": null,
+      "mass": 3618.0
+    },
+    {
+      "name": "Granes",
+      "lat": 42.9,
+      "lng": 2.25,
+      "year": 1964,
+      "fall_date": null,
+      "mass": 9000.0
+    },
+    {
+      "name": "Grefsheim",
+      "lat": 60.66667,
+      "lng": 11.0,
+      "year": 1976,
+      "fall_date": null,
+      "mass": 45.5
+    },
+    {
+      "name": "Grimsby",
+      "lat": 43.2,
+      "lng": -79.61667,
+      "year": 2009,
+      "fall_date": "2009-09",
+      "mass": 215.0
+    },
+    {
+      "name": "Grosnaja",
+      "lat": 43.66667,
+      "lng": 45.38333,
+      "year": 1861,
+      "fall_date": null,
+      "mass": 3500.0
+    },
+    {
+      "name": "Gross-Divina",
+      "lat": 49.26667,
+      "lng": 18.71667,
+      "year": 1837,
+      "fall_date": null,
+      "mass": 10500.0
+    },
+    {
+      "name": "Grossliebenthal",
+      "lat": 46.35,
+      "lng": 30.58333,
+      "year": 1881,
+      "fall_date": null,
+      "mass": 8000.0
+    },
+    {
+      "name": "Grzempach",
+      "lat": 52.86667,
+      "lng": 16.63333,
+      "year": 1910,
+      "fall_date": null,
+      "mass": 690.0
+    },
+    {
+      "name": "Gr\u00fcneberg",
+      "lat": 51.93333,
+      "lng": 15.5,
+      "year": 1841,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Gualeguaych\u00fa",
+      "lat": -33.0,
+      "lng": -58.61667,
+      "year": 1932,
+      "fall_date": null,
+      "mass": 22000.0
+    },
+    {
+      "name": "Guangmingshan",
+      "lat": 39.80417,
+      "lng": 122.76389,
+      "year": 1996,
+      "fall_date": "1996-12-30",
+      "mass": 2910.0
+    },
+    {
+      "name": "Guangnan",
+      "lat": 24.1,
+      "lng": 105.0,
+      "year": 1983,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Guangrao",
+      "lat": 37.1,
+      "lng": 118.4,
+      "year": 1980,
+      "fall_date": null,
+      "mass": 1900.0
+    },
+    {
+      "name": "Guare\u00f1a",
+      "lat": 38.73333,
+      "lng": -6.01667,
+      "year": 1892,
+      "fall_date": null,
+      "mass": 39000.0
+    },
+    {
+      "name": "Guibga",
+      "lat": 13.5,
+      "lng": -0.68333,
+      "year": 1972,
+      "fall_date": null,
+      "mass": 288.0
+    },
+    {
+      "name": "Guidder",
+      "lat": 9.91667,
+      "lng": 13.98333,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 968.0
+    },
+    {
+      "name": "Gujargaon",
+      "lat": 22.98333,
+      "lng": 76.05,
+      "year": 1982,
+      "fall_date": null,
+      "mass": 2449.0
+    },
+    {
+      "name": "Gujba",
+      "lat": 11.49167,
+      "lng": 11.65833,
+      "year": 1984,
+      "fall_date": "1984-04-03",
+      "mass": 100000.0
+    },
+    {
+      "name": "Gumoschnik",
+      "lat": 42.9,
+      "lng": 24.7,
+      "year": 1904,
+      "fall_date": null,
+      "mass": 5700.0
+    },
+    {
+      "name": "Gurram Konda",
+      "lat": 13.78333,
+      "lng": 78.56667,
+      "year": 1814,
+      "fall_date": null,
+      "mass": 28.0
+    },
+    {
+      "name": "Gursum",
+      "lat": 9.36667,
+      "lng": 42.41667,
+      "year": 1981,
+      "fall_date": null,
+      "mass": 34650.0
+    },
+    {
+      "name": "Gu\u00eaa",
+      "lat": 43.76667,
+      "lng": 20.23333,
+      "year": 1891,
+      "fall_date": null,
+      "mass": 1915.0
+    },
+    {
+      "name": "Gyokukei",
+      "lat": 35.0,
+      "lng": 127.5,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 1320.0
+    },
+    {
+      "name": "G\u00fctersloh",
+      "lat": 51.91667,
+      "lng": 8.38333,
+      "year": 1851,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Hachi-oji",
+      "lat": 35.65,
+      "lng": 139.33333,
+      "year": 1817,
+      "fall_date": null,
+      "mass": 0.2
+    },
+    {
+      "name": "Hainaut",
+      "lat": 50.31667,
+      "lng": 3.73333,
+      "year": 1934,
+      "fall_date": null,
+      "mass": 9000.0
+    },
+    {
+      "name": "Hallingeberg",
+      "lat": 57.81667,
+      "lng": 16.23333,
+      "year": 1944,
+      "fall_date": null,
+      "mass": 1456.0
+    },
+    {
+      "name": "Hamlet",
+      "lat": 41.38333,
+      "lng": -86.6,
+      "year": 1959,
+      "fall_date": null,
+      "mass": 3710.0
+    },
+    {
+      "name": "Haraiya",
+      "lat": 26.8,
+      "lng": 82.53333,
+      "year": 1878,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Haripura",
+      "lat": 28.38333,
+      "lng": 75.78333,
+      "year": 1921,
+      "fall_date": null,
+      "mass": 315.0
+    },
+    {
+      "name": "Harleton",
+      "lat": 32.675,
+      "lng": -94.51167,
+      "year": 1961,
+      "fall_date": null,
+      "mass": 8360.0
+    },
+    {
+      "name": "Harrison County",
+      "lat": 38.25,
+      "lng": -86.16667,
+      "year": 1859,
+      "fall_date": null,
+      "mass": 680.0
+    },
+    {
+      "name": "Hashima",
+      "lat": 35.2945,
+      "lng": 136.70033,
+      "year": 1910,
+      "fall_date": null,
+      "mass": 1110.6
+    },
+    {
+      "name": "Hassi-Jekna",
+      "lat": 28.95,
+      "lng": 0.81667,
+      "year": 1890,
+      "fall_date": null,
+      "mass": 1250.0
+    },
+    {
+      "name": "Hatford",
+      "lat": 51.65,
+      "lng": -1.51667,
+      "year": 1628,
+      "fall_date": null,
+      "mass": 29000.0
+    },
+    {
+      "name": "Haver\u00f6",
+      "lat": 60.24556,
+      "lng": 22.06194,
+      "year": 1971,
+      "fall_date": null,
+      "mass": 1544.0
+    },
+    {
+      "name": "Hedeskoga",
+      "lat": 55.46667,
+      "lng": 13.78333,
+      "year": 1922,
+      "fall_date": null,
+      "mass": 3500.0
+    },
+    {
+      "name": "Hedjaz",
+      "lat": 27.33333,
+      "lng": 35.66667,
+      "year": 1910,
+      "fall_date": null,
+      "mass": 6100.0
+    },
+    {
+      "name": "Heredia",
+      "lat": 10.0,
+      "lng": -84.1,
+      "year": 1857,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Hessle",
+      "lat": 59.85,
+      "lng": 17.66667,
+      "year": 1869,
+      "fall_date": null,
+      "mass": 20000.0
+    },
+    {
+      "name": "Higashi-koen",
+      "lat": 33.6,
+      "lng": 130.43333,
+      "year": 1897,
+      "fall_date": null,
+      "mass": 750.0
+    },
+    {
+      "name": "High Possil",
+      "lat": 55.9,
+      "lng": -4.23333,
+      "year": 1804,
+      "fall_date": null,
+      "mass": 4500.0
+    },
+    {
+      "name": "Hiroshima",
+      "lat": 34.45,
+      "lng": 132.38333,
+      "year": 2003,
+      "fall_date": "2003-02-01",
+      "mass": 414.0
+    },
+    {
+      "name": "Hoima",
+      "lat": 1.345,
+      "lng": 31.47278,
+      "year": 2003,
+      "fall_date": null,
+      "mass": 167.7
+    },
+    {
+      "name": "Holbrook",
+      "lat": 34.9,
+      "lng": -110.18333,
+      "year": 1912,
+      "fall_date": null,
+      "mass": 220000.0
+    },
+    {
+      "name": "Holetta",
+      "lat": 9.06667,
+      "lng": 38.41667,
+      "year": 1923,
+      "fall_date": null,
+      "mass": 1415.0
+    },
+    {
+      "name": "Homestead",
+      "lat": 41.8,
+      "lng": -91.86667,
+      "year": 1875,
+      "fall_date": null,
+      "mass": 230000.0
+    },
+    {
+      "name": "Honolulu",
+      "lat": 21.3,
+      "lng": -157.86667,
+      "year": 1825,
+      "fall_date": null,
+      "mass": 2420.0
+    },
+    {
+      "name": "Hotse",
+      "lat": 35.66667,
+      "lng": 115.5,
+      "year": 1956,
+      "fall_date": null,
+      "mass": 180.0
+    },
+    {
+      "name": "Hoxie",
+      "lat": 39.35,
+      "lng": -100.45,
+      "year": 1963,
+      "fall_date": null,
+      "mass": 266.1
+    },
+    {
+      "name": "Hraschina",
+      "lat": 46.1,
+      "lng": 16.33333,
+      "year": 1751,
+      "fall_date": null,
+      "mass": 49000.0
+    },
+    {
+      "name": "Huaxi",
+      "lat": 26.46469,
+      "lng": 106.63241,
+      "year": 2010,
+      "fall_date": "2010-07-13",
+      "mass": 1600.0
+    },
+    {
+      "name": "Hungen",
+      "lat": 50.3,
+      "lng": 8.91667,
+      "year": 1877,
+      "fall_date": null,
+      "mass": 112.0
+    },
+    {
+      "name": "Hvittis",
+      "lat": 61.18333,
+      "lng": 22.68333,
+      "year": 1901,
+      "fall_date": null,
+      "mass": 14000.0
+    },
+    {
+      "name": "H\u00f6kmark",
+      "lat": 64.43333,
+      "lng": 21.2,
+      "year": 1954,
+      "fall_date": null,
+      "mass": 305.5
+    },
+    {
+      "name": "Ibbenb\u00fcren",
+      "lat": 52.28333,
+      "lng": 7.7,
+      "year": 1870,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Ibitira",
+      "lat": -20.0,
+      "lng": -45.0,
+      "year": 1957,
+      "fall_date": null,
+      "mass": 2500.0
+    },
+    {
+      "name": "Ibrisim",
+      "lat": 38.0,
+      "lng": 35.0,
+      "year": 1949,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Ichkala",
+      "lat": 58.2,
+      "lng": 82.93333,
+      "year": 1936,
+      "fall_date": null,
+      "mass": 3973.0
+    },
+    {
+      "name": "Idutywa",
+      "lat": -32.1,
+      "lng": 28.33333,
+      "year": 1956,
+      "fall_date": null,
+      "mass": 3457.0
+    },
+    {
+      "name": "Iguaracu",
+      "lat": -23.2,
+      "lng": -51.83333,
+      "year": 1977,
+      "fall_date": "1977-10",
+      "mass": 1200.0
+    },
+    {
+      "name": "Ijopega",
+      "lat": -6.03333,
+      "lng": 145.36667,
+      "year": 1975,
+      "fall_date": null,
+      "mass": 7330.0
+    },
+    {
+      "name": "Indarch",
+      "lat": 39.75,
+      "lng": 46.66667,
+      "year": 1891,
+      "fall_date": null,
+      "mass": 27000.0
+    },
+    {
+      "name": "Independence",
+      "lat": 39.08333,
+      "lng": -94.4,
+      "year": 1917,
+      "fall_date": null,
+      "mass": 880.0
+    },
+    {
+      "name": "Inner Mongolia",
+      "lat": 41.0,
+      "lng": 112.0,
+      "year": 1963,
+      "fall_date": null,
+      "mass": 3000.0
+    },
+    {
+      "name": "Innisfree",
+      "lat": 53.415,
+      "lng": -111.3375,
+      "year": 1977,
+      "fall_date": null,
+      "mass": 4576.0
+    },
+    {
+      "name": "Ipiranga",
+      "lat": -25.5,
+      "lng": -54.5,
+      "year": 1972,
+      "fall_date": null,
+      "mass": 7000.0
+    },
+    {
+      "name": "Ishinga",
+      "lat": -8.93333,
+      "lng": 33.8,
+      "year": 1954,
+      "fall_date": null,
+      "mass": 1300.0
+    },
+    {
+      "name": "Isthilart",
+      "lat": -31.18333,
+      "lng": -57.95,
+      "year": 1928,
+      "fall_date": null,
+      "mass": 3050.0
+    },
+    {
+      "name": "Itapicuru-Mirim",
+      "lat": -3.4,
+      "lng": -44.33333,
+      "year": 1879,
+      "fall_date": null,
+      "mass": 2024.0
+    },
+    {
+      "name": "Itqiy",
+      "lat": 26.59083,
+      "lng": -12.95217,
+      "year": 1990,
+      "fall_date": null,
+      "mass": 4720.0
+    },
+    {
+      "name": "Ivuna",
+      "lat": -8.41667,
+      "lng": 32.43333,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 704.5
+    },
+    {
+      "name": "Jackalsfontein",
+      "lat": -32.5,
+      "lng": 21.9,
+      "year": 1903,
+      "fall_date": null,
+      "mass": 48000.0
+    },
+    {
+      "name": "Jajh deh Kot Lalu",
+      "lat": 26.75,
+      "lng": 68.41667,
+      "year": 1926,
+      "fall_date": null,
+      "mass": 973.0
+    },
+    {
+      "name": "Jalandhar",
+      "lat": 31.0,
+      "lng": 75.0,
+      "year": 1621,
+      "fall_date": null,
+      "mass": 1967.0
+    },
+    {
+      "name": "Jamkheir",
+      "lat": 18.75,
+      "lng": 75.33333,
+      "year": 1866,
+      "fall_date": null,
+      "mass": 22.0
+    },
+    {
+      "name": "Jartai",
+      "lat": 39.7,
+      "lng": 105.8,
+      "year": 1979,
+      "fall_date": null,
+      "mass": 20500.0
+    },
+    {
+      "name": "Jelica",
+      "lat": 43.83333,
+      "lng": 20.44167,
+      "year": 1889,
+      "fall_date": null,
+      "mass": 34000.0
+    },
+    {
+      "name": "Jesenice",
+      "lat": 46.42137,
+      "lng": 14.05217,
+      "year": 2009,
+      "fall_date": "2009-04-09",
+      "mass": 3667.0
+    },
+    {
+      "name": "Jhung",
+      "lat": 31.3,
+      "lng": 72.38333,
+      "year": 1873,
+      "fall_date": null,
+      "mass": 5900.0
+    },
+    {
+      "name": "Jiange",
+      "lat": 31.91667,
+      "lng": 104.91667,
+      "year": 1964,
+      "fall_date": null,
+      "mass": 222.0
+    },
+    {
+      "name": "Jianshi",
+      "lat": 30.80833,
+      "lng": 109.5,
+      "year": 1890,
+      "fall_date": null,
+      "mass": 600000.0
+    },
+    {
+      "name": "Jilin",
+      "lat": 44.05,
+      "lng": 126.16667,
+      "year": 1976,
+      "fall_date": null,
+      "mass": 4000000.0
+    },
+    {
+      "name": "Jodiya",
+      "lat": 22.68,
+      "lng": 70.31333,
+      "year": 2006,
+      "fall_date": null,
+      "mass": 100.0
+    },
+    {
+      "name": "Jodzie",
+      "lat": 55.7,
+      "lng": 24.4,
+      "year": 1877,
+      "fall_date": null,
+      "mass": 30.0
+    },
+    {
+      "name": "Johnstown",
+      "lat": 40.35,
+      "lng": -104.9,
+      "year": 1924,
+      "fall_date": null,
+      "mass": 40300.0
+    },
+    {
+      "name": "Jolomba",
+      "lat": -11.85,
+      "lng": 15.83333,
+      "year": 1974,
+      "fall_date": null,
+      "mass": 483.0
+    },
+    {
+      "name": "Jonzac",
+      "lat": 45.43333,
+      "lng": -0.45,
+      "year": 1819,
+      "fall_date": null,
+      "mass": 5000.0
+    },
+    {
+      "name": "Juancheng",
+      "lat": 35.5,
+      "lng": 115.41667,
+      "year": 1997,
+      "fall_date": "1997-02-15",
+      "mass": 100000.0
+    },
+    {
+      "name": "Judesegeri",
+      "lat": 12.85,
+      "lng": 76.8,
+      "year": 1876,
+      "fall_date": null,
+      "mass": 680.0
+    },
+    {
+      "name": "Jumapalo",
+      "lat": -7.71667,
+      "lng": 111.2,
+      "year": 1984,
+      "fall_date": null,
+      "mass": 32490.0
+    },
+    {
+      "name": "Junan",
+      "lat": 35.2,
+      "lng": 118.8,
+      "year": 1976,
+      "fall_date": null,
+      "mass": 950.0
+    },
+    {
+      "name": "Juromenha",
+      "lat": 38.74028,
+      "lng": -7.27,
+      "year": 1968,
+      "fall_date": null,
+      "mass": 25250.0
+    },
+    {
+      "name": "Juvinas",
+      "lat": 44.71667,
+      "lng": 4.3,
+      "year": 1821,
+      "fall_date": null,
+      "mass": 91000.0
+    },
+    {
+      "name": "Kaba",
+      "lat": 47.35,
+      "lng": 21.3,
+      "year": 1857,
+      "fall_date": null,
+      "mass": 3000.0
+    },
+    {
+      "name": "Kabo",
+      "lat": 11.85,
+      "lng": 8.21667,
+      "year": 1971,
+      "fall_date": null,
+      "mass": 13400.0
+    },
+    {
+      "name": "Kadonah",
+      "lat": 27.08333,
+      "lng": 78.33333,
+      "year": 1822,
+      "fall_date": null,
+      "mass": 89.0
+    },
+    {
+      "name": "Kaee",
+      "lat": 27.25,
+      "lng": 79.96667,
+      "year": 1838,
+      "fall_date": null,
+      "mass": 230.0
+    },
+    {
+      "name": "Kagarlyk",
+      "lat": 49.86667,
+      "lng": 30.83333,
+      "year": 1908,
+      "fall_date": null,
+      "mass": 1900.0
+    },
+    {
+      "name": "Kaidun",
+      "lat": 15.0,
+      "lng": 48.3,
+      "year": 1980,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Kainsaz",
+      "lat": 55.43333,
+      "lng": 53.25,
+      "year": 1937,
+      "fall_date": null,
+      "mass": 200000.0
+    },
+    {
+      "name": "Kakangari",
+      "lat": 12.38333,
+      "lng": 78.51667,
+      "year": 1890,
+      "fall_date": null,
+      "mass": 350.0
+    },
+    {
+      "name": "Kakowa",
+      "lat": 45.13333,
+      "lng": 21.66667,
+      "year": 1858,
+      "fall_date": null,
+      "mass": 577.0
+    },
+    {
+      "name": "Kalaba",
+      "lat": -6.83333,
+      "lng": 29.5,
+      "year": 1951,
+      "fall_date": null,
+      "mass": 950.0
+    },
+    {
+      "name": "Kalumbi",
+      "lat": 17.83333,
+      "lng": 73.98333,
+      "year": 1879,
+      "fall_date": null,
+      "mass": 4500.0
+    },
+    {
+      "name": "Kamalpur",
+      "lat": 26.03333,
+      "lng": 81.46667,
+      "year": 1942,
+      "fall_date": null,
+      "mass": 2770.0
+    },
+    {
+      "name": "Kamiomi",
+      "lat": 36.04167,
+      "lng": 139.95667,
+      "year": 1913,
+      "fall_date": null,
+      "mass": 448.0
+    },
+    {
+      "name": "Kamsagar",
+      "lat": 14.18333,
+      "lng": 75.8,
+      "year": 1902,
+      "fall_date": null,
+      "mass": 1293.0
+    },
+    {
+      "name": "Kandahar (Afghanistan)",
+      "lat": 31.6,
+      "lng": 65.78333,
+      "year": 1959,
+      "fall_date": null,
+      "mass": 299.0
+    },
+    {
+      "name": "Kangean",
+      "lat": -7.0,
+      "lng": 115.5,
+      "year": 1908,
+      "fall_date": null,
+      "mass": 1630.0
+    },
+    {
+      "name": "Kangra Valley",
+      "lat": 32.08333,
+      "lng": 76.3,
+      "year": 1897,
+      "fall_date": null,
+      "mass": 400.0
+    },
+    {
+      "name": "Kapoeta",
+      "lat": 4.7,
+      "lng": 33.63333,
+      "year": 1942,
+      "fall_date": null,
+      "mass": 11355.0
+    },
+    {
+      "name": "Kaprada",
+      "lat": 20.33916,
+      "lng": 73.22329,
+      "year": 2004,
+      "fall_date": null,
+      "mass": 1600.0
+    },
+    {
+      "name": "Kaptal-Aryk",
+      "lat": 42.45,
+      "lng": 73.36667,
+      "year": 1937,
+      "fall_date": null,
+      "mass": 3500.0
+    },
+    {
+      "name": "Karakol",
+      "lat": 47.21667,
+      "lng": 81.01667,
+      "year": 1840,
+      "fall_date": null,
+      "mass": 3000.0
+    },
+    {
+      "name": "Karatu",
+      "lat": -3.5,
+      "lng": 35.58333,
+      "year": 1963,
+      "fall_date": null,
+      "mass": 2220.0
+    },
+    {
+      "name": "Karewar",
+      "lat": 12.9,
+      "lng": 7.15,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 180.0
+    },
+    {
+      "name": "Karkh",
+      "lat": 27.8,
+      "lng": 67.16667,
+      "year": 1905,
+      "fall_date": null,
+      "mass": 22000.0
+    },
+    {
+      "name": "Karloowala",
+      "lat": 31.58333,
+      "lng": 71.6,
+      "year": 1955,
+      "fall_date": "1955-07-21",
+      "mass": 2950.0
+    },
+    {
+      "name": "Karoonda",
+      "lat": -35.08333,
+      "lng": 139.91667,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 41730.0
+    },
+    {
+      "name": "Kasamatsu",
+      "lat": 35.36667,
+      "lng": 136.76667,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 710.0
+    },
+    {
+      "name": "Kasauli",
+      "lat": 29.58333,
+      "lng": 77.58333,
+      "year": 2003,
+      "fall_date": "2003-11-02",
+      "mass": 16820.0
+    },
+    {
+      "name": "Katagum",
+      "lat": 11.33333,
+      "lng": 10.08333,
+      "year": 1999,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Kavarpura",
+      "lat": 25.14333,
+      "lng": 75.81333,
+      "year": 2006,
+      "fall_date": null,
+      "mass": 6800.0
+    },
+    {
+      "name": "Kayakent",
+      "lat": 39.26333,
+      "lng": 31.78,
+      "year": 1961,
+      "fall_date": null,
+      "mass": 85000.0
+    },
+    {
+      "name": "Kediri",
+      "lat": -7.75,
+      "lng": 112.01667,
+      "year": 1940,
+      "fall_date": null,
+      "mass": 3300.0
+    },
+    {
+      "name": "Kemer",
+      "lat": 36.54194,
+      "lng": 29.41822,
+      "year": 2008,
+      "fall_date": "2008-03-03",
+      "mass": 5760.0
+    },
+    {
+      "name": "Kendleton",
+      "lat": 29.45,
+      "lng": -96.0,
+      "year": 1939,
+      "fall_date": null,
+      "mass": 6937.0
+    },
+    {
+      "name": "Kendrapara",
+      "lat": 20.4625,
+      "lng": 86.70278,
+      "year": 2003,
+      "fall_date": "2003-09-27",
+      "mass": 6669.2
+    },
+    {
+      "name": "Kerilis",
+      "lat": 48.4,
+      "lng": -3.3,
+      "year": 1874,
+      "fall_date": null,
+      "mass": 5000.0
+    },
+    {
+      "name": "Kernouve",
+      "lat": 48.11667,
+      "lng": -3.08333,
+      "year": 1869,
+      "fall_date": null,
+      "mass": 80000.0
+    },
+    {
+      "name": "Kesen",
+      "lat": 38.98333,
+      "lng": 141.61667,
+      "year": 1850,
+      "fall_date": null,
+      "mass": 135000.0
+    },
+    {
+      "name": "Khairpur",
+      "lat": 29.53333,
+      "lng": 72.3,
+      "year": 1873,
+      "fall_date": null,
+      "mass": 13600.0
+    },
+    {
+      "name": "Khanpur",
+      "lat": 25.55,
+      "lng": 83.11667,
+      "year": 1932,
+      "fall_date": null,
+      "mass": 3698.0
+    },
+    {
+      "name": "Kharkov",
+      "lat": 50.625,
+      "lng": 35.075,
+      "year": 1787,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Kheragur",
+      "lat": 26.95,
+      "lng": 77.88333,
+      "year": 1860,
+      "fall_date": null,
+      "mass": 450.0
+    },
+    {
+      "name": "Khetri",
+      "lat": 28.01667,
+      "lng": 75.81667,
+      "year": 1867,
+      "fall_date": null,
+      "mass": 100.0
+    },
+    {
+      "name": "Khmelevka",
+      "lat": 56.75,
+      "lng": 75.33333,
+      "year": 1929,
+      "fall_date": null,
+      "mass": 6109.0
+    },
+    {
+      "name": "Khohar",
+      "lat": 25.1,
+      "lng": 81.53333,
+      "year": 1910,
+      "fall_date": null,
+      "mass": 9700.0
+    },
+    {
+      "name": "Khor Temiki",
+      "lat": 16.0,
+      "lng": 36.0,
+      "year": 1932,
+      "fall_date": null,
+      "mass": 3200.0
+    },
+    {
+      "name": "Kidairat",
+      "lat": 14.0,
+      "lng": 28.0,
+      "year": 1983,
+      "fall_date": null,
+      "mass": 100000.0
+    },
+    {
+      "name": "Kiel",
+      "lat": 54.4,
+      "lng": 10.15,
+      "year": 1962,
+      "fall_date": null,
+      "mass": 737.6
+    },
+    {
+      "name": "Kiffa",
+      "lat": 16.58333,
+      "lng": -11.33333,
+      "year": 1970,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Kijima (1906)",
+      "lat": 36.85,
+      "lng": 138.38333,
+      "year": 1906,
+      "fall_date": null,
+      "mass": 331.0
+    },
+    {
+      "name": "Kikino",
+      "lat": 55.0,
+      "lng": 34.0,
+      "year": 1809,
+      "fall_date": null,
+      "mass": 195.0
+    },
+    {
+      "name": "Kilabo",
+      "lat": 12.76667,
+      "lng": 9.8,
+      "year": 2002,
+      "fall_date": "2002-07-21",
+      "mass": 19000.0
+    },
+    {
+      "name": "Kilbourn",
+      "lat": 43.58333,
+      "lng": -89.6,
+      "year": 1911,
+      "fall_date": null,
+      "mass": 772.0
+    },
+    {
+      "name": "Killeter",
+      "lat": 54.66667,
+      "lng": -7.66667,
+      "year": 1844,
+      "fall_date": null,
+      "mass": 140.0
+    },
+    {
+      "name": "Kingai",
+      "lat": 11.63333,
+      "lng": 24.68333,
+      "year": 1967,
+      "fall_date": null,
+      "mass": 67.4
+    },
+    {
+      "name": "Kirbyville",
+      "lat": 30.75,
+      "lng": -95.95,
+      "year": 1906,
+      "fall_date": null,
+      "mass": 97.7
+    },
+    {
+      "name": "Kisvars\u00e1ny",
+      "lat": 48.16667,
+      "lng": 22.30833,
+      "year": 1914,
+      "fall_date": null,
+      "mass": 1550.0
+    },
+    {
+      "name": "Kitchener",
+      "lat": 43.38333,
+      "lng": -80.38333,
+      "year": 1998,
+      "fall_date": "1998-07-12",
+      "mass": 202.6
+    },
+    {
+      "name": "Klein-Wenden",
+      "lat": 51.6,
+      "lng": 10.8,
+      "year": 1843,
+      "fall_date": null,
+      "mass": 3250.0
+    },
+    {
+      "name": "Knyahinya",
+      "lat": 48.9,
+      "lng": 22.4,
+      "year": 1866,
+      "fall_date": null,
+      "mass": 500000.0
+    },
+    {
+      "name": "Kobe",
+      "lat": 34.73333,
+      "lng": 135.16667,
+      "year": 1999,
+      "fall_date": "1999-09-26",
+      "mass": 136.0
+    },
+    {
+      "name": "Kokubunji",
+      "lat": 34.3,
+      "lng": 133.95,
+      "year": 1986,
+      "fall_date": null,
+      "mass": 11510.0
+    },
+    {
+      "name": "Komagome",
+      "lat": 35.73333,
+      "lng": 139.75,
+      "year": 1926,
+      "fall_date": null,
+      "mass": 238.0
+    },
+    {
+      "name": "Konovo",
+      "lat": 42.51667,
+      "lng": 26.16667,
+      "year": 1931,
+      "fall_date": "1931-05-26",
+      "mass": 90.0
+    },
+    {
+      "name": "Krasnoi-Ugol",
+      "lat": 54.03333,
+      "lng": 40.9,
+      "year": 1829,
+      "fall_date": null,
+      "mass": 2440.0
+    },
+    {
+      "name": "Krasnyi Klyuch",
+      "lat": 54.33333,
+      "lng": 56.08333,
+      "year": 1946,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Krutikha",
+      "lat": 56.8,
+      "lng": 77.0,
+      "year": 1906,
+      "fall_date": null,
+      "mass": 845.2
+    },
+    {
+      "name": "Krymka",
+      "lat": 47.83333,
+      "lng": 30.76667,
+      "year": 1946,
+      "fall_date": null,
+      "mass": 50000.0
+    },
+    {
+      "name": "Kr\u00e4henberg",
+      "lat": 49.32694,
+      "lng": 7.46472,
+      "year": 1869,
+      "fall_date": null,
+      "mass": 16500.0
+    },
+    {
+      "name": "Kukschin",
+      "lat": 51.15,
+      "lng": 31.7,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 2250.0
+    },
+    {
+      "name": "Kulak",
+      "lat": 30.73111,
+      "lng": 66.80222,
+      "year": 1961,
+      "fall_date": null,
+      "mass": 453.6
+    },
+    {
+      "name": "Kuleschovka",
+      "lat": 50.75,
+      "lng": 33.5,
+      "year": 1811,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Kulp",
+      "lat": 41.11667,
+      "lng": 45.0,
+      "year": 1906,
+      "fall_date": null,
+      "mass": 3719.0
+    },
+    {
+      "name": "Kunashak",
+      "lat": 55.78333,
+      "lng": 61.36667,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 200000.0
+    },
+    {
+      "name": "Kunya-Urgench",
+      "lat": 42.25,
+      "lng": 59.2,
+      "year": 1998,
+      "fall_date": "1998-06-20",
+      "mass": 1100000.0
+    },
+    {
+      "name": "Kushiike",
+      "lat": 37.05,
+      "lng": 138.38333,
+      "year": 1920,
+      "fall_date": null,
+      "mass": 4460.0
+    },
+    {
+      "name": "Kusiali",
+      "lat": 29.68333,
+      "lng": 78.38333,
+      "year": 1860,
+      "fall_date": null,
+      "mass": 5.0
+    },
+    {
+      "name": "Kutais",
+      "lat": 44.51667,
+      "lng": 39.3,
+      "year": 1977,
+      "fall_date": null,
+      "mass": 23.0
+    },
+    {
+      "name": "Kuttippuram",
+      "lat": 10.83333,
+      "lng": 76.03333,
+      "year": 1914,
+      "fall_date": null,
+      "mass": 45000.0
+    },
+    {
+      "name": "Kuznetzovo",
+      "lat": 55.2,
+      "lng": 75.33333,
+      "year": 1932,
+      "fall_date": null,
+      "mass": 4047.0
+    },
+    {
+      "name": "Kyushu",
+      "lat": 32.03333,
+      "lng": 130.63333,
+      "year": 1886,
+      "fall_date": null,
+      "mass": 45000.0
+    },
+    {
+      "name": "L'Aigle",
+      "lat": 48.76667,
+      "lng": 0.63333,
+      "year": 1803,
+      "fall_date": null,
+      "mass": 37000.0
+    },
+    {
+      "name": "La B\u00e9casse",
+      "lat": 47.08333,
+      "lng": 1.75,
+      "year": 1879,
+      "fall_date": null,
+      "mass": 2800.0
+    },
+    {
+      "name": "La Charca",
+      "lat": 20.66667,
+      "lng": -101.28333,
+      "year": 1878,
+      "fall_date": null,
+      "mass": 399.0
+    },
+    {
+      "name": "La Colina",
+      "lat": -37.33333,
+      "lng": -61.53333,
+      "year": 1924,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "La Criolla",
+      "lat": -31.23333,
+      "lng": -58.16667,
+      "year": 1985,
+      "fall_date": null,
+      "mass": 45000.0
+    },
+    {
+      "name": "Laborel",
+      "lat": 44.28333,
+      "lng": 5.58333,
+      "year": 1871,
+      "fall_date": null,
+      "mass": 3833.0
+    },
+    {
+      "name": "Lahrauli",
+      "lat": 26.78333,
+      "lng": 82.71667,
+      "year": 1955,
+      "fall_date": null,
+      "mass": 900.0
+    },
+    {
+      "name": "Lakangaon",
+      "lat": 21.86667,
+      "lng": 76.03333,
+      "year": 1910,
+      "fall_date": null,
+      "mass": 212.5
+    },
+    {
+      "name": "Lalitpur",
+      "lat": 24.45,
+      "lng": 78.56667,
+      "year": 1887,
+      "fall_date": null,
+      "mass": 372.0
+    },
+    {
+      "name": "Lancon",
+      "lat": 43.75,
+      "lng": 5.11667,
+      "year": 1897,
+      "fall_date": null,
+      "mass": 7000.0
+    },
+    {
+      "name": "Lanc\u00e9",
+      "lat": 47.7,
+      "lng": 1.06667,
+      "year": 1872,
+      "fall_date": null,
+      "mass": 51700.0
+    },
+    {
+      "name": "Lanxi",
+      "lat": 46.24167,
+      "lng": 126.19611,
+      "year": 1986,
+      "fall_date": "1986-06-10",
+      "mass": 1282.0
+    },
+    {
+      "name": "Lanzenkirchen",
+      "lat": 47.75,
+      "lng": 16.23333,
+      "year": 1925,
+      "fall_date": null,
+      "mass": 7000.0
+    },
+    {
+      "name": "Laochenzhen",
+      "lat": 33.13333,
+      "lng": 115.16667,
+      "year": 1987,
+      "fall_date": "1987-02-23",
+      "mass": 14250.0
+    },
+    {
+      "name": "Launton",
+      "lat": 51.9,
+      "lng": -1.11667,
+      "year": 1830,
+      "fall_date": null,
+      "mass": 1060.0
+    },
+    {
+      "name": "Lavrentievka",
+      "lat": 52.45,
+      "lng": 51.56667,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 800.0
+    },
+    {
+      "name": "Le Pressoir",
+      "lat": 47.16667,
+      "lng": 0.43333,
+      "year": 1845,
+      "fall_date": null,
+      "mass": 3000.0
+    },
+    {
+      "name": "Le Teilleul",
+      "lat": 48.53333,
+      "lng": -0.86667,
+      "year": 1845,
+      "fall_date": null,
+      "mass": 780.0
+    },
+    {
+      "name": "Leedey",
+      "lat": 35.88333,
+      "lng": -99.33333,
+      "year": 1943,
+      "fall_date": null,
+      "mass": 51500.0
+    },
+    {
+      "name": "Leeuwfontein",
+      "lat": -25.66667,
+      "lng": 28.36667,
+      "year": 1912,
+      "fall_date": null,
+      "mass": 460.0
+    },
+    {
+      "name": "Leighlinbridge",
+      "lat": 52.66667,
+      "lng": -6.96667,
+      "year": 1999,
+      "fall_date": "1999-11-28",
+      "mass": 271.4
+    },
+    {
+      "name": "Leighton",
+      "lat": 34.58333,
+      "lng": -87.5,
+      "year": 1907,
+      "fall_date": null,
+      "mass": 877.0
+    },
+    {
+      "name": "Leonovka",
+      "lat": 52.26667,
+      "lng": 32.85,
+      "year": 1900,
+      "fall_date": null,
+      "mass": 700.0
+    },
+    {
+      "name": "Les Ormes",
+      "lat": 48.35,
+      "lng": 3.25,
+      "year": 1857,
+      "fall_date": null,
+      "mass": 125.0
+    },
+    {
+      "name": "Lesves",
+      "lat": 50.36667,
+      "lng": 4.73333,
+      "year": 1896,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Lichtenberg",
+      "lat": -26.15,
+      "lng": 26.18333,
+      "year": 1973,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Lillaverke",
+      "lat": 56.65,
+      "lng": 15.86667,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 6862.0
+    },
+    {
+      "name": "Limerick",
+      "lat": 52.56667,
+      "lng": -8.78333,
+      "year": 1813,
+      "fall_date": null,
+      "mass": 50000.0
+    },
+    {
+      "name": "Linum",
+      "lat": 52.75,
+      "lng": 12.9,
+      "year": 1854,
+      "fall_date": null,
+      "mass": 1862.0
+    },
+    {
+      "name": "Lishui",
+      "lat": 31.63333,
+      "lng": 118.98333,
+      "year": 1978,
+      "fall_date": null,
+      "mass": 498.0
+    },
+    {
+      "name": "Lissa",
+      "lat": 50.2,
+      "lng": 14.85,
+      "year": 1808,
+      "fall_date": null,
+      "mass": 12800.0
+    },
+    {
+      "name": "Little Piney",
+      "lat": 37.91667,
+      "lng": -92.08333,
+      "year": 1839,
+      "fall_date": null,
+      "mass": 491.0
+    },
+    {
+      "name": "Lixna",
+      "lat": 56.0,
+      "lng": 26.43333,
+      "year": 1820,
+      "fall_date": null,
+      "mass": 5213.0
+    },
+    {
+      "name": "Lodran",
+      "lat": 29.53333,
+      "lng": 71.8,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Lohawat",
+      "lat": 26.96556,
+      "lng": 72.62667,
+      "year": 1994,
+      "fall_date": "1994-10-30",
+      "mass": 40000.0
+    },
+    {
+      "name": "Lorton",
+      "lat": 38.70066,
+      "lng": -77.21163,
+      "year": 2010,
+      "fall_date": "2010-01-18",
+      "mass": 329.7
+    },
+    {
+      "name": "Los Martinez",
+      "lat": 38.0,
+      "lng": -0.83333,
+      "year": 1894,
+      "fall_date": null,
+      "mass": 25.0
+    },
+    {
+      "name": "Lost City",
+      "lat": 36.00833,
+      "lng": -95.15,
+      "year": 1970,
+      "fall_date": null,
+      "mass": 17000.0
+    },
+    {
+      "name": "Louisville",
+      "lat": 38.25,
+      "lng": -85.75,
+      "year": 1977,
+      "fall_date": null,
+      "mass": 1300.0
+    },
+    {
+      "name": "Lua",
+      "lat": 24.95,
+      "lng": 75.15,
+      "year": 1926,
+      "fall_date": null,
+      "mass": 9241.0
+    },
+    {
+      "name": "Luc\u00e9",
+      "lat": 47.85,
+      "lng": 0.48333,
+      "year": 1768,
+      "fall_date": null,
+      "mass": 3500.0
+    },
+    {
+      "name": "Lumpkin",
+      "lat": 32.03333,
+      "lng": -84.76667,
+      "year": 1869,
+      "fall_date": null,
+      "mass": 340.0
+    },
+    {
+      "name": "Lunan",
+      "lat": 24.8,
+      "lng": 103.3,
+      "year": 1980,
+      "fall_date": null,
+      "mass": 2520.0
+    },
+    {
+      "name": "Lundsg\u00e5rd",
+      "lat": 56.21667,
+      "lng": 13.03333,
+      "year": 1889,
+      "fall_date": null,
+      "mass": 11000.0
+    },
+    {
+      "name": "Luotolax",
+      "lat": 61.2,
+      "lng": 27.7,
+      "year": 1813,
+      "fall_date": null,
+      "mass": 885.0
+    },
+    {
+      "name": "Luponnas",
+      "lat": 46.21667,
+      "lng": 5.0,
+      "year": 1753,
+      "fall_date": null,
+      "mass": 14000.0
+    },
+    {
+      "name": "Lusaka",
+      "lat": -7.21667,
+      "lng": 29.43333,
+      "year": 1951,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "L\u00e5nghalsen",
+      "lat": 58.85,
+      "lng": 16.73333,
+      "year": 1947,
+      "fall_date": null,
+      "mass": 2300.0
+    },
+    {
+      "name": "Mabwe-Khoywa",
+      "lat": 19.0,
+      "lng": 97.0,
+      "year": 1937,
+      "fall_date": null,
+      "mass": 540.0
+    },
+    {
+      "name": "Macau",
+      "lat": -5.2,
+      "lng": -36.66667,
+      "year": 1836,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Machinga",
+      "lat": -15.21222,
+      "lng": 35.24222,
+      "year": 1981,
+      "fall_date": null,
+      "mass": 93200.0
+    },
+    {
+      "name": "Macibini",
+      "lat": -28.83333,
+      "lng": 31.95,
+      "year": 1936,
+      "fall_date": null,
+      "mass": 1995.0
+    },
+    {
+      "name": "Madhipura",
+      "lat": 25.91667,
+      "lng": 86.36667,
+      "year": 1950,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Madiun",
+      "lat": -7.75,
+      "lng": 111.53333,
+      "year": 1935,
+      "fall_date": null,
+      "mass": 400.0
+    },
+    {
+      "name": "Madrid",
+      "lat": 40.41667,
+      "lng": -3.71667,
+      "year": 1896,
+      "fall_date": null,
+      "mass": 400.0
+    },
+    {
+      "name": "Mafra",
+      "lat": -26.16667,
+      "lng": -49.93333,
+      "year": 1941,
+      "fall_date": null,
+      "mass": 600.0
+    },
+    {
+      "name": "Magnesia",
+      "lat": 37.86667,
+      "lng": 27.51667,
+      "year": 1899,
+      "fall_date": null,
+      "mass": 5000.0
+    },
+    {
+      "name": "Magombedze",
+      "lat": -19.48333,
+      "lng": 31.65,
+      "year": 1990,
+      "fall_date": "1990-07-02",
+      "mass": 666.6
+    },
+    {
+      "name": "Mahadevpur",
+      "lat": 27.66667,
+      "lng": 95.78333,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 70500.0
+    },
+    {
+      "name": "Maigatari-Danduma",
+      "lat": 12.83333,
+      "lng": 9.38333,
+      "year": 2004,
+      "fall_date": "2004-08-01",
+      "mass": 4629.0
+    },
+    {
+      "name": "Malaga",
+      "lat": 32.21667,
+      "lng": -104.0,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 150.0
+    },
+    {
+      "name": "Malakal",
+      "lat": 9.5,
+      "lng": 31.75,
+      "year": 1970,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Malampaka",
+      "lat": -3.13333,
+      "lng": 33.51667,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 470.0
+    },
+    {
+      "name": "Malotas",
+      "lat": -28.93333,
+      "lng": -63.23333,
+      "year": 1931,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Malvern",
+      "lat": -29.45,
+      "lng": 26.76667,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 807.0
+    },
+    {
+      "name": "Mamra Springs",
+      "lat": 45.21667,
+      "lng": 62.08333,
+      "year": 1927,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Manbhoom",
+      "lat": 23.05,
+      "lng": 86.7,
+      "year": 1863,
+      "fall_date": null,
+      "mass": 1700.0
+    },
+    {
+      "name": "Manegaon",
+      "lat": 20.96667,
+      "lng": 76.1,
+      "year": 1843,
+      "fall_date": null,
+      "mass": 50.0
+    },
+    {
+      "name": "Mangwendi",
+      "lat": -17.65,
+      "lng": 31.6,
+      "year": 1934,
+      "fall_date": null,
+      "mass": 22300.0
+    },
+    {
+      "name": "Manych",
+      "lat": 45.81667,
+      "lng": 44.63333,
+      "year": 1951,
+      "fall_date": null,
+      "mass": 3555.0
+    },
+    {
+      "name": "Mardan",
+      "lat": 34.23333,
+      "lng": 72.08333,
+      "year": 1948,
+      "fall_date": "1948-05-08",
+      "mass": 4500.0
+    },
+    {
+      "name": "Mariaville",
+      "lat": 42.71667,
+      "lng": -99.38333,
+      "year": 1898,
+      "fall_date": null,
+      "mass": 340.0
+    },
+    {
+      "name": "Maribo",
+      "lat": 54.76183,
+      "lng": 11.46745,
+      "year": 2009,
+      "fall_date": "2009-01-17",
+      "mass": 25.81
+    },
+    {
+      "name": "Maridi",
+      "lat": 4.66667,
+      "lng": 29.25,
+      "year": 1941,
+      "fall_date": null,
+      "mass": 3200.0
+    },
+    {
+      "name": "Marilia",
+      "lat": -22.25,
+      "lng": -49.93333,
+      "year": 1971,
+      "fall_date": null,
+      "mass": 2500.0
+    },
+    {
+      "name": "Marion (Iowa)",
+      "lat": 41.9,
+      "lng": -91.6,
+      "year": 1847,
+      "fall_date": null,
+      "mass": 28400.0
+    },
+    {
+      "name": "Marjalahti",
+      "lat": 61.5,
+      "lng": 30.5,
+      "year": 1902,
+      "fall_date": null,
+      "mass": 45000.0
+    },
+    {
+      "name": "Marmande",
+      "lat": 44.5,
+      "lng": 0.15,
+      "year": 1848,
+      "fall_date": null,
+      "mass": 3000.0
+    },
+    {
+      "name": "Maromandia",
+      "lat": -14.2,
+      "lng": 48.1,
+      "year": 2002,
+      "fall_date": "2002-07-05",
+      "mass": 6000.0
+    },
+    {
+      "name": "Maryville",
+      "lat": 35.8,
+      "lng": -84.1,
+      "year": 1983,
+      "fall_date": null,
+      "mass": 1443.0
+    },
+    {
+      "name": "Mascombes",
+      "lat": 45.36667,
+      "lng": 1.86667,
+      "year": 1836,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Mauerkirchen",
+      "lat": 48.18333,
+      "lng": 13.13333,
+      "year": 1768,
+      "fall_date": null,
+      "mass": 19000.0
+    },
+    {
+      "name": "Mauritius",
+      "lat": -20.0,
+      "lng": 57.0,
+      "year": 1801,
+      "fall_date": null,
+      "mass": 220.0
+    },
+    {
+      "name": "Mayo Belwa",
+      "lat": 8.96667,
+      "lng": 12.08333,
+      "year": 1974,
+      "fall_date": null,
+      "mass": 4850.0
+    },
+    {
+      "name": "Mazapil",
+      "lat": 24.68333,
+      "lng": -101.68333,
+      "year": 1885,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Maziba",
+      "lat": -1.21667,
+      "lng": 30.0,
+      "year": 1942,
+      "fall_date": null,
+      "mass": 4975.0
+    },
+    {
+      "name": "Mbale",
+      "lat": 1.06667,
+      "lng": 34.16667,
+      "year": 1992,
+      "fall_date": "1992-08-14",
+      "mass": 150000.0
+    },
+    {
+      "name": "Medanitos",
+      "lat": -27.25,
+      "lng": -67.5,
+      "year": 1953,
+      "fall_date": null,
+      "mass": 31.0
+    },
+    {
+      "name": "Meerut",
+      "lat": 29.01667,
+      "lng": 77.8,
+      "year": 1861,
+      "fall_date": null,
+      "mass": 22.0
+    },
+    {
+      "name": "Meester-Cornelis",
+      "lat": -6.23333,
+      "lng": 106.88333,
+      "year": 1915,
+      "fall_date": null,
+      "mass": 24750.0
+    },
+    {
+      "name": "Menow",
+      "lat": 53.18333,
+      "lng": 13.15,
+      "year": 1862,
+      "fall_date": null,
+      "mass": 10500.0
+    },
+    {
+      "name": "Menziswyl",
+      "lat": 46.81867,
+      "lng": 7.21817,
+      "year": 1903,
+      "fall_date": null,
+      "mass": 28.9
+    },
+    {
+      "name": "Mern",
+      "lat": 55.05,
+      "lng": 12.06667,
+      "year": 1878,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Meru",
+      "lat": 0.0,
+      "lng": 37.66667,
+      "year": 1945,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Merua",
+      "lat": 25.48333,
+      "lng": 81.98333,
+      "year": 1920,
+      "fall_date": null,
+      "mass": 71400.0
+    },
+    {
+      "name": "Messina",
+      "lat": 38.18333,
+      "lng": 15.56667,
+      "year": 1955,
+      "fall_date": null,
+      "mass": 2405.0
+    },
+    {
+      "name": "Meuselbach",
+      "lat": 50.58333,
+      "lng": 11.1,
+      "year": 1897,
+      "fall_date": null,
+      "mass": 870.0
+    },
+    {
+      "name": "Mezel",
+      "lat": 45.76667,
+      "lng": 3.25,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 1300.0
+    },
+    {
+      "name": "Mez\u00f6-Madaras",
+      "lat": 46.5,
+      "lng": 25.73333,
+      "year": 1852,
+      "fall_date": null,
+      "mass": 22700.0
+    },
+    {
+      "name": "Mhow",
+      "lat": 25.9,
+      "lng": 83.61667,
+      "year": 1827,
+      "fall_date": null,
+      "mass": 350.0
+    },
+    {
+      "name": "Mianchi",
+      "lat": 34.8,
+      "lng": 111.7,
+      "year": 1980,
+      "fall_date": null,
+      "mass": 1100.0
+    },
+    {
+      "name": "Middlesbrough",
+      "lat": 54.56667,
+      "lng": -1.16667,
+      "year": 1881,
+      "fall_date": null,
+      "mass": 1600.0
+    },
+    {
+      "name": "Mifflin",
+      "lat": 42.9075,
+      "lng": -90.36556,
+      "year": 2010,
+      "fall_date": "2010-04-14",
+      "mass": 3584.0
+    },
+    {
+      "name": "Mighei",
+      "lat": 48.06667,
+      "lng": 30.96667,
+      "year": 1889,
+      "fall_date": null,
+      "mass": 8000.0
+    },
+    {
+      "name": "Mihonoseki",
+      "lat": 35.56833,
+      "lng": 133.22,
+      "year": 1992,
+      "fall_date": "1992-12-10",
+      "mass": 6380.0
+    },
+    {
+      "name": "Mike",
+      "lat": 46.23333,
+      "lng": 17.53333,
+      "year": 1944,
+      "fall_date": null,
+      "mass": 224.2
+    },
+    {
+      "name": "Milena",
+      "lat": 46.18333,
+      "lng": 16.1,
+      "year": 1842,
+      "fall_date": null,
+      "mass": 10000.0
+    },
+    {
+      "name": "Millbillillie",
+      "lat": -26.45,
+      "lng": 120.36667,
+      "year": 1960,
+      "fall_date": null,
+      "mass": 330000.0
+    },
+    {
+      "name": "Miller (Arkansas)",
+      "lat": 35.4,
+      "lng": -92.05,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 16700.0
+    },
+    {
+      "name": "Min-Fan-Zhun",
+      "lat": 32.33333,
+      "lng": 120.66667,
+      "year": 1952,
+      "fall_date": null,
+      "mass": 5500.0
+    },
+    {
+      "name": "Minamino",
+      "lat": 35.07833,
+      "lng": 136.93333,
+      "year": 1632,
+      "fall_date": null,
+      "mass": 1040.0
+    },
+    {
+      "name": "Mineo",
+      "lat": 37.28333,
+      "lng": 14.7,
+      "year": 1826,
+      "fall_date": null,
+      "mass": 42.0
+    },
+    {
+      "name": "Minnichhof",
+      "lat": 47.7,
+      "lng": 16.6,
+      "year": 1905,
+      "fall_date": null,
+      "mass": 550.0
+    },
+    {
+      "name": "Mirzapur",
+      "lat": 25.68333,
+      "lng": 83.25,
+      "year": 1910,
+      "fall_date": null,
+      "mass": 8510.0
+    },
+    {
+      "name": "Misshof",
+      "lat": 56.66667,
+      "lng": 23.0,
+      "year": 1890,
+      "fall_date": null,
+      "mass": 5800.0
+    },
+    {
+      "name": "Mjelleim",
+      "lat": 61.73333,
+      "lng": 5.93333,
+      "year": 1898,
+      "fall_date": null,
+      "mass": 100.7
+    },
+    {
+      "name": "Mocs",
+      "lat": 46.8,
+      "lng": 24.03333,
+      "year": 1882,
+      "fall_date": null,
+      "mass": 300000.0
+    },
+    {
+      "name": "Modoc (1905)",
+      "lat": 38.5,
+      "lng": -101.1,
+      "year": 1905,
+      "fall_date": null,
+      "mass": 35000.0
+    },
+    {
+      "name": "Mokoia",
+      "lat": -39.63333,
+      "lng": 174.4,
+      "year": 1908,
+      "fall_date": null,
+      "mass": 4500.0
+    },
+    {
+      "name": "Molina",
+      "lat": 38.11667,
+      "lng": -1.16667,
+      "year": 1858,
+      "fall_date": null,
+      "mass": 144000.0
+    },
+    {
+      "name": "Molteno",
+      "lat": -31.25,
+      "lng": 26.46667,
+      "year": 1953,
+      "fall_date": null,
+      "mass": 150.0
+    },
+    {
+      "name": "Monahans (1998)",
+      "lat": 31.60833,
+      "lng": -102.85833,
+      "year": 1998,
+      "fall_date": null,
+      "mass": 2587.0
+    },
+    {
+      "name": "Monroe",
+      "lat": 35.25,
+      "lng": -80.5,
+      "year": 1849,
+      "fall_date": null,
+      "mass": 8600.0
+    },
+    {
+      "name": "Monte Milone",
+      "lat": 43.26667,
+      "lng": 13.35,
+      "year": 1846,
+      "fall_date": null,
+      "mass": 3130.0
+    },
+    {
+      "name": "Monte das Fortes",
+      "lat": 38.01667,
+      "lng": -8.25,
+      "year": 1950,
+      "fall_date": null,
+      "mass": 4885.0
+    },
+    {
+      "name": "Montferr\u00e9",
+      "lat": 43.39056,
+      "lng": 1.9625,
+      "year": 1923,
+      "fall_date": null,
+      "mass": 149000.0
+    },
+    {
+      "name": "Montlivault",
+      "lat": 47.63333,
+      "lng": 1.58333,
+      "year": 1838,
+      "fall_date": null,
+      "mass": 500.0
+    },
+    {
+      "name": "Monze",
+      "lat": -15.96667,
+      "lng": 27.35,
+      "year": 1950,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Moore County",
+      "lat": 35.41667,
+      "lng": -79.38333,
+      "year": 1913,
+      "fall_date": null,
+      "mass": 1880.0
+    },
+    {
+      "name": "Mooresfort",
+      "lat": 52.45,
+      "lng": -8.33333,
+      "year": 1810,
+      "fall_date": null,
+      "mass": 3520.0
+    },
+    {
+      "name": "Moorleah",
+      "lat": -40.975,
+      "lng": 145.6,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 8887.5
+    },
+    {
+      "name": "Moradabad",
+      "lat": 28.78333,
+      "lng": 78.83333,
+      "year": 1808,
+      "fall_date": null,
+      "mass": 70.0
+    },
+    {
+      "name": "Mornans",
+      "lat": 44.6,
+      "lng": 5.13333,
+      "year": 1875,
+      "fall_date": null,
+      "mass": 1300.0
+    },
+    {
+      "name": "Mor\u00e1vka",
+      "lat": 49.6,
+      "lng": 18.53333,
+      "year": 2000,
+      "fall_date": "2000-05-06",
+      "mass": 633.0
+    },
+    {
+      "name": "Moti-ka-nagla",
+      "lat": 26.83333,
+      "lng": 77.33333,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Motta di Conti",
+      "lat": 45.2,
+      "lng": 8.5,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 9150.0
+    },
+    {
+      "name": "Mount Browne",
+      "lat": -29.8,
+      "lng": 141.7,
+      "year": 1902,
+      "fall_date": null,
+      "mass": 11300.0
+    },
+    {
+      "name": "Mount Tazerzait",
+      "lat": 18.7,
+      "lng": 4.8,
+      "year": 1991,
+      "fall_date": "1991-08-21",
+      "mass": 110000.0
+    },
+    {
+      "name": "Mount Vaisi",
+      "lat": 44.08333,
+      "lng": 6.86667,
+      "year": 1637,
+      "fall_date": null,
+      "mass": 17000.0
+    },
+    {
+      "name": "Mtola",
+      "lat": -11.5,
+      "lng": 33.5,
+      "year": 1944,
+      "fall_date": null,
+      "mass": 1100.0
+    },
+    {
+      "name": "Muddoor",
+      "lat": 12.63333,
+      "lng": 77.01667,
+      "year": 1865,
+      "fall_date": null,
+      "mass": 4400.0
+    },
+    {
+      "name": "Mulletiwu",
+      "lat": 9.33333,
+      "lng": 80.83333,
+      "year": 1795,
+      "fall_date": null,
+      "mass": 25.5
+    },
+    {
+      "name": "Muraid",
+      "lat": 24.5,
+      "lng": 90.21667,
+      "year": 1924,
+      "fall_date": null,
+      "mass": 4703.0
+    },
+    {
+      "name": "Murchison",
+      "lat": -36.61667,
+      "lng": 145.2,
+      "year": 1969,
+      "fall_date": null,
+      "mass": 100000.0
+    },
+    {
+      "name": "Murray",
+      "lat": 36.6,
+      "lng": -88.1,
+      "year": 1950,
+      "fall_date": null,
+      "mass": 12600.0
+    },
+    {
+      "name": "Muzaffarpur",
+      "lat": 26.13333,
+      "lng": 85.53333,
+      "year": 1964,
+      "fall_date": null,
+      "mass": 1245.0
+    },
+    {
+      "name": "Myhee Caunta",
+      "lat": 23.05,
+      "lng": 72.63333,
+      "year": 1842,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "M\u00e4ssing",
+      "lat": 48.13333,
+      "lng": 12.61667,
+      "year": 1803,
+      "fall_date": null,
+      "mass": 1600.0
+    },
+    {
+      "name": "N'Goureyma",
+      "lat": 13.85,
+      "lng": -4.38333,
+      "year": 1900,
+      "fall_date": null,
+      "mass": 37500.0
+    },
+    {
+      "name": "N'Kandhla",
+      "lat": -28.56667,
+      "lng": 30.7,
+      "year": 1912,
+      "fall_date": null,
+      "mass": 17200.0
+    },
+    {
+      "name": "Nadiabondi",
+      "lat": 12.0,
+      "lng": 1.0,
+      "year": 1956,
+      "fall_date": null,
+      "mass": 8165.0
+    },
+    {
+      "name": "Nagai",
+      "lat": 38.12167,
+      "lng": 140.06167,
+      "year": 1922,
+      "fall_date": null,
+      "mass": 1810.0
+    },
+    {
+      "name": "Nagaria",
+      "lat": 26.98333,
+      "lng": 78.21667,
+      "year": 1875,
+      "fall_date": null,
+      "mass": 20.0
+    },
+    {
+      "name": "Nagy-Borov\u00e9",
+      "lat": 49.16667,
+      "lng": 19.5,
+      "year": 1895,
+      "fall_date": null,
+      "mass": 6100.0
+    },
+    {
+      "name": "Nakhla",
+      "lat": 31.31667,
+      "lng": 30.35,
+      "year": 1911,
+      "fall_date": null,
+      "mass": 10000.0
+    },
+    {
+      "name": "Nakhon Pathom",
+      "lat": 13.73333,
+      "lng": 100.08333,
+      "year": 1923,
+      "fall_date": null,
+      "mass": 23200.0
+    },
+    {
+      "name": "Nammianthal",
+      "lat": 12.28333,
+      "lng": 79.2,
+      "year": 1886,
+      "fall_date": null,
+      "mass": 4500.0
+    },
+    {
+      "name": "Nan Yang Pao",
+      "lat": 35.66667,
+      "lng": 103.5,
+      "year": 1917,
+      "fall_date": null,
+      "mass": 52900.0
+    },
+    {
+      "name": "Nanjemoy",
+      "lat": 38.41667,
+      "lng": -77.16667,
+      "year": 1825,
+      "fall_date": null,
+      "mass": 7500.0
+    },
+    {
+      "name": "Nantong",
+      "lat": 32.11667,
+      "lng": 121.8,
+      "year": 1984,
+      "fall_date": null,
+      "mass": 529.0
+    },
+    {
+      "name": "Naoki",
+      "lat": 19.25,
+      "lng": 77.0,
+      "year": 1928,
+      "fall_date": null,
+      "mass": 17000.0
+    },
+    {
+      "name": "Naragh",
+      "lat": 33.75,
+      "lng": 51.5,
+      "year": 1974,
+      "fall_date": null,
+      "mass": 2700.0
+    },
+    {
+      "name": "Narellan",
+      "lat": -34.05,
+      "lng": 150.68889,
+      "year": 1928,
+      "fall_date": null,
+      "mass": 367.5
+    },
+    {
+      "name": "Narni",
+      "lat": 42.51667,
+      "lng": 12.51667,
+      "year": 921,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Nassirah",
+      "lat": -21.73333,
+      "lng": 165.9,
+      "year": 1936,
+      "fall_date": null,
+      "mass": 347.0
+    },
+    {
+      "name": "Nawapali",
+      "lat": 21.25,
+      "lng": 83.66667,
+      "year": 1890,
+      "fall_date": null,
+      "mass": 105.0
+    },
+    {
+      "name": "Neagari",
+      "lat": 36.44917,
+      "lng": 136.46528,
+      "year": 1995,
+      "fall_date": "1995-02-18",
+      "mass": 420.0
+    },
+    {
+      "name": "Nedagolla",
+      "lat": 18.68333,
+      "lng": 83.48333,
+      "year": 1870,
+      "fall_date": null,
+      "mass": 4500.0
+    },
+    {
+      "name": "Nejo",
+      "lat": 9.5,
+      "lng": 35.33333,
+      "year": 1970,
+      "fall_date": null,
+      "mass": 2450.0
+    },
+    {
+      "name": "Nerft",
+      "lat": 56.5,
+      "lng": 21.5,
+      "year": 1864,
+      "fall_date": null,
+      "mass": 10250.0
+    },
+    {
+      "name": "Neuschwanstein",
+      "lat": 47.525,
+      "lng": 10.80833,
+      "year": 2002,
+      "fall_date": "2002-04-06",
+      "mass": 6189.0
+    },
+    {
+      "name": "New Concord",
+      "lat": 40.0,
+      "lng": -81.76667,
+      "year": 1860,
+      "fall_date": null,
+      "mass": 230000.0
+    },
+    {
+      "name": "New Halfa",
+      "lat": 15.36667,
+      "lng": 35.68333,
+      "year": 1994,
+      "fall_date": "1994-11-08",
+      "mass": 12000.0
+    },
+    {
+      "name": "New Orleans",
+      "lat": 29.94718,
+      "lng": -90.10976,
+      "year": 2003,
+      "fall_date": "2003-09-23",
+      "mass": 19256.0
+    },
+    {
+      "name": "Ngawi",
+      "lat": -7.45,
+      "lng": 111.41667,
+      "year": 1883,
+      "fall_date": null,
+      "mass": 1393.0
+    },
+    {
+      "name": "Nicorps",
+      "lat": 49.03333,
+      "lng": -1.43333,
+      "year": 1750,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Nikolaevka",
+      "lat": 52.45,
+      "lng": 78.63333,
+      "year": 1935,
+      "fall_date": null,
+      "mass": 3996.0
+    },
+    {
+      "name": "Nikolskoe",
+      "lat": 56.11667,
+      "lng": 37.33333,
+      "year": 1954,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Ningbo",
+      "lat": 29.86667,
+      "lng": 121.48333,
+      "year": 1975,
+      "fall_date": null,
+      "mass": 14250.0
+    },
+    {
+      "name": "Ningqiang",
+      "lat": 32.925,
+      "lng": 105.90667,
+      "year": 1983,
+      "fall_date": null,
+      "mass": 4610.0
+    },
+    {
+      "name": "Nio",
+      "lat": 34.2,
+      "lng": 131.56667,
+      "year": 1897,
+      "fall_date": null,
+      "mass": 467.0
+    },
+    {
+      "name": "Nobleborough",
+      "lat": 44.08333,
+      "lng": -69.48333,
+      "year": 1823,
+      "fall_date": null,
+      "mass": 2300.0
+    },
+    {
+      "name": "Noblesville",
+      "lat": 40.08528,
+      "lng": -86.055,
+      "year": 1991,
+      "fall_date": "1991-08-31",
+      "mass": 483.7
+    },
+    {
+      "name": "Nogata",
+      "lat": 33.725,
+      "lng": 130.75,
+      "year": 861,
+      "fall_date": null,
+      "mass": 472.0
+    },
+    {
+      "name": "Nogoya",
+      "lat": -32.36667,
+      "lng": -59.83333,
+      "year": 1879,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Norfork",
+      "lat": 36.21667,
+      "lng": -92.26667,
+      "year": 1918,
+      "fall_date": null,
+      "mass": 1050.0
+    },
+    {
+      "name": "Norton County",
+      "lat": 39.68333,
+      "lng": -99.86667,
+      "year": 1948,
+      "fall_date": null,
+      "mass": 1100000.0
+    },
+    {
+      "name": "Noventa Vicentina",
+      "lat": 45.29167,
+      "lng": 11.52722,
+      "year": 1971,
+      "fall_date": null,
+      "mass": 177.0
+    },
+    {
+      "name": "Novo-Urei",
+      "lat": 54.81667,
+      "lng": 46.0,
+      "year": 1886,
+      "fall_date": null,
+      "mass": 1900.0
+    },
+    {
+      "name": "Novy-Ergi",
+      "lat": 58.55,
+      "lng": 31.33333,
+      "year": 1662,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Novy-Projekt",
+      "lat": 56.0,
+      "lng": 22.0,
+      "year": 1908,
+      "fall_date": null,
+      "mass": 1001.0
+    },
+    {
+      "name": "Noyan-Bogdo",
+      "lat": 42.91667,
+      "lng": 102.46667,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 250.0
+    },
+    {
+      "name": "Nuevo Mercurio",
+      "lat": 24.3,
+      "lng": -102.13333,
+      "year": 1978,
+      "fall_date": null,
+      "mass": 50000.0
+    },
+    {
+      "name": "Nulles",
+      "lat": 41.63333,
+      "lng": 0.75,
+      "year": 1851,
+      "fall_date": null,
+      "mass": 5000.0
+    },
+    {
+      "name": "Numakai",
+      "lat": 43.33333,
+      "lng": 141.86667,
+      "year": 1925,
+      "fall_date": null,
+      "mass": 363.0
+    },
+    {
+      "name": "Nyaung",
+      "lat": 21.20833,
+      "lng": 94.91667,
+      "year": 1939,
+      "fall_date": null,
+      "mass": 737.6
+    },
+    {
+      "name": "Nyir\u00e1brany",
+      "lat": 47.55,
+      "lng": 22.025,
+      "year": 1914,
+      "fall_date": null,
+      "mass": 1100.0
+    },
+    {
+      "name": "Ochansk",
+      "lat": 57.78333,
+      "lng": 55.26667,
+      "year": 1887,
+      "fall_date": null,
+      "mass": 500000.0
+    },
+    {
+      "name": "Oesede",
+      "lat": 52.28333,
+      "lng": 8.05,
+      "year": 1927,
+      "fall_date": null,
+      "mass": 1400.0
+    },
+    {
+      "name": "Oesel",
+      "lat": 58.5,
+      "lng": 23.0,
+      "year": 1855,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Ofeh\u00e9rt\u00f3",
+      "lat": 47.88333,
+      "lng": 22.03333,
+      "year": 1900,
+      "fall_date": null,
+      "mass": 3750.0
+    },
+    {
+      "name": "Ogi",
+      "lat": 33.28333,
+      "lng": 130.2,
+      "year": 1741,
+      "fall_date": null,
+      "mass": 14360.0
+    },
+    {
+      "name": "Ohaba",
+      "lat": 46.06667,
+      "lng": 23.58333,
+      "year": 1857,
+      "fall_date": null,
+      "mass": 16250.0
+    },
+    {
+      "name": "Ohuma",
+      "lat": 6.75,
+      "lng": 8.5,
+      "year": 1963,
+      "fall_date": null,
+      "mass": 7700.0
+    },
+    {
+      "name": "Ojuelos Altos",
+      "lat": 38.18333,
+      "lng": -5.4,
+      "year": 1926,
+      "fall_date": null,
+      "mass": 5850.0
+    },
+    {
+      "name": "Okabe",
+      "lat": 36.18333,
+      "lng": 139.21667,
+      "year": 1958,
+      "fall_date": null,
+      "mass": 194.0
+    },
+    {
+      "name": "Okano",
+      "lat": 35.08333,
+      "lng": 135.2,
+      "year": 1904,
+      "fall_date": null,
+      "mass": 4742.0
+    },
+    {
+      "name": "Okniny",
+      "lat": 50.83333,
+      "lng": 25.5,
+      "year": 1834,
+      "fall_date": null,
+      "mass": 12000.0
+    },
+    {
+      "name": "Oldenburg (1930)",
+      "lat": 52.95,
+      "lng": 8.16667,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 16570.0
+    },
+    {
+      "name": "Oliva-Gandia",
+      "lat": 39.0,
+      "lng": -0.03333,
+      "year": 1520,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Olivenza",
+      "lat": 38.71667,
+      "lng": -7.06667,
+      "year": 1924,
+      "fall_date": null,
+      "mass": 150000.0
+    },
+    {
+      "name": "Olmedilla de Alarc\u00f3n",
+      "lat": 39.56667,
+      "lng": -2.1,
+      "year": 1929,
+      "fall_date": null,
+      "mass": 40000.0
+    },
+    {
+      "name": "Omolon",
+      "lat": 64.02,
+      "lng": 161.80833,
+      "year": 1981,
+      "fall_date": "1981-05-16",
+      "mass": 250000.0
+    },
+    {
+      "name": "Orgueil",
+      "lat": 43.88333,
+      "lng": 1.38333,
+      "year": 1864,
+      "fall_date": null,
+      "mass": 14000.0
+    },
+    {
+      "name": "Orlando",
+      "lat": 28.5475,
+      "lng": -81.36222,
+      "year": 2004,
+      "fall_date": "2004-08-11",
+      "mass": 180.0
+    },
+    {
+      "name": "Ornans",
+      "lat": 47.11667,
+      "lng": 6.15,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Ortenau",
+      "lat": 48.5,
+      "lng": 8.0,
+      "year": 1671,
+      "fall_date": null,
+      "mass": 4500.0
+    },
+    {
+      "name": "Orvinio",
+      "lat": 42.13333,
+      "lng": 12.93333,
+      "year": 1872,
+      "fall_date": null,
+      "mass": 3400.0
+    },
+    {
+      "name": "Oter\u00f8y",
+      "lat": 58.88333,
+      "lng": 9.4,
+      "year": 1928,
+      "fall_date": null,
+      "mass": 246.0
+    },
+    {
+      "name": "Otomi",
+      "lat": 38.4,
+      "lng": 140.35,
+      "year": 1867,
+      "fall_date": null,
+      "mass": 6510.0
+    },
+    {
+      "name": "Ottawa",
+      "lat": 38.6,
+      "lng": -95.21667,
+      "year": 1896,
+      "fall_date": null,
+      "mass": 840.0
+    },
+    {
+      "name": "Ouadangou",
+      "lat": 12.9,
+      "lng": 0.08,
+      "year": 2003,
+      "fall_date": "2003-11",
+      "mass": 4440.0
+    },
+    {
+      "name": "Oued el Hadjar",
+      "lat": 30.18,
+      "lng": -6.57717,
+      "year": 1986,
+      "fall_date": null,
+      "mass": 1215.5
+    },
+    {
+      "name": "Oum Dreyga",
+      "lat": 24.3,
+      "lng": -13.1,
+      "year": 2003,
+      "fall_date": "2003-10-16",
+      "mass": 17000.0
+    },
+    {
+      "name": "Ourique",
+      "lat": 37.60833,
+      "lng": -8.28,
+      "year": 1998,
+      "fall_date": "1998-12-28",
+      "mass": 20000.0
+    },
+    {
+      "name": "Ovambo",
+      "lat": -18.0,
+      "lng": 16.0,
+      "year": 1900,
+      "fall_date": null,
+      "mass": 121.5
+    },
+    {
+      "name": "Oviedo",
+      "lat": 43.4,
+      "lng": -5.86667,
+      "year": 1856,
+      "fall_date": null,
+      "mass": 205.0
+    },
+    {
+      "name": "Owrucz",
+      "lat": 51.33333,
+      "lng": 28.83333,
+      "year": 1775,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Pacula",
+      "lat": 21.05,
+      "lng": -99.3,
+      "year": 1881,
+      "fall_date": null,
+      "mass": 3400.0
+    },
+    {
+      "name": "Padvarninkai",
+      "lat": 55.66667,
+      "lng": 25.0,
+      "year": 1929,
+      "fall_date": null,
+      "mass": 3858.0
+    },
+    {
+      "name": "Paitan",
+      "lat": 17.74333,
+      "lng": 120.45583,
+      "year": 1910,
+      "fall_date": null,
+      "mass": 515.0
+    },
+    {
+      "name": "Palahatchie",
+      "lat": 32.31667,
+      "lng": -89.71667,
+      "year": 1910,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Palca de Aparzo",
+      "lat": -23.11667,
+      "lng": -65.1,
+      "year": 1988,
+      "fall_date": "1988-09-14",
+      "mass": 1430.0
+    },
+    {
+      "name": "Palinshih",
+      "lat": 43.48333,
+      "lng": 118.61667,
+      "year": 1914,
+      "fall_date": null,
+      "mass": 18000.0
+    },
+    {
+      "name": "Palmyra",
+      "lat": 39.8,
+      "lng": -91.5,
+      "year": 1926,
+      "fall_date": null,
+      "mass": 135.0
+    },
+    {
+      "name": "Palolo Valley",
+      "lat": 21.3,
+      "lng": -157.78333,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 682.0
+    },
+    {
+      "name": "Pampanga",
+      "lat": 15.08333,
+      "lng": 120.7,
+      "year": 1859,
+      "fall_date": null,
+      "mass": 10500.0
+    },
+    {
+      "name": "Pantar",
+      "lat": 8.06667,
+      "lng": 124.28333,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 2130.0
+    },
+    {
+      "name": "Paragould",
+      "lat": 36.06667,
+      "lng": -90.5,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 408000.0
+    },
+    {
+      "name": "Parambu",
+      "lat": -6.23333,
+      "lng": -40.7,
+      "year": 1967,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Paranaiba",
+      "lat": -19.13333,
+      "lng": -51.66667,
+      "year": 1956,
+      "fall_date": null,
+      "mass": 100000.0
+    },
+    {
+      "name": "Park Forest",
+      "lat": 41.48472,
+      "lng": -87.67917,
+      "year": 2003,
+      "fall_date": "2003-03-26",
+      "mass": 18000.0
+    },
+    {
+      "name": "Parnallee",
+      "lat": 9.23333,
+      "lng": 78.35,
+      "year": 1857,
+      "fall_date": null,
+      "mass": 77600.0
+    },
+    {
+      "name": "Parsa",
+      "lat": 26.2,
+      "lng": 85.4,
+      "year": 1942,
+      "fall_date": null,
+      "mass": 800.0
+    },
+    {
+      "name": "Pasamonte",
+      "lat": 36.21667,
+      "lng": -103.4,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 5100.0
+    },
+    {
+      "name": "Patora",
+      "lat": 20.93694,
+      "lng": 82.05,
+      "year": 1969,
+      "fall_date": null,
+      "mass": 4375.0
+    },
+    {
+      "name": "Patrimonio",
+      "lat": -19.53333,
+      "lng": -48.56667,
+      "year": 1950,
+      "fall_date": null,
+      "mass": 2121.0
+    },
+    {
+      "name": "Patti",
+      "lat": 38.13333,
+      "lng": 14.96667,
+      "year": 1922,
+      "fall_date": null,
+      "mass": 12.0
+    },
+    {
+      "name": "Patwar",
+      "lat": 23.15,
+      "lng": 91.18333,
+      "year": 1935,
+      "fall_date": null,
+      "mass": 37350.0
+    },
+    {
+      "name": "Pavel",
+      "lat": 43.46667,
+      "lng": 25.51667,
+      "year": 1966,
+      "fall_date": null,
+      "mass": 2968.0
+    },
+    {
+      "name": "Pavlodar (stone)",
+      "lat": 52.3,
+      "lng": 77.03333,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 142.5
+    },
+    {
+      "name": "Pavlograd",
+      "lat": 48.53333,
+      "lng": 35.98333,
+      "year": 1826,
+      "fall_date": null,
+      "mass": 40000.0
+    },
+    {
+      "name": "Pavlovka",
+      "lat": 52.03333,
+      "lng": 43.0,
+      "year": 1882,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Peace River",
+      "lat": 56.13333,
+      "lng": -117.93333,
+      "year": 1963,
+      "fall_date": null,
+      "mass": 45760.0
+    },
+    {
+      "name": "Peckelsheim",
+      "lat": 51.66667,
+      "lng": 9.25,
+      "year": 1953,
+      "fall_date": null,
+      "mass": 117.8
+    },
+    {
+      "name": "Peekskill",
+      "lat": 41.28333,
+      "lng": -73.91667,
+      "year": 1992,
+      "fall_date": null,
+      "mass": 12570.0
+    },
+    {
+      "name": "Peramiho",
+      "lat": -10.66667,
+      "lng": 35.5,
+      "year": 1899,
+      "fall_date": null,
+      "mass": 165.0
+    },
+    {
+      "name": "Perpeti",
+      "lat": 23.325,
+      "lng": 91.0,
+      "year": 1935,
+      "fall_date": null,
+      "mass": 23474.0
+    },
+    {
+      "name": "Perth",
+      "lat": 56.4,
+      "lng": -3.43333,
+      "year": 1830,
+      "fall_date": null,
+      "mass": 2.0
+    },
+    {
+      "name": "Pervomaisky",
+      "lat": 56.63333,
+      "lng": 39.43333,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 66000.0
+    },
+    {
+      "name": "Pesyanoe",
+      "lat": 55.5,
+      "lng": 66.08333,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 3393.0
+    },
+    {
+      "name": "Petersburg",
+      "lat": 35.3,
+      "lng": -86.63333,
+      "year": 1855,
+      "fall_date": null,
+      "mass": 1800.0
+    },
+    {
+      "name": "Pettiswood",
+      "lat": 53.53333,
+      "lng": -7.33333,
+      "year": 1779,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Pe\u00f1a Blanca Spring",
+      "lat": 30.125,
+      "lng": -103.11667,
+      "year": 1946,
+      "fall_date": null,
+      "mass": 70000.0
+    },
+    {
+      "name": "Phillips County (stone)",
+      "lat": 40.0,
+      "lng": -99.25,
+      "year": 1901,
+      "fall_date": null,
+      "mass": 57900.0
+    },
+    {
+      "name": "Phu Hong",
+      "lat": 11.25,
+      "lng": 108.58333,
+      "year": 1887,
+      "fall_date": null,
+      "mass": 500.0
+    },
+    {
+      "name": "Phum Sambo",
+      "lat": 12.0,
+      "lng": 105.48333,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 7800.0
+    },
+    {
+      "name": "Phuoc-Binh",
+      "lat": 15.71667,
+      "lng": 108.1,
+      "year": 1941,
+      "fall_date": null,
+      "mass": 11000.0
+    },
+    {
+      "name": "Piancaldoli",
+      "lat": 44.24417,
+      "lng": 11.50222,
+      "year": 1968,
+      "fall_date": null,
+      "mass": 13.1
+    },
+    {
+      "name": "Picote",
+      "lat": 41.36667,
+      "lng": -6.23333,
+      "year": 1843,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Pillistfer",
+      "lat": 58.66667,
+      "lng": 25.73333,
+      "year": 1863,
+      "fall_date": null,
+      "mass": 23250.0
+    },
+    {
+      "name": "Piplia Kalan",
+      "lat": 26.03472,
+      "lng": 73.94167,
+      "year": 1996,
+      "fall_date": null,
+      "mass": 42000.0
+    },
+    {
+      "name": "Piquetberg",
+      "lat": -32.86667,
+      "lng": 18.71667,
+      "year": 1881,
+      "fall_date": null,
+      "mass": 37.0
+    },
+    {
+      "name": "Pirgunje",
+      "lat": 25.8,
+      "lng": 88.45,
+      "year": 1882,
+      "fall_date": null,
+      "mass": 842.0
+    },
+    {
+      "name": "Pirthalla",
+      "lat": 29.58333,
+      "lng": 76.0,
+      "year": 1884,
+      "fall_date": null,
+      "mass": 1161.0
+    },
+    {
+      "name": "Pitts",
+      "lat": 31.95,
+      "lng": -83.51667,
+      "year": 1921,
+      "fall_date": null,
+      "mass": 3760.0
+    },
+    {
+      "name": "Plantersville",
+      "lat": 30.7,
+      "lng": -96.11667,
+      "year": 1930,
+      "fall_date": null,
+      "mass": 2085.0
+    },
+    {
+      "name": "Ple\u015fcoi",
+      "lat": 45.275,
+      "lng": 26.70972,
+      "year": 2008,
+      "fall_date": null,
+      "mass": 6913.0
+    },
+    {
+      "name": "Ploschkovitz",
+      "lat": 50.53333,
+      "lng": 14.11667,
+      "year": 1723,
+      "fall_date": null,
+      "mass": 39.0
+    },
+    {
+      "name": "Pnompehn",
+      "lat": 11.58333,
+      "lng": 104.91667,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 96.0
+    },
+    {
+      "name": "Po-wang Chen",
+      "lat": 31.41667,
+      "lng": 118.5,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 665.0
+    },
+    {
+      "name": "Pohlitz",
+      "lat": 50.93333,
+      "lng": 12.13333,
+      "year": 1819,
+      "fall_date": null,
+      "mass": 3000.0
+    },
+    {
+      "name": "Pokhra",
+      "lat": 26.71667,
+      "lng": 82.66667,
+      "year": 1866,
+      "fall_date": null,
+      "mass": 350.0
+    },
+    {
+      "name": "Pollen",
+      "lat": 66.34833,
+      "lng": 14.015,
+      "year": 1942,
+      "fall_date": null,
+      "mass": 253.6
+    },
+    {
+      "name": "Pontlyfni",
+      "lat": 53.03639,
+      "lng": -4.31944,
+      "year": 1931,
+      "fall_date": null,
+      "mass": 157.0
+    },
+    {
+      "name": "Portales Valley",
+      "lat": 34.175,
+      "lng": -103.295,
+      "year": 1998,
+      "fall_date": null,
+      "mass": 71400.0
+    },
+    {
+      "name": "Portugal",
+      "lat": 38.5,
+      "lng": -8.0,
+      "year": 1796,
+      "fall_date": null,
+      "mass": 4500.0
+    },
+    {
+      "name": "Prambachkirchen",
+      "lat": 48.3025,
+      "lng": 13.94083,
+      "year": 1932,
+      "fall_date": null,
+      "mass": 2125.0
+    },
+    {
+      "name": "Pribram",
+      "lat": 49.66667,
+      "lng": 14.03333,
+      "year": 1959,
+      "fall_date": null,
+      "mass": 5555.0
+    },
+    {
+      "name": "Pricetown",
+      "lat": 39.11667,
+      "lng": -83.85,
+      "year": 1893,
+      "fall_date": null,
+      "mass": 900.0
+    },
+    {
+      "name": "Pulsora",
+      "lat": 23.36667,
+      "lng": 75.18333,
+      "year": 1863,
+      "fall_date": null,
+      "mass": 560.0
+    },
+    {
+      "name": "Pultusk",
+      "lat": 52.76667,
+      "lng": 21.26667,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 250000.0
+    },
+    {
+      "name": "Punganaru",
+      "lat": 13.33333,
+      "lng": 78.95,
+      "year": 1811,
+      "fall_date": null,
+      "mass": 100.0
+    },
+    {
+      "name": "Putinga",
+      "lat": -29.03333,
+      "lng": -53.05,
+      "year": 1937,
+      "fall_date": null,
+      "mass": 300000.0
+    },
+    {
+      "name": "P\u00e9t\u00e8lkol\u00e9",
+      "lat": 14.052,
+      "lng": 0.42,
+      "year": 1995,
+      "fall_date": null,
+      "mass": 189.0
+    },
+    {
+      "name": "P\u00ea",
+      "lat": 11.33367,
+      "lng": -3.54217,
+      "year": 1989,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Qidong",
+      "lat": 32.08333,
+      "lng": 121.5,
+      "year": 1982,
+      "fall_date": null,
+      "mass": 1275.0
+    },
+    {
+      "name": "Qingzhen",
+      "lat": 26.53333,
+      "lng": 106.46667,
+      "year": 1976,
+      "fall_date": null,
+      "mass": 2600.0
+    },
+    {
+      "name": "Queen's Mercy",
+      "lat": -30.11667,
+      "lng": 28.7,
+      "year": 1925,
+      "fall_date": null,
+      "mass": 7000.0
+    },
+    {
+      "name": "Quenggouk",
+      "lat": 17.76667,
+      "lng": 95.18333,
+      "year": 1857,
+      "fall_date": null,
+      "mass": 6045.0
+    },
+    {
+      "name": "Quesa",
+      "lat": 39.0,
+      "lng": -0.66667,
+      "year": 1898,
+      "fall_date": null,
+      "mass": 10750.0
+    },
+    {
+      "name": "Quija",
+      "lat": 44.61667,
+      "lng": 126.13333,
+      "year": 1990,
+      "fall_date": null,
+      "mass": 17450.0
+    },
+    {
+      "name": "Quincay",
+      "lat": 46.6,
+      "lng": 0.25,
+      "year": 1851,
+      "fall_date": null,
+      "mass": 65.0
+    },
+    {
+      "name": "Raco",
+      "lat": -26.66667,
+      "lng": -65.45,
+      "year": 1957,
+      "fall_date": null,
+      "mass": 5000.0
+    },
+    {
+      "name": "Raghunathpura",
+      "lat": 27.72528,
+      "lng": 76.465,
+      "year": 1986,
+      "fall_date": null,
+      "mass": 10200.0
+    },
+    {
+      "name": "Rahimyar Khan",
+      "lat": 28.225,
+      "lng": 70.2,
+      "year": 1983,
+      "fall_date": null,
+      "mass": 67225.0
+    },
+    {
+      "name": "Rakovka",
+      "lat": 52.98333,
+      "lng": 37.03333,
+      "year": 1878,
+      "fall_date": null,
+      "mass": 9000.0
+    },
+    {
+      "name": "Ramnagar",
+      "lat": 26.45,
+      "lng": 82.9,
+      "year": 1940,
+      "fall_date": null,
+      "mass": 3766.0
+    },
+    {
+      "name": "Rampurhat",
+      "lat": 24.16667,
+      "lng": 87.76667,
+      "year": 1916,
+      "fall_date": null,
+      "mass": 100.0
+    },
+    {
+      "name": "Ramsdorf",
+      "lat": 51.88333,
+      "lng": 6.93333,
+      "year": 1958,
+      "fall_date": null,
+      "mass": 4682.0
+    },
+    {
+      "name": "Ranchapur",
+      "lat": 23.98333,
+      "lng": 87.08333,
+      "year": 1917,
+      "fall_date": null,
+      "mass": 290.4
+    },
+    {
+      "name": "Rancho de la Presa",
+      "lat": 19.86667,
+      "lng": -100.81667,
+      "year": 1899,
+      "fall_date": null,
+      "mass": 300.0
+    },
+    {
+      "name": "Rangala",
+      "lat": 25.38333,
+      "lng": 72.01667,
+      "year": 1937,
+      "fall_date": null,
+      "mass": 3224.5
+    },
+    {
+      "name": "Raoyang",
+      "lat": 38.2,
+      "lng": 115.7,
+      "year": 1919,
+      "fall_date": null,
+      "mass": 4910.0
+    },
+    {
+      "name": "Ras Tanura",
+      "lat": 26.66667,
+      "lng": 50.15,
+      "year": 1961,
+      "fall_date": null,
+      "mass": 6.1
+    },
+    {
+      "name": "Rasgrad",
+      "lat": 43.5,
+      "lng": 26.53333,
+      "year": 1740,
+      "fall_date": null,
+      "mass": 24700.0
+    },
+    {
+      "name": "Ratyn",
+      "lat": 52.2,
+      "lng": 17.98333,
+      "year": 1880,
+      "fall_date": null,
+      "mass": 910.0
+    },
+    {
+      "name": "Red Canyon Lake",
+      "lat": 38.13742,
+      "lng": -119.75812,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 18.41
+    },
+    {
+      "name": "Reliegos",
+      "lat": 42.475,
+      "lng": -5.33333,
+      "year": 1947,
+      "fall_date": null,
+      "mass": 17300.0
+    },
+    {
+      "name": "Rembang",
+      "lat": -6.73333,
+      "lng": 111.36667,
+      "year": 1919,
+      "fall_date": null,
+      "mass": 10000.0
+    },
+    {
+      "name": "Renazzo",
+      "lat": 44.76667,
+      "lng": 11.28333,
+      "year": 1824,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Renca",
+      "lat": -32.75,
+      "lng": -65.28333,
+      "year": 1925,
+      "fall_date": null,
+      "mass": 300.0
+    },
+    {
+      "name": "Renqiu",
+      "lat": 38.66667,
+      "lng": 116.13333,
+      "year": 1916,
+      "fall_date": null,
+      "mass": 355.0
+    },
+    {
+      "name": "Repeev Khutor",
+      "lat": 48.6,
+      "lng": 45.66667,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 7000.0
+    },
+    {
+      "name": "Revelstoke",
+      "lat": 51.33333,
+      "lng": -118.95,
+      "year": 1965,
+      "fall_date": null,
+      "mass": 1.0
+    },
+    {
+      "name": "Rewari",
+      "lat": 28.2,
+      "lng": 76.66667,
+      "year": 1929,
+      "fall_date": null,
+      "mass": 3332.0
+    },
+    {
+      "name": "Rich Mountain",
+      "lat": 35.03333,
+      "lng": -83.03333,
+      "year": 1903,
+      "fall_date": null,
+      "mass": 668.0
+    },
+    {
+      "name": "Richardton",
+      "lat": 46.88333,
+      "lng": -102.31667,
+      "year": 1918,
+      "fall_date": null,
+      "mass": 90000.0
+    },
+    {
+      "name": "Richland Springs",
+      "lat": 31.25,
+      "lng": -99.03333,
+      "year": 1980,
+      "fall_date": null,
+      "mass": 1900.0
+    },
+    {
+      "name": "Richmond",
+      "lat": 37.46667,
+      "lng": -77.5,
+      "year": 1828,
+      "fall_date": null,
+      "mass": 1800.0
+    },
+    {
+      "name": "Rio Negro",
+      "lat": -26.1,
+      "lng": -49.8,
+      "year": 1934,
+      "fall_date": null,
+      "mass": 1310.0
+    },
+    {
+      "name": "Rivolta de Bassi",
+      "lat": 45.48333,
+      "lng": 9.51667,
+      "year": 1491,
+      "fall_date": null,
+      "mass": 103.3
+    },
+    {
+      "name": "Rochester",
+      "lat": 41.08333,
+      "lng": -86.28333,
+      "year": 1876,
+      "fall_date": null,
+      "mass": 340.0
+    },
+    {
+      "name": "Rockhampton",
+      "lat": -23.38333,
+      "lng": 150.51667,
+      "year": 1895,
+      "fall_date": null,
+      "mass": 1641.0
+    },
+    {
+      "name": "Roda",
+      "lat": 42.3,
+      "lng": 0.55,
+      "year": 1871,
+      "fall_date": null,
+      "mass": 400.0
+    },
+    {
+      "name": "Rodach",
+      "lat": 50.35,
+      "lng": 10.8,
+      "year": 1775,
+      "fall_date": null,
+      "mass": 2900.0
+    },
+    {
+      "name": "Rose City",
+      "lat": 44.51667,
+      "lng": -83.95,
+      "year": 1921,
+      "fall_date": null,
+      "mass": 10600.0
+    },
+    {
+      "name": "Rowton",
+      "lat": 52.76667,
+      "lng": -2.51667,
+      "year": 1876,
+      "fall_date": null,
+      "mass": 3500.0
+    },
+    {
+      "name": "Ruhobobo",
+      "lat": -1.45,
+      "lng": 29.83333,
+      "year": 1976,
+      "fall_date": null,
+      "mass": 465.5
+    },
+    {
+      "name": "Rumuruti",
+      "lat": 0.26667,
+      "lng": 36.53333,
+      "year": 1934,
+      "fall_date": null,
+      "mass": 67.0
+    },
+    {
+      "name": "Rupota",
+      "lat": -10.26667,
+      "lng": 38.76667,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Ryechki",
+      "lat": 51.13333,
+      "lng": 34.5,
+      "year": 1914,
+      "fall_date": null,
+      "mass": 13000.0
+    },
+    {
+      "name": "Sabetmahet",
+      "lat": 27.43333,
+      "lng": 82.08333,
+      "year": 1855,
+      "fall_date": null,
+      "mass": 1250.0
+    },
+    {
+      "name": "Sabrum",
+      "lat": 23.08333,
+      "lng": 91.66667,
+      "year": 1999,
+      "fall_date": null,
+      "mass": 478.0
+    },
+    {
+      "name": "Sagan",
+      "lat": 51.53333,
+      "lng": 14.88333,
+      "year": 1636,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Saint-Sauveur",
+      "lat": 43.73333,
+      "lng": 1.38333,
+      "year": 1914,
+      "fall_date": null,
+      "mass": 14000.0
+    },
+    {
+      "name": "Saint-S\u00e9verin",
+      "lat": 45.3,
+      "lng": 0.23333,
+      "year": 1966,
+      "fall_date": null,
+      "mass": 271000.0
+    },
+    {
+      "name": "Sakauchi",
+      "lat": 35.66667,
+      "lng": 136.3,
+      "year": 1913,
+      "fall_date": null,
+      "mass": 4180.0
+    },
+    {
+      "name": "Salem",
+      "lat": 44.97917,
+      "lng": -122.96944,
+      "year": 1981,
+      "fall_date": null,
+      "mass": 61.4
+    },
+    {
+      "name": "Salles",
+      "lat": 46.05,
+      "lng": 4.63333,
+      "year": 1798,
+      "fall_date": null,
+      "mass": 9000.0
+    },
+    {
+      "name": "Salzwedel",
+      "lat": 52.75,
+      "lng": 11.05,
+      "year": 1985,
+      "fall_date": null,
+      "mass": 43.0
+    },
+    {
+      "name": "Samelia",
+      "lat": 25.66667,
+      "lng": 74.86667,
+      "year": 1921,
+      "fall_date": null,
+      "mass": 2462.0
+    },
+    {
+      "name": "San Juan Capistrano",
+      "lat": 33.48472,
+      "lng": -117.6625,
+      "year": 1973,
+      "fall_date": null,
+      "mass": 56.0
+    },
+    {
+      "name": "San Michele",
+      "lat": 43.66667,
+      "lng": 13.0,
+      "year": 2002,
+      "fall_date": null,
+      "mass": 237.0
+    },
+    {
+      "name": "San Pedro Jacuaro",
+      "lat": 19.76667,
+      "lng": -100.65,
+      "year": 1968,
+      "fall_date": null,
+      "mass": 460.0
+    },
+    {
+      "name": "San Pedro de Quiles",
+      "lat": -31.01667,
+      "lng": -71.4,
+      "year": 1956,
+      "fall_date": null,
+      "mass": 282.0
+    },
+    {
+      "name": "Santa Barbara",
+      "lat": -29.2,
+      "lng": -51.86667,
+      "year": 1873,
+      "fall_date": null,
+      "mass": 400.0
+    },
+    {
+      "name": "Santa Cruz",
+      "lat": 24.16667,
+      "lng": -99.33333,
+      "year": 1939,
+      "fall_date": null,
+      "mass": 60.0
+    },
+    {
+      "name": "Santa Isabel",
+      "lat": -33.9,
+      "lng": -61.7,
+      "year": 1924,
+      "fall_date": null,
+      "mass": 5500.0
+    },
+    {
+      "name": "Santa Lucia (2008)",
+      "lat": -31.535556,
+      "lng": -68.489444,
+      "year": 2008,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Saratov",
+      "lat": 52.55,
+      "lng": 46.55,
+      "year": 1918,
+      "fall_date": null,
+      "mass": 200000.0
+    },
+    {
+      "name": "Sasagase",
+      "lat": 34.71667,
+      "lng": 137.78333,
+      "year": 1688,
+      "fall_date": null,
+      "mass": 695.0
+    },
+    {
+      "name": "Sauguis",
+      "lat": 43.15,
+      "lng": -0.85,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Savtschenskoje",
+      "lat": 47.21667,
+      "lng": 29.86667,
+      "year": 1894,
+      "fall_date": null,
+      "mass": 2500.0
+    },
+    {
+      "name": "Sayama",
+      "lat": 35.86667,
+      "lng": 139.4,
+      "year": 1986,
+      "fall_date": null,
+      "mass": 430.0
+    },
+    {
+      "name": "Sazovice",
+      "lat": 49.23333,
+      "lng": 17.56667,
+      "year": 1934,
+      "fall_date": null,
+      "mass": 412.0
+    },
+    {
+      "name": "Schellin",
+      "lat": 53.35,
+      "lng": 15.05,
+      "year": 1715,
+      "fall_date": null,
+      "mass": 7000.0
+    },
+    {
+      "name": "Schenectady",
+      "lat": 42.86083,
+      "lng": -73.95028,
+      "year": 1968,
+      "fall_date": null,
+      "mass": 283.3
+    },
+    {
+      "name": "Sch\u00f6nenberg",
+      "lat": 48.11667,
+      "lng": 10.46667,
+      "year": 1846,
+      "fall_date": null,
+      "mass": 8000.0
+    },
+    {
+      "name": "Searsmont",
+      "lat": 44.36667,
+      "lng": -69.2,
+      "year": 1871,
+      "fall_date": null,
+      "mass": 5400.0
+    },
+    {
+      "name": "Sedik\u00f6y",
+      "lat": 38.3,
+      "lng": 27.13333,
+      "year": 1917,
+      "fall_date": null,
+      "mass": 240.0
+    },
+    {
+      "name": "Segowlie",
+      "lat": 26.75,
+      "lng": 84.78333,
+      "year": 1853,
+      "fall_date": null,
+      "mass": 6930.0
+    },
+    {
+      "name": "Selakopi",
+      "lat": -7.23333,
+      "lng": 107.33333,
+      "year": 1939,
+      "fall_date": null,
+      "mass": 1590.0
+    },
+    {
+      "name": "Seldebourak",
+      "lat": 22.83333,
+      "lng": 4.98333,
+      "year": 1947,
+      "fall_date": null,
+      "mass": 150.0
+    },
+    {
+      "name": "Semarkona",
+      "lat": 22.25,
+      "lng": 79.0,
+      "year": 1940,
+      "fall_date": null,
+      "mass": 691.0
+    },
+    {
+      "name": "Sena",
+      "lat": 41.71667,
+      "lng": -0.05,
+      "year": 1773,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Senboku",
+      "lat": 39.43833,
+      "lng": 140.51167,
+      "year": 1993,
+      "fall_date": null,
+      "mass": 866.0
+    },
+    {
+      "name": "Seoni",
+      "lat": 21.68389,
+      "lng": 79.50083,
+      "year": 1966,
+      "fall_date": null,
+      "mass": 20000.0
+    },
+    {
+      "name": "Seres",
+      "lat": 41.05,
+      "lng": 23.56667,
+      "year": 1818,
+      "fall_date": null,
+      "mass": 8500.0
+    },
+    {
+      "name": "Serra de Mag\u00e9",
+      "lat": -8.38333,
+      "lng": -36.76667,
+      "year": 1923,
+      "fall_date": null,
+      "mass": 1800.0
+    },
+    {
+      "name": "Sete Lagoas",
+      "lat": -19.46667,
+      "lng": -44.21667,
+      "year": 1908,
+      "fall_date": null,
+      "mass": 350.0
+    },
+    {
+      "name": "Sevilla",
+      "lat": 37.41667,
+      "lng": -6.0,
+      "year": 1862,
+      "fall_date": null,
+      "mass": 180.0
+    },
+    {
+      "name": "Sevrukovo",
+      "lat": 50.61667,
+      "lng": 36.6,
+      "year": 1874,
+      "fall_date": null,
+      "mass": 101000.0
+    },
+    {
+      "name": "Sfax",
+      "lat": 34.75,
+      "lng": 10.71667,
+      "year": 1989,
+      "fall_date": null,
+      "mass": 7000.0
+    },
+    {
+      "name": "Shalka",
+      "lat": 23.1,
+      "lng": 87.3,
+      "year": 1850,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Sharps",
+      "lat": 37.83333,
+      "lng": -76.7,
+      "year": 1921,
+      "fall_date": null,
+      "mass": 1265.0
+    },
+    {
+      "name": "Shelburne",
+      "lat": 44.05,
+      "lng": -80.16667,
+      "year": 1904,
+      "fall_date": null,
+      "mass": 18600.0
+    },
+    {
+      "name": "Shergotty",
+      "lat": 24.55,
+      "lng": 84.83333,
+      "year": 1865,
+      "fall_date": null,
+      "mass": 5000.0
+    },
+    {
+      "name": "Sheyang",
+      "lat": 33.65,
+      "lng": 120.06667,
+      "year": 1976,
+      "fall_date": null,
+      "mass": 605.0
+    },
+    {
+      "name": "Shikarpur",
+      "lat": 25.85,
+      "lng": 87.5775,
+      "year": 1921,
+      "fall_date": null,
+      "mass": 3679.7
+    },
+    {
+      "name": "Shuangyang",
+      "lat": 43.5,
+      "lng": 125.66667,
+      "year": 1971,
+      "fall_date": null,
+      "mass": 3900.0
+    },
+    {
+      "name": "Shupiyan",
+      "lat": 33.71667,
+      "lng": 74.83333,
+      "year": 1912,
+      "fall_date": null,
+      "mass": 5000.0
+    },
+    {
+      "name": "Shytal",
+      "lat": 24.33333,
+      "lng": 90.16667,
+      "year": 1863,
+      "fall_date": null,
+      "mass": 3200.0
+    },
+    {
+      "name": "Siena",
+      "lat": 43.11667,
+      "lng": 11.6,
+      "year": 1794,
+      "fall_date": null,
+      "mass": 3700.0
+    },
+    {
+      "name": "Sikhote-Alin",
+      "lat": 46.16,
+      "lng": 134.65333,
+      "year": 1947,
+      "fall_date": null,
+      "mass": 23000000.0
+    },
+    {
+      "name": "Silao",
+      "lat": 20.93333,
+      "lng": -101.38333,
+      "year": 1995,
+      "fall_date": null,
+      "mass": 1710.0
+    },
+    {
+      "name": "Silistra",
+      "lat": 44.11667,
+      "lng": 27.26667,
+      "year": 1917,
+      "fall_date": null,
+      "mass": 0.15
+    },
+    {
+      "name": "Simmern",
+      "lat": 49.98333,
+      "lng": 7.53333,
+      "year": 1920,
+      "fall_date": null,
+      "mass": 1222.0
+    },
+    {
+      "name": "Sinai",
+      "lat": 30.9,
+      "lng": 32.48333,
+      "year": 1916,
+      "fall_date": null,
+      "mass": 1455.0
+    },
+    {
+      "name": "Sindhri",
+      "lat": 26.21667,
+      "lng": 69.55,
+      "year": 1901,
+      "fall_date": null,
+      "mass": 8400.0
+    },
+    {
+      "name": "Sinnai",
+      "lat": 39.3,
+      "lng": 9.2,
+      "year": 1956,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Sioux County",
+      "lat": 42.58333,
+      "lng": -103.66667,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 4100.0
+    },
+    {
+      "name": "Sitathali",
+      "lat": 20.91667,
+      "lng": 82.58333,
+      "year": 1875,
+      "fall_date": null,
+      "mass": 1600.0
+    },
+    {
+      "name": "Sivas",
+      "lat": 39.82467,
+      "lng": 36.13583,
+      "year": 1989,
+      "fall_date": null,
+      "mass": 40000.0
+    },
+    {
+      "name": "Sixiangkou",
+      "lat": 32.43333,
+      "lng": 119.86667,
+      "year": 1989,
+      "fall_date": null,
+      "mass": 630.0
+    },
+    {
+      "name": "Ski",
+      "lat": 59.73333,
+      "lng": 10.86667,
+      "year": 1848,
+      "fall_date": null,
+      "mass": 850.0
+    },
+    {
+      "name": "Slavetic",
+      "lat": 45.68333,
+      "lng": 15.6,
+      "year": 1868,
+      "fall_date": null,
+      "mass": 1708.0
+    },
+    {
+      "name": "Slobodka",
+      "lat": 55.0,
+      "lng": 35.0,
+      "year": 1818,
+      "fall_date": null,
+      "mass": 2750.0
+    },
+    {
+      "name": "Soheria",
+      "lat": 27.13333,
+      "lng": 84.06667,
+      "year": 1960,
+      "fall_date": null,
+      "mass": 72.9
+    },
+    {
+      "name": "Soko-Banja",
+      "lat": 43.66667,
+      "lng": 21.86667,
+      "year": 1877,
+      "fall_date": null,
+      "mass": 80000.0
+    },
+    {
+      "name": "Sologne",
+      "lat": 47.36667,
+      "lng": 1.73333,
+      "year": 1860,
+      "fall_date": null,
+      "mass": 54.0
+    },
+    {
+      "name": "Sone",
+      "lat": 35.16667,
+      "lng": 135.33333,
+      "year": 1866,
+      "fall_date": null,
+      "mass": 17100.0
+    },
+    {
+      "name": "Songyuan",
+      "lat": 45.25,
+      "lng": 125.0,
+      "year": 1993,
+      "fall_date": null,
+      "mass": 36900.0
+    },
+    {
+      "name": "Sopot",
+      "lat": 44.41667,
+      "lng": 23.5,
+      "year": 1927,
+      "fall_date": null,
+      "mass": 958.0
+    },
+    {
+      "name": "Soroti",
+      "lat": 1.7,
+      "lng": 33.63333,
+      "year": 1945,
+      "fall_date": null,
+      "mass": 2050.0
+    },
+    {
+      "name": "So\u0142tmany",
+      "lat": 54.00883,
+      "lng": 22.005,
+      "year": 2011,
+      "fall_date": null,
+      "mass": 1066.0
+    },
+    {
+      "name": "St-Robert",
+      "lat": 45.96861,
+      "lng": -72.97806,
+      "year": 1994,
+      "fall_date": null,
+      "mass": 25400.0
+    },
+    {
+      "name": "St. Caprais-de-Quinsac",
+      "lat": 44.75,
+      "lng": 0.05,
+      "year": 1883,
+      "fall_date": null,
+      "mass": 360.0
+    },
+    {
+      "name": "St. Christophe-la-Chartreuse",
+      "lat": 46.95,
+      "lng": -1.5,
+      "year": 1841,
+      "fall_date": null,
+      "mass": 5500.0
+    },
+    {
+      "name": "St. Denis Westrem",
+      "lat": 51.05,
+      "lng": 3.75,
+      "year": 1855,
+      "fall_date": null,
+      "mass": 700.0
+    },
+    {
+      "name": "St. Germain-du-Pinel",
+      "lat": 48.01667,
+      "lng": -1.15,
+      "year": 1890,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "St. Louis",
+      "lat": 38.7,
+      "lng": -90.23333,
+      "year": 1950,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "St. Mark's",
+      "lat": -32.01667,
+      "lng": 27.41667,
+      "year": 1903,
+      "fall_date": null,
+      "mass": 13780.0
+    },
+    {
+      "name": "St. Mary's County",
+      "lat": 38.16667,
+      "lng": -76.38333,
+      "year": 1919,
+      "fall_date": null,
+      "mass": 24.3
+    },
+    {
+      "name": "St. Mesmin",
+      "lat": 48.45,
+      "lng": 3.93333,
+      "year": 1866,
+      "fall_date": null,
+      "mass": 8300.0
+    },
+    {
+      "name": "St. Michel",
+      "lat": 61.65,
+      "lng": 27.2,
+      "year": 1910,
+      "fall_date": null,
+      "mass": 17000.0
+    },
+    {
+      "name": "St.-Chinian",
+      "lat": 43.43333,
+      "lng": 2.95,
+      "year": 1959,
+      "fall_date": null,
+      "mass": 134.3
+    },
+    {
+      "name": "Stannern",
+      "lat": 49.28333,
+      "lng": 15.56667,
+      "year": 1808,
+      "fall_date": null,
+      "mass": 52000.0
+    },
+    {
+      "name": "Stavropol",
+      "lat": 45.05,
+      "lng": 41.98333,
+      "year": 1857,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Ste. Marguerite",
+      "lat": 50.76667,
+      "lng": 3.0,
+      "year": 1962,
+      "fall_date": null,
+      "mass": 4960.0
+    },
+    {
+      "name": "Sterlitamak",
+      "lat": 53.66667,
+      "lng": 55.98333,
+      "year": 1990,
+      "fall_date": null,
+      "mass": 325000.0
+    },
+    {
+      "name": "Stolzenau",
+      "lat": 52.53333,
+      "lng": 9.05,
+      "year": 1647,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Stratford",
+      "lat": 41.2,
+      "lng": -73.13333,
+      "year": 1974,
+      "fall_date": null,
+      "mass": 50.0
+    },
+    {
+      "name": "Strathmore",
+      "lat": 56.58333,
+      "lng": -3.25,
+      "year": 1917,
+      "fall_date": null,
+      "mass": 13400.0
+    },
+    {
+      "name": "Stretchleigh",
+      "lat": 50.38333,
+      "lng": -3.95,
+      "year": 1623,
+      "fall_date": null,
+      "mass": 10400.0
+    },
+    {
+      "name": "St\u00e4lldalen",
+      "lat": 59.93333,
+      "lng": 14.95,
+      "year": 1876,
+      "fall_date": null,
+      "mass": 34000.0
+    },
+    {
+      "name": "Success",
+      "lat": 36.48333,
+      "lng": -90.66667,
+      "year": 1924,
+      "fall_date": null,
+      "mass": 3500.0
+    },
+    {
+      "name": "Suchy Dul",
+      "lat": 50.53806,
+      "lng": 16.26333,
+      "year": 1969,
+      "fall_date": null,
+      "mass": 815.3
+    },
+    {
+      "name": "Suizhou",
+      "lat": 31.61667,
+      "lng": 113.46667,
+      "year": 1986,
+      "fall_date": null,
+      "mass": 260000.0
+    },
+    {
+      "name": "Sulagiri",
+      "lat": 12.66667,
+      "lng": 78.03333,
+      "year": 2008,
+      "fall_date": null,
+      "mass": 110000.0
+    },
+    {
+      "name": "Sultanpur",
+      "lat": 25.93333,
+      "lng": 84.28333,
+      "year": 1916,
+      "fall_date": null,
+      "mass": 1710.5
+    },
+    {
+      "name": "Sungach",
+      "lat": 44.86667,
+      "lng": 133.16667,
+      "year": 1935,
+      "fall_date": null,
+      "mass": 637.0
+    },
+    {
+      "name": "Supuhee",
+      "lat": 26.71667,
+      "lng": 84.21667,
+      "year": 1865,
+      "fall_date": null,
+      "mass": 7235.0
+    },
+    {
+      "name": "Sylacauga",
+      "lat": 33.18836,
+      "lng": -86.2945,
+      "year": 1954,
+      "fall_date": null,
+      "mass": 5560.0
+    },
+    {
+      "name": "S\u00e3o Jose do Rio Preto",
+      "lat": -20.81,
+      "lng": -49.38056,
+      "year": 1962,
+      "fall_date": null,
+      "mass": 927.0
+    },
+    {
+      "name": "Tabor",
+      "lat": 49.4,
+      "lng": 14.65,
+      "year": 1753,
+      "fall_date": null,
+      "mass": 7540.0
+    },
+    {
+      "name": "Tadjera",
+      "lat": 36.18333,
+      "lng": 5.41667,
+      "year": 1867,
+      "fall_date": null,
+      "mass": 9000.0
+    },
+    {
+      "name": "Tagish Lake",
+      "lat": 59.70444,
+      "lng": -134.20139,
+      "year": 2000,
+      "fall_date": null,
+      "mass": 10000.0
+    },
+    {
+      "name": "Tahara",
+      "lat": 34.72,
+      "lng": 137.305,
+      "year": 1991,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Takenouchi",
+      "lat": 35.38333,
+      "lng": 134.9,
+      "year": 1880,
+      "fall_date": null,
+      "mass": 720.0
+    },
+    {
+      "name": "Tambakwatu",
+      "lat": -7.75,
+      "lng": 112.76667,
+      "year": 1975,
+      "fall_date": null,
+      "mass": 10500.0
+    },
+    {
+      "name": "Tamdakht",
+      "lat": 31.16333,
+      "lng": -7.015,
+      "year": 2008,
+      "fall_date": null,
+      "mass": 100000.0
+    },
+    {
+      "name": "Tan\u00e9",
+      "lat": 35.43333,
+      "lng": 136.23333,
+      "year": 1918,
+      "fall_date": null,
+      "mass": 905.0
+    },
+    {
+      "name": "Taonan",
+      "lat": 45.4,
+      "lng": 122.9,
+      "year": 1965,
+      "fall_date": null,
+      "mass": 3850.0
+    },
+    {
+      "name": "Tatahouine",
+      "lat": 32.95,
+      "lng": 10.41667,
+      "year": 1931,
+      "fall_date": null,
+      "mass": 12000.0
+    },
+    {
+      "name": "Tathlith",
+      "lat": 19.38333,
+      "lng": 43.73333,
+      "year": 1967,
+      "fall_date": null,
+      "mass": 2500.0
+    },
+    {
+      "name": "Tauk",
+      "lat": 35.13333,
+      "lng": 44.45,
+      "year": 1929,
+      "fall_date": null,
+      "mass": 6000.0
+    },
+    {
+      "name": "Tauti",
+      "lat": 46.71667,
+      "lng": 23.5,
+      "year": 1937,
+      "fall_date": null,
+      "mass": 21000.0
+    },
+    {
+      "name": "Tenham",
+      "lat": -25.73333,
+      "lng": 142.95,
+      "year": 1879,
+      "fall_date": null,
+      "mass": 160000.0
+    },
+    {
+      "name": "Tennasilm",
+      "lat": 58.03333,
+      "lng": 26.95,
+      "year": 1872,
+      "fall_date": null,
+      "mass": 28500.0
+    },
+    {
+      "name": "Thal",
+      "lat": 33.4,
+      "lng": 70.6,
+      "year": 1950,
+      "fall_date": null,
+      "mass": 342.0
+    },
+    {
+      "name": "Thika",
+      "lat": -1.00278,
+      "lng": 37.15028,
+      "year": 2011,
+      "fall_date": null,
+      "mass": 14200.0
+    },
+    {
+      "name": "Thuathe",
+      "lat": -29.33333,
+      "lng": 27.58333,
+      "year": 2002,
+      "fall_date": null,
+      "mass": 45300.0
+    },
+    {
+      "name": "Tianzhang",
+      "lat": 32.94667,
+      "lng": 118.99,
+      "year": 1986,
+      "fall_date": null,
+      "mass": 2232.0
+    },
+    {
+      "name": "Tieschitz",
+      "lat": 49.6,
+      "lng": 17.11667,
+      "year": 1878,
+      "fall_date": null,
+      "mass": 28000.0
+    },
+    {
+      "name": "Tilden",
+      "lat": 38.2,
+      "lng": -89.68333,
+      "year": 1927,
+      "fall_date": null,
+      "mass": 74800.0
+    },
+    {
+      "name": "Tillaberi",
+      "lat": 14.25,
+      "lng": 1.53333,
+      "year": 1970,
+      "fall_date": null,
+      "mass": 3000.0
+    },
+    {
+      "name": "Timochin",
+      "lat": 54.5,
+      "lng": 35.2,
+      "year": 1807,
+      "fall_date": null,
+      "mass": 65500.0
+    },
+    {
+      "name": "Tirupati",
+      "lat": 13.63333,
+      "lng": 79.41667,
+      "year": 1934,
+      "fall_date": null,
+      "mass": 230.0
+    },
+    {
+      "name": "Tissint",
+      "lat": 29.48195,
+      "lng": -7.61123,
+      "year": 2011,
+      "fall_date": null,
+      "mass": 7000.0
+    },
+    {
+      "name": "Tjabe",
+      "lat": -7.08333,
+      "lng": 111.53333,
+      "year": 1869,
+      "fall_date": null,
+      "mass": 20000.0
+    },
+    {
+      "name": "Tjerebon",
+      "lat": -6.66667,
+      "lng": 106.58333,
+      "year": 1922,
+      "fall_date": null,
+      "mass": 16500.0
+    },
+    {
+      "name": "Tomakovka",
+      "lat": 47.85,
+      "lng": 34.76667,
+      "year": 1905,
+      "fall_date": null,
+      "mass": 600.0
+    },
+    {
+      "name": "Tomatlan",
+      "lat": 20.16667,
+      "lng": -105.21667,
+      "year": 1879,
+      "fall_date": null,
+      "mass": 900.0
+    },
+    {
+      "name": "Tomita",
+      "lat": 34.5,
+      "lng": 133.75,
+      "year": 1916,
+      "fall_date": null,
+      "mass": 600.0
+    },
+    {
+      "name": "Tomiya",
+      "lat": 38.36667,
+      "lng": 140.86556,
+      "year": 1984,
+      "fall_date": null,
+      "mass": 27.5
+    },
+    {
+      "name": "Tonk",
+      "lat": 24.65,
+      "lng": 76.86667,
+      "year": 1911,
+      "fall_date": null,
+      "mass": 7.7
+    },
+    {
+      "name": "Torino",
+      "lat": 45.06667,
+      "lng": 7.66667,
+      "year": 1988,
+      "fall_date": null,
+      "mass": 977.0
+    },
+    {
+      "name": "Torrington",
+      "lat": 42.06667,
+      "lng": -104.16667,
+      "year": 1944,
+      "fall_date": null,
+      "mass": 259.1
+    },
+    {
+      "name": "Tounkin",
+      "lat": 51.73333,
+      "lng": 102.53333,
+      "year": 1824,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Tourinnes-la-Grosse",
+      "lat": 50.78333,
+      "lng": 4.76667,
+      "year": 1863,
+      "fall_date": null,
+      "mass": 14500.0
+    },
+    {
+      "name": "Trebbin",
+      "lat": 52.21667,
+      "lng": 13.16667,
+      "year": 1988,
+      "fall_date": null,
+      "mass": 1250.0
+    },
+    {
+      "name": "Trenzano",
+      "lat": 45.46667,
+      "lng": 10.0,
+      "year": 1856,
+      "fall_date": null,
+      "mass": 11800.0
+    },
+    {
+      "name": "Treysa",
+      "lat": 50.91667,
+      "lng": 9.18333,
+      "year": 1916,
+      "fall_date": null,
+      "mass": 63000.0
+    },
+    {
+      "name": "Trom\u00f8y",
+      "lat": 58.47333,
+      "lng": 8.86667,
+      "year": 1950,
+      "fall_date": null,
+      "mass": 357.4
+    },
+    {
+      "name": "Troup",
+      "lat": 32.16667,
+      "lng": -95.1,
+      "year": 1917,
+      "fall_date": null,
+      "mass": 1020.0
+    },
+    {
+      "name": "Trysil",
+      "lat": 61.3,
+      "lng": 12.3,
+      "year": 1927,
+      "fall_date": null,
+      "mass": 640.0
+    },
+    {
+      "name": "Tsukuba",
+      "lat": 36.06333,
+      "lng": 140.145,
+      "year": 1996,
+      "fall_date": null,
+      "mass": 800.0
+    },
+    {
+      "name": "Tuan Tuc",
+      "lat": 9.66667,
+      "lng": 105.66667,
+      "year": 1921,
+      "fall_date": null,
+      "mass": 13100.0
+    },
+    {
+      "name": "Tugalin-Bulen",
+      "lat": 45.46667,
+      "lng": 105.38333,
+      "year": 1967,
+      "fall_date": null,
+      "mass": 10000.0
+    },
+    {
+      "name": "Tulung Dzong",
+      "lat": 30.0,
+      "lng": 90.75,
+      "year": 1944,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Turtle Lake",
+      "lat": 45.34583,
+      "lng": -92.05167,
+      "year": 1996,
+      "fall_date": null,
+      "mass": 89.3
+    },
+    {
+      "name": "Tuxtuac",
+      "lat": 21.66667,
+      "lng": -103.36667,
+      "year": 1975,
+      "fall_date": null,
+      "mass": 30000.0
+    },
+    {
+      "name": "Tysnes Island",
+      "lat": 60.0,
+      "lng": 5.61667,
+      "year": 1884,
+      "fall_date": null,
+      "mass": 19860.0
+    },
+    {
+      "name": "Tyumen",
+      "lat": 57.16667,
+      "lng": 65.53333,
+      "year": 1903,
+      "fall_date": null,
+      "mass": 750.0
+    },
+    {
+      "name": "Uberaba",
+      "lat": -19.81667,
+      "lng": -48.78333,
+      "year": 1903,
+      "fall_date": null,
+      "mass": 40000.0
+    },
+    {
+      "name": "Ucera",
+      "lat": 11.05,
+      "lng": -69.85,
+      "year": 1970,
+      "fall_date": null,
+      "mass": 4590.0
+    },
+    {
+      "name": "Uchkuduk",
+      "lat": 41.76667,
+      "lng": 62.51667,
+      "year": 1989,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Udei Station",
+      "lat": 7.95,
+      "lng": 8.08333,
+      "year": 1927,
+      "fall_date": null,
+      "mass": 103000.0
+    },
+    {
+      "name": "Uden",
+      "lat": 51.65,
+      "lng": 5.61667,
+      "year": 1840,
+      "fall_date": null,
+      "mass": 710.0
+    },
+    {
+      "name": "Udipi",
+      "lat": 13.48333,
+      "lng": 74.78333,
+      "year": 1866,
+      "fall_date": null,
+      "mass": 3600.0
+    },
+    {
+      "name": "Ufana",
+      "lat": -4.26667,
+      "lng": 35.35,
+      "year": 1957,
+      "fall_date": null,
+      "mass": 189.2
+    },
+    {
+      "name": "Ulmiz",
+      "lat": 46.93333,
+      "lng": 7.21667,
+      "year": 1926,
+      "fall_date": null,
+      "mass": 76.5
+    },
+    {
+      "name": "Umbala",
+      "lat": 30.33333,
+      "lng": 76.33333,
+      "year": 1822,
+      "fall_date": null,
+      "mass": 100.0
+    },
+    {
+      "name": "Umm Ruaba",
+      "lat": 13.46667,
+      "lng": 31.21667,
+      "year": 1966,
+      "fall_date": null,
+      "mass": 1700.0
+    },
+    {
+      "name": "Undulung",
+      "lat": 66.13889,
+      "lng": 124.76667,
+      "year": 1986,
+      "fall_date": null,
+      "mass": 113.4
+    },
+    {
+      "name": "Unkoku",
+      "lat": 34.8,
+      "lng": 127.0,
+      "year": 1924,
+      "fall_date": null,
+      "mass": 1000.0
+    },
+    {
+      "name": "Urasaki",
+      "lat": 34.48333,
+      "lng": 133.28333,
+      "year": 1926,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Usti Nad Orlici",
+      "lat": 49.975,
+      "lng": 16.375,
+      "year": 1963,
+      "fall_date": null,
+      "mass": 1269.0
+    },
+    {
+      "name": "Utrecht",
+      "lat": 52.11667,
+      "lng": 5.18333,
+      "year": 1843,
+      "fall_date": null,
+      "mass": 9700.0
+    },
+    {
+      "name": "Utzenstorf",
+      "lat": 47.11667,
+      "lng": 7.55,
+      "year": 1928,
+      "fall_date": null,
+      "mass": 3422.0
+    },
+    {
+      "name": "Uzcudun",
+      "lat": -44.11667,
+      "lng": -66.15,
+      "year": 1948,
+      "fall_date": null,
+      "mass": 20000.0
+    },
+    {
+      "name": "Vago",
+      "lat": 45.41667,
+      "lng": 11.13333,
+      "year": 1668,
+      "fall_date": null,
+      "mass": 40.0
+    },
+    {
+      "name": "Valdavur",
+      "lat": 11.98333,
+      "lng": 79.75,
+      "year": 1944,
+      "fall_date": null,
+      "mass": 2799.0
+    },
+    {
+      "name": "Valdinizza",
+      "lat": 44.86667,
+      "lng": 9.15,
+      "year": 1903,
+      "fall_date": null,
+      "mass": 1004.0
+    },
+    {
+      "name": "Valdinoce",
+      "lat": 44.06667,
+      "lng": 12.1,
+      "year": 1496,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Valera",
+      "lat": 9.31667,
+      "lng": -70.62833,
+      "year": 1972,
+      "fall_date": null,
+      "mass": 50000.0
+    },
+    {
+      "name": "Varre-Sai",
+      "lat": -20.85001,
+      "lng": -41.73356,
+      "year": 2010,
+      "fall_date": null,
+      "mass": 2500.0
+    },
+    {
+      "name": "Vavilovka",
+      "lat": 46.15,
+      "lng": 32.83333,
+      "year": 1876,
+      "fall_date": null,
+      "mass": 1932.0
+    },
+    {
+      "name": "Vengerovo",
+      "lat": 56.13333,
+      "lng": 77.26667,
+      "year": 1950,
+      "fall_date": null,
+      "mass": 10800.0
+    },
+    {
+      "name": "Veramin",
+      "lat": 35.33333,
+      "lng": 51.63333,
+      "year": 1880,
+      "fall_date": null,
+      "mass": 54000.0
+    },
+    {
+      "name": "Verkhne Tschirskaia",
+      "lat": 48.41667,
+      "lng": 43.2,
+      "year": 1843,
+      "fall_date": null,
+      "mass": 8000.0
+    },
+    {
+      "name": "Vernon County",
+      "lat": 43.5,
+      "lng": -91.16667,
+      "year": 1865,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Vetluga",
+      "lat": 57.8,
+      "lng": 45.8,
+      "year": 1949,
+      "fall_date": null,
+      "mass": 750.0
+    },
+    {
+      "name": "Vigarano",
+      "lat": 44.85,
+      "lng": 11.4,
+      "year": 1910,
+      "fall_date": null,
+      "mass": 15000.0
+    },
+    {
+      "name": "Villarrica",
+      "lat": -25.83333,
+      "lng": -56.5,
+      "year": 1925,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Vilna",
+      "lat": 54.225,
+      "lng": -111.69167,
+      "year": 1967,
+      "fall_date": null,
+      "mass": 0.1
+    },
+    {
+      "name": "Virba",
+      "lat": 43.53333,
+      "lng": 22.63333,
+      "year": 1873,
+      "fall_date": null,
+      "mass": 3600.0
+    },
+    {
+      "name": "Vishnupur",
+      "lat": 23.1,
+      "lng": 87.43333,
+      "year": 1906,
+      "fall_date": null,
+      "mass": 2437.0
+    },
+    {
+      "name": "Vissannapeta",
+      "lat": 16.83333,
+      "lng": 80.75,
+      "year": 1997,
+      "fall_date": null,
+      "mass": 1303.8
+    },
+    {
+      "name": "Visuni",
+      "lat": 25.45,
+      "lng": 70.0,
+      "year": 1915,
+      "fall_date": null,
+      "mass": 594.0
+    },
+    {
+      "name": "Vouill\u00e9",
+      "lat": 46.63333,
+      "lng": 0.16667,
+      "year": 1831,
+      "fall_date": null,
+      "mass": 20000.0
+    },
+    {
+      "name": "Walters",
+      "lat": 34.33333,
+      "lng": -98.3,
+      "year": 1946,
+      "fall_date": null,
+      "mass": 28100.0
+    },
+    {
+      "name": "Warrenton",
+      "lat": 38.68333,
+      "lng": -91.15,
+      "year": 1877,
+      "fall_date": null,
+      "mass": 1600.0
+    },
+    {
+      "name": "Washougal",
+      "lat": 45.58333,
+      "lng": -122.35,
+      "year": 1939,
+      "fall_date": null,
+      "mass": 225.0
+    },
+    {
+      "name": "Werdama",
+      "lat": 32.79732,
+      "lng": 21.78713,
+      "year": 2006,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "Wessely",
+      "lat": 48.95,
+      "lng": 17.38333,
+      "year": 1831,
+      "fall_date": null,
+      "mass": 3750.0
+    },
+    {
+      "name": "Weston",
+      "lat": 41.266667,
+      "lng": -73.266667,
+      "year": 1807,
+      "fall_date": null,
+      "mass": 150000.0
+    },
+    {
+      "name": "Wethersfield (1971)",
+      "lat": 41.7,
+      "lng": -72.65,
+      "year": 1971,
+      "fall_date": null,
+      "mass": 350.0
+    },
+    {
+      "name": "Wethersfield (1982)",
+      "lat": 41.71056,
+      "lng": -72.67361,
+      "year": 1982,
+      "fall_date": null,
+      "mass": 2756.0
+    },
+    {
+      "name": "Whetstone Mountains",
+      "lat": 31.96185,
+      "lng": -110.434183,
+      "year": 2009,
+      "fall_date": null,
+      "mass": 2138.74
+    },
+    {
+      "name": "Wiluna",
+      "lat": -26.59278,
+      "lng": 120.32833,
+      "year": 1967,
+      "fall_date": null,
+      "mass": 150000.0
+    },
+    {
+      "name": "Witklip Farm",
+      "lat": -26.0,
+      "lng": 30.0,
+      "year": 1918,
+      "fall_date": null,
+      "mass": 22.0
+    },
+    {
+      "name": "Witsand Farm",
+      "lat": -28.66667,
+      "lng": 18.91667,
+      "year": 1932,
+      "fall_date": null,
+      "mass": 66.0
+    },
+    {
+      "name": "Wittekrantz",
+      "lat": -32.5,
+      "lng": 23.0,
+      "year": 1880,
+      "fall_date": null,
+      "mass": 2200.0
+    },
+    {
+      "name": "Wolamo",
+      "lat": 9.0,
+      "lng": 39.0,
+      "year": 1964,
+      "fall_date": null,
+      "mass": 166.4
+    },
+    {
+      "name": "Wold Cottage",
+      "lat": 54.13667,
+      "lng": -0.41333,
+      "year": 1795,
+      "fall_date": null,
+      "mass": 25000.0
+    },
+    {
+      "name": "Woolgorong",
+      "lat": -27.75,
+      "lng": 115.83333,
+      "year": 1960,
+      "fall_date": null,
+      "mass": 36000.0
+    },
+    {
+      "name": "Worden",
+      "lat": 42.38467,
+      "lng": -83.6115,
+      "year": 1997,
+      "fall_date": null,
+      "mass": 1551.0
+    },
+    {
+      "name": "Wuan",
+      "lat": 36.75,
+      "lng": 114.25,
+      "year": 1986,
+      "fall_date": null,
+      "mass": 50000.0
+    },
+    {
+      "name": "Wuzhi",
+      "lat": 35.13333,
+      "lng": 113.33333,
+      "year": 1931,
+      "fall_date": null,
+      "mass": null
+    },
+    {
+      "name": "Xi Ujimgin",
+      "lat": 44.66667,
+      "lng": 117.5,
+      "year": 1980,
+      "fall_date": null,
+      "mass": 5900.0
+    },
+    {
+      "name": "Xingyang",
+      "lat": 32.33333,
+      "lng": 114.31667,
+      "year": 1977,
+      "fall_date": null,
+      "mass": 75500.0
+    },
+    {
+      "name": "Yafa",
+      "lat": 13.71111,
+      "lng": 45.17,
+      "year": 2000,
+      "fall_date": null,
+      "mass": 5700.0
+    },
+    {
+      "name": "Yambo",
+      "lat": 1.0,
+      "lng": 22.5,
+      "year": 1951,
+      "fall_date": null,
+      "mass": 4.0
+    },
+    {
+      "name": "Yangchiang",
+      "lat": 21.83333,
+      "lng": 111.83333,
+      "year": 1954,
+      "fall_date": null,
+      "mass": 20000.0
+    },
+    {
+      "name": "Yanzhuang",
+      "lat": 24.56667,
+      "lng": 114.16667,
+      "year": 1990,
+      "fall_date": null,
+      "mass": 3500.0
+    },
+    {
+      "name": "Yardymly",
+      "lat": 38.93333,
+      "lng": 48.25,
+      "year": 1959,
+      "fall_date": null,
+      "mass": 150200.0
+    },
+    {
+      "name": "Yatoor",
+      "lat": 14.3,
+      "lng": 79.76667,
+      "year": 1852,
+      "fall_date": null,
+      "mass": 13600.0
+    },
+    {
+      "name": "Yonozu",
+      "lat": 37.75,
+      "lng": 139.0,
+      "year": 1837,
+      "fall_date": null,
+      "mass": 31650.0
+    },
+    {
+      "name": "Yorktown (New York)",
+      "lat": 41.28333,
+      "lng": -73.81667,
+      "year": 1869,
+      "fall_date": null,
+      "mass": 250.0
+    },
+    {
+      "name": "Yoshiki",
+      "lat": 34.16667,
+      "lng": 131.45,
+      "year": 1928,
+      "fall_date": null,
+      "mass": 0.1
+    },
+    {
+      "name": "Yukan",
+      "lat": 28.71667,
+      "lng": 116.61667,
+      "year": 1931,
+      "fall_date": null,
+      "mass": 4800.0
+    },
+    {
+      "name": "Yurtuk",
+      "lat": 47.31667,
+      "lng": 35.36667,
+      "year": 1936,
+      "fall_date": null,
+      "mass": 1472.0
+    },
+    {
+      "name": "Zaborzika",
+      "lat": 50.28333,
+      "lng": 27.68333,
+      "year": 1818,
+      "fall_date": null,
+      "mass": 3867.0
+    },
+    {
+      "name": "Zabrodje",
+      "lat": 55.18333,
+      "lng": 27.91667,
+      "year": 1893,
+      "fall_date": null,
+      "mass": 3000.0
+    },
+    {
+      "name": "Zag",
+      "lat": 27.33333,
+      "lng": -9.33333,
+      "year": 1998,
+      "fall_date": null,
+      "mass": 175000.0
+    },
+    {
+      "name": "Zagami",
+      "lat": 11.73333,
+      "lng": 7.08333,
+      "year": 1962,
+      "fall_date": null,
+      "mass": 18000.0
+    },
+    {
+      "name": "Zaisan",
+      "lat": 47.5,
+      "lng": 83.0,
+      "year": 1963,
+      "fall_date": null,
+      "mass": 463.0
+    },
+    {
+      "name": "Zaisho",
+      "lat": 33.7,
+      "lng": 133.8,
+      "year": 1898,
+      "fall_date": null,
+      "mass": 330.0
+    },
+    {
+      "name": "Zaoyang",
+      "lat": 32.3,
+      "lng": 112.75,
+      "year": 1984,
+      "fall_date": null,
+      "mass": 14250.0
+    },
+    {
+      "name": "Zavetnoe",
+      "lat": 47.13333,
+      "lng": 43.9,
+      "year": 1952,
+      "fall_date": null,
+      "mass": 800.0
+    },
+    {
+      "name": "Zavid",
+      "lat": 44.4,
+      "lng": 19.11667,
+      "year": 1897,
+      "fall_date": null,
+      "mass": 95000.0
+    },
+    {
+      "name": "Zebrak",
+      "lat": 49.88333,
+      "lng": 13.91667,
+      "year": 1824,
+      "fall_date": null,
+      "mass": 2000.0
+    },
+    {
+      "name": "Zemaitkiemis",
+      "lat": 55.3,
+      "lng": 25.0,
+      "year": 1933,
+      "fall_date": null,
+      "mass": 44100.0
+    },
+    {
+      "name": "Zhaodong",
+      "lat": 45.81667,
+      "lng": 125.91667,
+      "year": 1984,
+      "fall_date": null,
+      "mass": 42000.0
+    },
+    {
+      "name": "Zhovtnevyi",
+      "lat": 47.58333,
+      "lng": 37.25,
+      "year": 1938,
+      "fall_date": null,
+      "mass": 107000.0
+    },
+    {
+      "name": "Zhuanghe",
+      "lat": 39.66667,
+      "lng": 122.98333,
+      "year": 1976,
+      "fall_date": null,
+      "mass": 2900.0
+    },
+    {
+      "name": "Zmenj",
+      "lat": 51.83333,
+      "lng": 26.83333,
+      "year": 1858,
+      "fall_date": null,
+      "mass": 246.0
+    },
+    {
+      "name": "Zomba",
+      "lat": -15.18333,
+      "lng": 35.28333,
+      "year": 1899,
+      "fall_date": null,
+      "mass": 7500.0
+    },
+    {
+      "name": "Zsadany",
+      "lat": 46.93333,
+      "lng": 21.5,
+      "year": 1875,
+      "fall_date": null,
+      "mass": 552.0
+    },
+    {
+      "name": "Zvonkov",
+      "lat": 50.2,
+      "lng": 30.25,
+      "year": 1955,
+      "fall_date": null,
+      "mass": 2568.0
+    },
+    {
+      "name": "\u00c7anakkale",
+      "lat": 39.8,
+      "lng": 26.6,
+      "year": 1964,
+      "fall_date": null,
+      "mass": 4000.0
+    },
+    {
+      "name": "\u00c9pinal",
+      "lat": 48.18333,
+      "lng": 6.46667,
+      "year": 1822,
+      "fall_date": null,
+      "mass": 277.0
+    },
+    {
+      "name": "\u0141owicz",
+      "lat": 52.0,
+      "lng": 19.91667,
+      "year": 1935,
+      "fall_date": null,
+      "mass": 59000.0
+    }
+  ]
+}

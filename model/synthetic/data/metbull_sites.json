@@ -1,0 +1,1150 @@
+{
+  "_note": "Meteoritical Bulletin observed-fall seed sites, re-derived offline from the archived metbull DOMs (model/synthetic/data/metbull_html/). Coordinates are decimal degrees; mass is grams; fall_date is ISO when known. Strewn-field test-set names excluded. Regenerate with `scripts/export_metbull_sites.py`.",
+  "_source": "https://www.lpi.usra.edu/meteor/metbull.php?falls=yes",
+  "sites": [
+    {
+      "name": "Aba Panu",
+      "lat": 8.282175,
+      "lng": 3.567144,
+      "year": 2018,
+      "fall_date": "2018-04-19",
+      "mass": 160000.0
+    },
+    {
+      "name": "Ablaketka",
+      "lat": 49.8545,
+      "lng": 82.814833,
+      "year": 2018,
+      "fall_date": "2018-02-16",
+      "mass": 5500.0
+    },
+    {
+      "name": "Addison",
+      "lat": 34.337056,
+      "lng": -87.199778,
+      "year": 2012,
+      "fall_date": "2012-10-30",
+      "mass": 44.6
+    },
+    {
+      "name": "Aguas Zarcas",
+      "lat": 10.391397,
+      "lng": -84.341272,
+      "year": 2019,
+      "fall_date": "2019-04-23",
+      "mass": 27000.0
+    },
+    {
+      "name": "Aiquile",
+      "lat": -18.284444,
+      "lng": -65.144167,
+      "year": 2016,
+      "fall_date": "2016-11-20",
+      "mass": 50000.0
+    },
+    {
+      "name": "Ait Saoun",
+      "lat": 30.7325,
+      "lng": -6.6339,
+      "year": 2024,
+      "fall_date": "2024-08-06",
+      "mass": 4000.0
+    },
+    {
+      "name": "Al Farciya",
+      "lat": 27.024331,
+      "lng": -9.744331,
+      "year": 2019,
+      "fall_date": "2019-08-20",
+      "mass": 1300.0
+    },
+    {
+      "name": "Al Zarnkh",
+      "lat": 13.660333,
+      "lng": 28.96,
+      "year": 2001,
+      "fall_date": "2001-02-08",
+      "mass": 700.0
+    },
+    {
+      "name": "Al-Khadhaf",
+      "lat": 18.368567,
+      "lng": 53.43335,
+      "year": 2022,
+      "fall_date": "2022-03-08",
+      "mass": 22.1
+    },
+    {
+      "name": "Amo",
+      "lat": 39.6716667,
+      "lng": -86.6479556,
+      "year": 2024,
+      "fall_date": "2024-12-10",
+      "mass": 66800.0
+    },
+    {
+      "name": "Andila",
+      "lat": 12.79,
+      "lng": 21.2,
+      "year": 2014,
+      "fall_date": "2014-08-21",
+      "mass": 500.0
+    },
+    {
+      "name": "Ankazomena",
+      "lat": -15.414428,
+      "lng": 47.915,
+      "year": 1977,
+      "fall_date": "1977-07-30",
+      "mass": 3140.0
+    },
+    {
+      "name": "Annama",
+      "lat": 68.77491,
+      "lng": 30.78726,
+      "year": 2014,
+      "fall_date": "2014-04-19",
+      "mass": 167.9
+    },
+    {
+      "name": "Antonin",
+      "lat": 51.513465,
+      "lng": 17.904744,
+      "year": 2021,
+      "fall_date": "2021-07-15",
+      "mass": 350.0
+    },
+    {
+      "name": "Aouinet Legraa",
+      "lat": 27.12,
+      "lng": -7.018,
+      "year": null,
+      "fall_date": null,
+      "mass": 58000.0
+    },
+    {
+      "name": "Ard\u00f3n",
+      "lat": 42.436333,
+      "lng": -5.5605,
+      "year": 1931,
+      "fall_date": "1931-07-09",
+      "mass": 5.5
+    },
+    {
+      "name": "Arpu Kuilpu",
+      "lat": -30.623689,
+      "lng": 129.631274,
+      "year": 2019,
+      "fall_date": "2019-06-02",
+      "mass": 42.2
+    },
+    {
+      "name": "Ash Creek",
+      "lat": 31.805,
+      "lng": -97.01,
+      "year": 2009,
+      "fall_date": null,
+      "mass": 9500.0
+    },
+    {
+      "name": "Auckland",
+      "lat": -36.8892,
+      "lng": 174.806033,
+      "year": 2004,
+      "fall_date": "2004-06-12",
+      "mass": 1303.0
+    },
+    {
+      "name": "Banma",
+      "lat": 33.253,
+      "lng": 100.465,
+      "year": 2016,
+      "fall_date": "2016-08-24",
+      "mass": 10050.0
+    },
+    {
+      "name": "Bassikounou",
+      "lat": 15.783333,
+      "lng": -5.9,
+      "year": 2006,
+      "fall_date": null,
+      "mass": 29560.0
+    },
+    {
+      "name": "Battle Mountain",
+      "lat": 40.66813,
+      "lng": -117.18913,
+      "year": 2012,
+      "fall_date": "2012-08-22",
+      "mass": 2900.0
+    },
+    {
+      "name": "Benenitra",
+      "lat": -23.446433,
+      "lng": 45.0782,
+      "year": 2018,
+      "fall_date": "2018-07-27",
+      "mass": 20000.0
+    },
+    {
+      "name": "Berduc",
+      "lat": -31.91,
+      "lng": -58.328333,
+      "year": 2008,
+      "fall_date": null,
+      "mass": 270.0
+    },
+    {
+      "name": "Berthoud",
+      "lat": 40.305833,
+      "lng": -105.02325,
+      "year": 2004,
+      "fall_date": null,
+      "mass": 960.0
+    },
+    {
+      "name": "Bhawad",
+      "lat": 26.508333,
+      "lng": 73.115278,
+      "year": 2002,
+      "fall_date": "2002-06-06",
+      "mass": 678.0
+    },
+    {
+      "name": "Boorama",
+      "lat": 9.94,
+      "lng": 43.152,
+      "year": 2023,
+      "fall_date": "2023-12-06",
+      "mass": 13700.0
+    },
+    {
+      "name": "Bordj Rhoraffa",
+      "lat": 32.3534,
+      "lng": 8.4465,
+      "year": 2025,
+      "fall_date": "2025-05-20",
+      "mass": 3140.0
+    },
+    {
+      "name": "Botohilitano",
+      "lat": 0.603667,
+      "lng": 97.719361,
+      "year": 2015,
+      "fall_date": "2015-07-20",
+      "mass": 5800.0
+    },
+    {
+      "name": "Boumdeid (2003)",
+      "lat": 17.710667,
+      "lng": -11.3715,
+      "year": 2003,
+      "fall_date": null,
+      "mass": 190.0
+    },
+    {
+      "name": "Boumdeid (2011)",
+      "lat": 17.174933,
+      "lng": -11.341333,
+      "year": 2011,
+      "fall_date": null,
+      "mass": 3600.0
+    },
+    {
+      "name": "Boutel Fil",
+      "lat": 12.582833,
+      "lng": 14.946,
+      "year": 2023,
+      "fall_date": "2023-07-08",
+      "mass": 33500.0
+    },
+    {
+      "name": "Braunschweig",
+      "lat": 52.2258,
+      "lng": 10.519883,
+      "year": 2013,
+      "fall_date": "2013-04-23",
+      "mass": 1300.0
+    },
+    {
+      "name": "Broek in Waterland",
+      "lat": 52.433333,
+      "lng": 4.983333,
+      "year": 2017,
+      "fall_date": "2017-01-11",
+      "mass": 530.0
+    },
+    {
+      "name": "Bunburra Rockhole",
+      "lat": -31.35,
+      "lng": 129.19,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 324.0
+    },
+    {
+      "name": "Buritizal",
+      "lat": -20.182578,
+      "lng": -47.716694,
+      "year": 1967,
+      "fall_date": "1967-08-14",
+      "mass": 210.0
+    },
+    {
+      "name": "Buzzard Coulee",
+      "lat": 52.996,
+      "lng": -109.848167,
+      "year": 2008,
+      "fall_date": "2008-11-20",
+      "mass": 41000.0
+    },
+    {
+      "name": "Cali",
+      "lat": 3.405,
+      "lng": -76.51,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 478.0
+    },
+    {
+      "name": "Carancas",
+      "lat": -16.664444,
+      "lng": -69.043889,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 342.0
+    },
+    {
+      "name": "Cartersville",
+      "lat": 34.201611,
+      "lng": -84.8325,
+      "year": 2009,
+      "fall_date": "2009-03-01",
+      "mass": 294.0
+    },
+    {
+      "name": "Cavezzo",
+      "lat": 44.828889,
+      "lng": 10.972222,
+      "year": 2020,
+      "fall_date": "2020-01-01",
+      "mass": 55.3
+    },
+    {
+      "name": "Charlottetown",
+      "lat": 46.289083,
+      "lng": -63.068517,
+      "year": 2024,
+      "fall_date": null,
+      "mass": 95.0
+    },
+    {
+      "name": "Chergach",
+      "lat": 23.696389,
+      "lng": -5.014722,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 100000.0
+    },
+    {
+      "name": "Cranfield",
+      "lat": 31.551694,
+      "lng": -91.1935,
+      "year": 2022,
+      "fall_date": "2022-04-27",
+      "mass": 597.0
+    },
+    {
+      "name": "Creston",
+      "lat": 35.570278,
+      "lng": -120.4725,
+      "year": 2015,
+      "fall_date": "2015-10-23",
+      "mass": 688.0
+    },
+    {
+      "name": "Daule",
+      "lat": -1.870889,
+      "lng": -79.957556,
+      "year": 2008,
+      "fall_date": "2008-03-23",
+      "mass": 6580.0
+    },
+    {
+      "name": "Demsa",
+      "lat": 9.4559,
+      "lng": 12.1526,
+      "year": 2006,
+      "fall_date": "2006-10-31",
+      "mass": 5000.0
+    },
+    {
+      "name": "Didim",
+      "lat": 37.351722,
+      "lng": 27.329972,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 3400.0
+    },
+    {
+      "name": "Diepenveen",
+      "lat": 52.293,
+      "lng": 6.125,
+      "year": 1873,
+      "fall_date": "1873-10-27",
+      "mass": 68.4
+    },
+    {
+      "name": "Dingle Dell",
+      "lat": -29.20608,
+      "lng": 116.21547,
+      "year": 2016,
+      "fall_date": "2016-10-31",
+      "mass": 1150.0
+    },
+    {
+      "name": "Dishchii'bikoh",
+      "lat": 33.883467,
+      "lng": -110.635611,
+      "year": 2016,
+      "fall_date": "2016-06-02",
+      "mass": 79.5
+    },
+    {
+      "name": "Djadjarm",
+      "lat": 36.86555,
+      "lng": 56.22945,
+      "year": 2020,
+      "fall_date": "2020-11-04",
+      "mass": 3100.0
+    },
+    {
+      "name": "Dongyang",
+      "lat": 29.2753,
+      "lng": 120.2363,
+      "year": 2002,
+      "fall_date": "2002-07",
+      "mass": 230.0
+    },
+    {
+      "name": "Drel\u00f3w",
+      "lat": 51.878808,
+      "lng": 22.826658,
+      "year": 2025,
+      "fall_date": "2025-02-18",
+      "mass": 3900.0
+    },
+    {
+      "name": "Ejby",
+      "lat": 55.700333,
+      "lng": 12.4055,
+      "year": 2016,
+      "fall_date": "2016-02-06",
+      "mass": 8940.0
+    },
+    {
+      "name": "El Menia",
+      "lat": 30.431417,
+      "lng": 2.823667,
+      "year": 2023,
+      "fall_date": "2023-03-11",
+      "mass": 75000.0
+    },
+    {
+      "name": "El Paso de Aguila",
+      "lat": 25.37,
+      "lng": -97.37,
+      "year": 1977,
+      "fall_date": null,
+      "mass": 17230.0
+    },
+    {
+      "name": "El Sauz",
+      "lat": 26.606972,
+      "lng": -98.745,
+      "year": 2023,
+      "fall_date": "2023-02-15",
+      "mass": 5230.0
+    },
+    {
+      "name": "Elmshorn",
+      "lat": 53.7653,
+      "lng": 9.634517,
+      "year": 2023,
+      "fall_date": "2023-04-25",
+      "mass": 4280.0
+    },
+    {
+      "name": "Estreito",
+      "lat": -13.816667,
+      "lng": -43.616667,
+      "year": 2022,
+      "fall_date": "2022-07-25",
+      "mass": 3000.0
+    },
+    {
+      "name": "Famenin",
+      "lat": 35.118667,
+      "lng": 48.975,
+      "year": 2015,
+      "fall_date": "2015-06-27",
+      "mass": 630.0
+    },
+    {
+      "name": "Flensburg",
+      "lat": 54.761455,
+      "lng": 9.378922,
+      "year": 2019,
+      "fall_date": null,
+      "mass": 24.5
+    },
+    {
+      "name": "Fuhe",
+      "lat": 31.475556,
+      "lng": 113.566944,
+      "year": 1945,
+      "fall_date": "1945-06",
+      "mass": 23000.0
+    },
+    {
+      "name": "Gatuto",
+      "lat": -0.57,
+      "lng": 37.29,
+      "year": 2020,
+      "fall_date": "2020-04-24",
+      "mass": 25000.0
+    },
+    {
+      "name": "Glendale",
+      "lat": 33.687694,
+      "lng": -112.218556,
+      "year": 2018,
+      "fall_date": "2018-07-26",
+      "mass": 85.2
+    },
+    {
+      "name": "Golden",
+      "lat": 51.295361,
+      "lng": -116.958222,
+      "year": 2021,
+      "fall_date": "2021-10-04",
+      "mass": 2390.0
+    },
+    {
+      "name": "Great Salt Lake",
+      "lat": 40.7315,
+      "lng": -112.43902,
+      "year": 2022,
+      "fall_date": "2022-08-13",
+      "mass": 3470.0
+    },
+    {
+      "name": "Grimsby",
+      "lat": 43.2,
+      "lng": -79.616667,
+      "year": 2009,
+      "fall_date": "2009-09",
+      "mass": 215.0
+    },
+    {
+      "name": "Gueltat Zemmour",
+      "lat": 25.092222,
+      "lng": -12.623306,
+      "year": 2018,
+      "fall_date": "2018-08-21",
+      "mass": 8000.0
+    },
+    {
+      "name": "Haag",
+      "lat": 48.126,
+      "lng": 14.583389,
+      "year": 2024,
+      "fall_date": "2024-10-24",
+      "mass": 151.0
+    },
+    {
+      "name": "Hamburg",
+      "lat": 42.447,
+      "lng": -83.841667,
+      "year": 2018,
+      "fall_date": "2018-01-16",
+      "mass": 1000.0
+    },
+    {
+      "name": "Hoima",
+      "lat": 1.345,
+      "lng": 31.472778,
+      "year": 2003,
+      "fall_date": null,
+      "mass": 167.7
+    },
+    {
+      "name": "Hradec Kr\u00e1lov\u00e9",
+      "lat": 50.3005,
+      "lng": 15.727833,
+      "year": 2016,
+      "fall_date": "2016-05-17",
+      "mass": 134.0
+    },
+    {
+      "name": "Huaxi",
+      "lat": 26.464689,
+      "lng": 106.632411,
+      "year": 2010,
+      "fall_date": "2010-07-13",
+      "mass": 1600.0
+    },
+    {
+      "name": "Indian Butte",
+      "lat": 32.864333,
+      "lng": -112.048667,
+      "year": 1998,
+      "fall_date": "1998-06-07",
+      "mass": 1721.0
+    },
+    {
+      "name": "Ischgl",
+      "lat": 47.026333,
+      "lng": 10.273333,
+      "year": null,
+      "fall_date": null,
+      "mass": 724.0
+    },
+    {
+      "name": "Izarzar",
+      "lat": 30.138833,
+      "lng": -7.9625,
+      "year": 2012,
+      "fall_date": "2012-10-23",
+      "mass": 79.0
+    },
+    {
+      "name": "Jalangi",
+      "lat": 24.098611,
+      "lng": 88.691111,
+      "year": 2012,
+      "fall_date": "2012-07-08",
+      "mass": 1937.0
+    },
+    {
+      "name": "Jatilaba",
+      "lat": -7.044556,
+      "lng": 109.026167,
+      "year": 2025,
+      "fall_date": "2025-10-05",
+      "mass": 17920.0
+    },
+    {
+      "name": "Jesenice",
+      "lat": 46.421367,
+      "lng": 14.052167,
+      "year": 2009,
+      "fall_date": "2009-04-09",
+      "mass": 3670.0
+    },
+    {
+      "name": "Jinju",
+      "lat": 35.28,
+      "lng": 128.123333,
+      "year": 2014,
+      "fall_date": "2014-03-09",
+      "mass": 34000.0
+    },
+    {
+      "name": "Jodiya",
+      "lat": 22.68,
+      "lng": 70.313333,
+      "year": 2006,
+      "fall_date": null,
+      "mass": 100.0
+    },
+    {
+      "name": "Kamargaon",
+      "lat": 26.632497,
+      "lng": 93.769864,
+      "year": 2015,
+      "fall_date": "2015-11-13",
+      "mass": 12100.0
+    },
+    {
+      "name": "Kaprada",
+      "lat": 20.339156,
+      "lng": 73.223294,
+      "year": 2004,
+      "fall_date": null,
+      "mass": 1600.0
+    },
+    {
+      "name": "Karimati",
+      "lat": 25.9,
+      "lng": 80.175278,
+      "year": 2009,
+      "fall_date": "2009-05-28",
+      "mass": 930.0
+    },
+    {
+      "name": "Katagum",
+      "lat": 11.033333,
+      "lng": 10.083333,
+      "year": 1999,
+      "fall_date": null,
+      "mass": 1500.0
+    },
+    {
+      "name": "Katol",
+      "lat": 21.26395,
+      "lng": 78.591417,
+      "year": 2012,
+      "fall_date": "2012-05-22",
+      "mass": 13000.0
+    },
+    {
+      "name": "Kavarpura",
+      "lat": 25.143333,
+      "lng": 75.813333,
+      "year": 2006,
+      "fall_date": null,
+      "mass": 6800.0
+    },
+    {
+      "name": "Kemer",
+      "lat": 36.541944,
+      "lng": 29.418222,
+      "year": 2008,
+      "fall_date": "2008-03-03",
+      "mass": 5760.0
+    },
+    {
+      "name": "Khalwat Nimgaon",
+      "lat": 19.103667,
+      "lng": 76.078667,
+      "year": 2025,
+      "fall_date": "2025-03-03",
+      "mass": 380.0
+    },
+    {
+      "name": "Khane Zenian",
+      "lat": 29.673417,
+      "lng": 52.153444,
+      "year": 2007,
+      "fall_date": "2007-03-09",
+      "mass": 1000.0
+    },
+    {
+      "name": "Khemis Sidi Yahya",
+      "lat": 33.780278,
+      "lng": -6.209694,
+      "year": 2026,
+      "fall_date": "2026-02-05",
+      "mass": 4000.0
+    },
+    {
+      "name": "Kheneg Ljou\u00e2d",
+      "lat": 28.98425,
+      "lng": -8.41075,
+      "year": 2017,
+      "fall_date": "2017-07-12",
+      "mass": 10000.0
+    },
+    {
+      "name": "Kindberg",
+      "lat": 47.516667,
+      "lng": 15.433333,
+      "year": 2020,
+      "fall_date": "2020-11-19",
+      "mass": 233.0
+    },
+    {
+      "name": "Kolang",
+      "lat": 1.888556,
+      "lng": 98.661,
+      "year": 2020,
+      "fall_date": "2020-08-01",
+      "mass": 2550.0
+    },
+    {
+      "name": "Komaki",
+      "lat": 35.310556,
+      "lng": 136.949722,
+      "year": 2018,
+      "fall_date": "2018-09-26",
+      "mass": 650.0
+    },
+    {
+      "name": "Kopargaon",
+      "lat": 19.874583,
+      "lng": 74.562583,
+      "year": 2023,
+      "fall_date": "2023-01-24",
+      "mass": 1000.0
+    },
+    {
+      "name": "Koshigaya",
+      "lat": 35.916389,
+      "lng": 139.780833,
+      "year": 1902,
+      "fall_date": "1902-03-08",
+      "mass": 4050.0
+    },
+    {
+      "name": "Kri\u017eevci",
+      "lat": 46.038889,
+      "lng": 16.589722,
+      "year": 2011,
+      "fall_date": "2011-02-04",
+      "mass": 291.0
+    },
+    {
+      "name": "Kuresoi",
+      "lat": -0.3,
+      "lng": 35.528917,
+      "year": 2014,
+      "fall_date": "2014-02-27",
+      "mass": 555.0
+    },
+    {
+      "name": "La Posa Plain",
+      "lat": 33.832319,
+      "lng": -114.264731,
+      "year": 2023,
+      "fall_date": "2023-12-28",
+      "mass": 565.0
+    },
+    {
+      "name": "Ladkee",
+      "lat": 24.377778,
+      "lng": 69.680556,
+      "year": 2012,
+      "fall_date": "2012-05-04",
+      "mass": 69.0
+    },
+    {
+      "name": "Longde",
+      "lat": 35.4545,
+      "lng": 105.941667,
+      "year": 2022,
+      "fall_date": "2022-07-10",
+      "mass": 46000.0
+    },
+    {
+      "name": "Loro",
+      "lat": 2.218611,
+      "lng": 32.548889,
+      "year": 2021,
+      "fall_date": "2021-12-24",
+      "mass": 3130.0
+    },
+    {
+      "name": "Lorton",
+      "lat": 38.70066,
+      "lng": -77.21163,
+      "year": 2010,
+      "fall_date": "2010-01-18",
+      "mass": 330.0
+    },
+    {
+      "name": "Lujiang",
+      "lat": 31.09,
+      "lng": 117.22,
+      "year": 1994,
+      "fall_date": "1994-11-01",
+      "mass": 10000.0
+    },
+    {
+      "name": "Madura Cave",
+      "lat": -31.96557,
+      "lng": 126.98438,
+      "year": 2020,
+      "fall_date": "2020-06-19",
+      "mass": 1072.0
+    },
+    {
+      "name": "Mahadeva",
+      "lat": 26.4823,
+      "lng": 86.598103,
+      "year": 2019,
+      "fall_date": "2019-07-22",
+      "mass": 15000.0
+    },
+    {
+      "name": "Mahadevpur",
+      "lat": 27.666667,
+      "lng": 95.783333,
+      "year": 2007,
+      "fall_date": null,
+      "mass": 70500.0
+    },
+    {
+      "name": "Mahbas Arraid",
+      "lat": 27.638883,
+      "lng": -9.468733,
+      "year": 2013,
+      "fall_date": "2013-12-09",
+      "mass": 5500.0
+    },
+    {
+      "name": "Maigatari-Danduma",
+      "lat": 12.833333,
+      "lng": 9.383333,
+      "year": 2004,
+      "fall_date": "2004-08-01",
+      "mass": 4630.0
+    },
+    {
+      "name": "Mangui",
+      "lat": 22.035,
+      "lng": 100.174722,
+      "year": 2018,
+      "fall_date": "2018-06-01",
+      "mass": 50000.0
+    },
+    {
+      "name": "Maoming",
+      "lat": 21.493483,
+      "lng": 110.922892,
+      "year": 2025,
+      "fall_date": "2025-05-28",
+      "mass": 423000.0
+    },
+    {
+      "name": "Maribo",
+      "lat": 54.761833,
+      "lng": 11.46745,
+      "year": 2009,
+      "fall_date": "2009-01-17",
+      "mass": 25.8
+    },
+    {
+      "name": "Matarka",
+      "lat": 33.25,
+      "lng": -2.75,
+      "year": 2018,
+      "fall_date": "2018-01-05",
+      "mass": 538.0
+    },
+    {
+      "name": "Matera",
+      "lat": 40.695503,
+      "lng": 16.584438,
+      "year": 2023,
+      "fall_date": "2023-02-14",
+      "mass": 117.5
+    },
+    {
+      "name": "Mazichuan",
+      "lat": 36.693,
+      "lng": 108.3,
+      "year": 2016,
+      "fall_date": null,
+      "mass": 3280.0
+    },
+    {
+      "name": "Menisa",
+      "lat": 53.444133,
+      "lng": -113.454067,
+      "year": 2022,
+      "fall_date": "2022-10",
+      "mass": 33.3
+    },
+    {
+      "name": "Mhabes el Hamra",
+      "lat": 26.226957,
+      "lng": -7.818146,
+      "year": 2018,
+      "fall_date": "2018-12-23",
+      "mass": 23100.0
+    },
+    {
+      "name": "Mifflin",
+      "lat": 42.9075,
+      "lng": -90.365556,
+      "year": 2010,
+      "fall_date": "2010-04-14",
+      "mass": 3580.0
+    },
+    {
+      "name": "Moshampa",
+      "lat": 36.965833,
+      "lng": 47.691,
+      "year": 2015,
+      "fall_date": "2015-07-30",
+      "mass": 2260.0
+    },
+    {
+      "name": "Mount Blanco",
+      "lat": 33.756274,
+      "lng": -101.248945,
+      "year": 2016,
+      "fall_date": "2016-02-18",
+      "mass": 36.2
+    },
+    {
+      "name": "Mre\u00efra",
+      "lat": 25.959167,
+      "lng": -10.96025,
+      "year": 2012,
+      "fall_date": "2012-12-16",
+      "mass": 6000.0
+    },
+    {
+      "name": "Msied",
+      "lat": 27.843,
+      "lng": -10.613,
+      "year": 2021,
+      "fall_date": "2021-11-16",
+      "mass": 1900.0
+    },
+    {
+      "name": "Murrili",
+      "lat": -29.26089,
+      "lng": 137.53765,
+      "year": 2015,
+      "fall_date": "2015-11-27",
+      "mass": 1680.0
+    },
+    {
+      "name": "Mvskoke Merkv",
+      "lat": 35.721944,
+      "lng": -95.311111,
+      "year": 2023,
+      "fall_date": "2023-01-20",
+      "mass": 1421.0
+    },
+    {
+      "name": "M\u00e9n\u00e9tr\u00e9ol-sur-Sauldre",
+      "lat": 47.433333,
+      "lng": 2.3,
+      "year": 2023,
+      "fall_date": "2023-09-10",
+      "mass": 714.0
+    },
+    {
+      "name": "Narashino",
+      "lat": 35.690556,
+      "lng": 140.030833,
+      "year": 2020,
+      "fall_date": "2020-07-02",
+      "mass": 350.0
+    },
+    {
+      "name": "Natun Balijan",
+      "lat": 27.856,
+      "lng": 95.878,
+      "year": 2017,
+      "fall_date": "2017-06-05",
+      "mass": 3010.0
+    },
+    {
+      "name": "Nkayi",
+      "lat": -18.933333,
+      "lng": 28.6,
+      "year": 2009,
+      "fall_date": "2009-03-01",
+      "mass": 100000.0
+    },
+    {
+      "name": "Novato",
+      "lat": 38.109,
+      "lng": -122.61053,
+      "year": 2012,
+      "fall_date": "2012-10-17",
+      "mass": 314.0
+    },
+    {
+      "name": "Nqweba",
+      "lat": -33.395667,
+      "lng": 25.341833,
+      "year": 2024,
+      "fall_date": "2024-08-25",
+      "mass": 530.0
+    },
+    {
+      "name": "Okulovka",
+      "lat": 58.4,
+      "lng": 33.266667,
+      "year": 2025,
+      "fall_date": "2025-10-27",
+      "mass": 528.0
+    },
+    {
+      "name": "Orconuma",
+      "lat": 12.648,
+      "lng": 121.522,
+      "year": 2011,
+      "fall_date": "2011-03-07",
+      "mass": 7800.0
+    },
+    {
+      "name": "Orlando",
+      "lat": 28.5475,
+      "lng": -81.362222,
+      "year": 2004,
+      "fall_date": "2004-08-11",
+      "mass": 180.0
+    },
+    {
+      "name": "Osceola",
+      "lat": 30.452667,
+      "lng": -82.454167,
+      "year": 2016,
+      "fall_date": "2016-01-24",
+      "mass": 1099.0
+    },
+    {
+      "name": "Oslo",
+      "lat": 59.929906,
+      "lng": 10.771656,
+      "year": 2012,
+      "fall_date": "2012-03-09",
+      "mass": 4350.0
+    },
+    {
+      "name": "Ouadangou",
+      "lat": 12.9,
+      "lng": 0.08,
+      "year": 2003,
+      "fall_date": "2003-11",
+      "mass": 4440.0
+    },
+    {
+      "name": "Oudiyat Sbaa",
+      "lat": 25.546,
+      "lng": -12.418,
+      "year": 2016,
+      "fall_date": "2016-11-18",
+      "mass": 23850.0
+    },
+    {
+      "name": "Oued Sfayat",
+      "lat": 26.707217,
+      "lng": -6.162767,
+      "year": 2019,
+      "fall_date": "2019-05-16",
+      "mass": 8000.0
+    },
+    {
+      "name": "Oum Dreyga",
+      "lat": 24.3,
+      "lng": -13.1,
+      "year": 2003,
+      "fall_date": "2003-10-16",
+      "mass": 17000.0
+    },
+    {
+      "name": "Ozerki",
+      "lat": 52.8014,
+      "lng": 38.171133,
+      "year": 2018,
+      "fall_date": "2018-06-21",
+      "mass": 6500.0
+    },
+    {
+      "name": "Parauapebas",
+      "lat": -6.056217,
+      "lng": -49.889117,
+      "year": 2013,
+      "fall_date": "2013-12-09",
+      "mass": 272.0
+    }
+  ]
+}
