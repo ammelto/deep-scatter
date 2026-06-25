@@ -16,6 +16,7 @@ import httpx
 
 from .config import settings
 from .models import Landing
+from .strewnfields import attach_strewnfields
 
 # Socrata field names we pull out of each row.
 _FIELDS = ("id", "name", "mass", "recclass", "fall", "year", "reclat", "reclong")
@@ -108,7 +109,9 @@ class LandingsRepository:
         ) as client:
             response = await client.get(settings.nasa_dataset_url)
             response.raise_for_status()
-            return parse_landings(response.json())
+            # Parsing stays pure (the invariant tests assert on it); the strewn
+            # field snapshot is layered on here, after the upstream parse.
+            return attach_strewnfields(parse_landings(response.json()))
 
     async def get_landings(self, *, force_refresh: bool = False) -> list[Landing]:
         if not force_refresh and self._is_fresh():

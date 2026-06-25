@@ -1,7 +1,7 @@
-"""Cached terrain-tile endpoint.
+"""Cached dark-basemap tile endpoint.
 
 Replaces the frontend's old direct-to-Stadia proxy. The browser requests
-``/api/tiles/terrain/{z}/{x}/{y}.png`` (proxied through ``web``'s ``/api``); we
+``/api/tiles/dark/{z}/{x}/{y}.png`` (proxied through ``web``'s ``/api``); we
 serve it from the cache, fetching from Stadia only on a miss. An optional
 ``?site=<landing id>`` links the tile to the impact site that triggered it.
 
@@ -39,10 +39,10 @@ async def close_client() -> None:
 
 
 async def _fetch_stadia(z: int, x: int, y: int) -> bytes:
-    """Fetch one terrain tile from Stadia, appending the server-side API key."""
+    """Fetch one dark-basemap tile from Stadia, appending the server-side API key."""
     if not settings.stadia_key:
         raise HTTPException(status_code=502, detail="STADIA_KEY is not configured")
-    url = f"{settings.stadia_terrain_url}/{z}/{x}/{y}.png"
+    url = f"{settings.stadia_tile_url}/{z}/{x}/{y}.png"
     try:
         resp = await _get_client().get(url, params={"api_key": settings.stadia_key})
         resp.raise_for_status()
@@ -51,15 +51,15 @@ async def _fetch_stadia(z: int, x: int, y: int) -> bytes:
     return resp.content
 
 
-@router.get("/api/tiles/terrain/{z}/{x}/{y}.png")
-async def terrain_tile(
+@router.get("/api/tiles/dark/{z}/{x}/{y}.png")
+async def dark_tile(
     z: int,
     x: int,
     y: int,
     site: str | None = Query(default=None, description="Impact site id to link."),
 ) -> Response:
     content_type = "image/png"
-    cache_key = f"tiles/terrain/{z}/{x}/{y}.png"
+    cache_key = f"tiles/dark/{z}/{x}/{y}.png"
 
     if db.cache_enabled():
         assert db.Session is not None  # implied by cache_enabled()

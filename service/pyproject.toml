@@ -21,6 +21,19 @@ dev = [
     "pytest-asyncio>=0.23",
     "aiosqlite>=0.20",
     "ruff>=0.6",
+    # HTML parsing for the offline strewnfield scraper (scripts/) and its tests.
+    # Not a runtime dependency: the service only reads the committed JSON snapshot.
+    "beautifulsoup4>=4.12",
+    "lxml>=5.2",
+]
+
+# Browser automation for the offline scraper only — metbull is behind Cloudflare,
+# so fetching needs a real browser. Install with `--group scraper` to run
+# scripts/scrape_strewnfields.py; never imported by the service.
+scraper = [
+    "playwright>=1.44",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.2",
 ]
 
 [tool.uvicorn]

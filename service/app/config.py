@@ -51,10 +51,10 @@ class Settings(BaseSettings):
     s3_secret_key: str | None = Field(default=None, validation_alias="S3_SECRET_KEY")
     s3_region: str = Field(default="us-east-1", validation_alias="S3_REGION")
 
-    # Stadia Maps terrain tiles. The key moved here from the frontend so it stays
+    # Stadia Maps dark basemap. The key moved here from the frontend so it stays
     # server-side and the service can fetch tiles to populate the cache.
     stadia_key: str | None = Field(default=None, validation_alias="STADIA_KEY")
-    stadia_terrain_url: str = "https://tiles.stadiamaps.com/tiles/stamen_terrain"
+    stadia_tile_url: str = "https://tiles.stadiamaps.com/tiles/alidade_smooth_dark"
 
     # Cache-Control returned with cached tiles, so the browser/CDN holds them too.
     tile_cache_control: str = "public, max-age=86400"
