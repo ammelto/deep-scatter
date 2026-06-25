@@ -38,6 +38,10 @@ const FLY_MIN_CHANGE = 0.5;
 // selects nothing — only a desync would still select the site from here.
 const DEEP_PROBE_OFFSET_PX = 45;
 
+// Budget for the centred site to settle onto screen centre after a phase change, where
+// we re-hover until the camera ease (and heatmap) finish and the marker selects.
+const DEEP_CONTROL_SETTLE_MS = 20_000;
+
 /**
  * Driver for hovering and clicking landing sites on the live globe. The globe is
  * a WebGL canvas, so this driver works in pixels: it screenshots the real canvas
@@ -192,35 +196,58 @@ export class LandingInteractionPage {
    * scene keeps the impact point as the orbit target through every step (the oblique
    * cone and top-down field steps alike), so the site sits at the screen centre (the
    * indicator); the on-screen marker is a pinpoint there — and at the oblique cone step
-   * a foreshortened sliver. We first confirm
-   * the centred site is still *clickable on its marker* (hover the centre → it selects),
-   * the positive "clickable here" control; then hover `DEEP_PROBE_OFFSET_PX` off centre,
-   * where a correctly-sized pick area selects nothing and a desync would still select the
-   * centred site. Detection-free — at this depth the dark terrain and panel UI fool
-   * pixel detection, but the centred geometry is known. `stage` names the step in errors.
+   * a foreshortened sliver. We first confirm the centred site is still *clickable on its
+   * marker* (hover the centre → it selects), the positive "clickable here" control, and
+   * record *which* site that is; then hover `DEEP_PROBE_OFFSET_PX` off centre.
+   *
+   * The desync we guard against is the *centred* site's pick area ballooning past its
+   * drawn marker, so a far-off cursor re-selects it. The cone step frames the whole
+   * uncertainty cone, which over a marker-dense region pulls back far enough that other,
+   * genuinely-nearby sites' pinpoints also fall within the probe — selecting one of those
+   * is correct picking, not a desync. So the probe only counts as drift when it re-selects
+   * *the same centred site* from off its marker; a different neighbour (or nothing) is fine.
+   * Detection-free — at this depth the dark terrain and panel UI fool pixel detection, but
+   * the centred geometry and its name are known. `stage` names the step in errors.
    */
   async measureDriftAtCenteredSite(stage: string): Promise<DriftSample> {
     const box = await this.canvasBox();
     const indicator: Point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 
-    // Positive control: the centred site is clickable at its own location.
-    await this.parkPointer();
-    await this.page.mouse.move(indicator.x, indicator.y, { steps: 4 });
-    if (!(await this.tooltipAppeared())) {
+    // Positive control: the centred site is clickable at its own location. Record its
+    // name so the off-marker probe can tell a desync (this same site, re-selected from
+    // far off) from a legitimate neighbouring marker at this wide framing. The phase's
+    // camera ease (and the heatmap streaming in) can still be settling the marker onto
+    // centre when we arrive, and a hover only raycasts on a *move* — so re-hover centre
+    // until it selects (each attempt nudges off and back to fire a fresh pick), failing
+    // only if it never becomes clickable within the settle budget.
+    let centeredName: string | null = null;
+    const settleDeadline = Date.now() + scaleTimeout(DEEP_CONTROL_SETTLE_MS);
+    do {
+      await this.parkPointer();
+      await this.page.mouse.move(indicator.x, indicator.y, { steps: 4 });
+      if (await this.tooltipAppeared()) {
+        centeredName = await this.hoveredSiteName();
+        break;
+      }
+    } while (Date.now() < settleDeadline);
+    if (centeredName === null) {
       throw new Error(`the centred site is not clickable at the ${stage} step`);
     }
 
-    // Desync probe: hover well clear of the pinpoint marker; it must select nothing.
+    // Desync probe: hover well clear of the pinpoint marker. Only re-selecting the *same*
+    // centred site from here is a desync; a different neighbour's marker, or nothing, is
+    // correct picking and leaves the drift at 0.
     await this.parkPointer();
     const cursor: Point = { x: indicator.x + DEEP_PROBE_OFFSET_PX, y: indicator.y };
     await this.page.mouse.move(cursor.x, cursor.y, { steps: 4 });
-    const hovered = await this.tooltipAppeared();
+    const probedName = (await this.tooltipAppeared()) ? await this.hoveredSiteName() : null;
+    const desynced = probedName !== null && probedName === centeredName;
 
     return {
       cursor,
       indicator,
-      hovered,
-      drift: hovered ? Math.hypot(cursor.x - indicator.x, cursor.y - indicator.y) : 0,
+      hovered: desynced,
+      drift: desynced ? Math.hypot(cursor.x - indicator.x, cursor.y - indicator.y) : 0,
     };
   }
 
@@ -348,6 +375,13 @@ export class LandingInteractionPage {
   private async parkPointer(): Promise<void> {
     await this.page.mouse.move(20, 20);
     await this.tooltip.waitFor({ state: "hidden", timeout: scaleTimeout(TOOLTIP_WAIT_MS) });
+  }
+
+  // The site name shown in the (already-visible) tooltip, used to tell which marker a
+  // hover landed on — a centred site re-selected off its marker (a desync) from a
+  // genuinely-nearby neighbour. Null when the tooltip carries no name.
+  private async hoveredSiteName(): Promise<string | null> {
+    return this.page.locator(".tooltip__name").textContent();
   }
 
   // After a pointer move, the tooltip needs the (slow) raycast + React render to

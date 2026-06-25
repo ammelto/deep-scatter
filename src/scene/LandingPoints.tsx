@@ -27,8 +27,15 @@ const DISC_BASE_RADIUS = 1.1;
 // fraction of the dot radius keeps them legible but unobtrusive.
 const CROSS_BASE_RADIUS = DISC_BASE_RADIUS * 0.55;
 const SIZE_REF_DISTANCE = 350; // camera distance at the initial view (see Scene)
-const MIN_DISC_RADIUS = 0.008;
 const MAX_DISC_RADIUS = 3.3;
+// Smallest the marker may shrink to, as an *on-screen* size in CSS px. The disc scales
+// with altitude so it's a pinpoint on the ground; flooring its *world* size instead
+// balloons it when the camera sits right above the surface (the street-level field view),
+// painting a fat disc over the heatmap it's meant to sit on. We floor the *screen* size
+// like the pick radius does, converting it to a world scale at the current viewing
+// distance each frame, so the marker stays a true pinpoint up close yet never vanishes.
+// Kept under MIN_PICK_RADIUS_PX so the drawn marker never out-reaches its own pick target.
+const MIN_DRAW_PX = 3;
 
 // Floor for the *on-screen* pick radius, in CSS pixels. The drawn disc shrinks to a
 // pinpoint on approach and foreshortens to a sliver at a grazing camera angle, which
@@ -241,14 +248,22 @@ export function LandingPoints({ globe }: { globe: ThreeGlobe }) {
     const dist = camera.position.distanceTo(globe.getWorldPosition(_center));
     const altitude = dist - GLOBE_RADIUS;
     const refAltitude = SIZE_REF_DISTANCE - GLOBE_RADIUS;
+    // World scale that renders as MIN_DRAW_PX on screen at the nearest surface point
+    // (straight down is the closest a marker can sit, so this floors the focused marker).
+    // A world radius r at distance D spans r·height / (2·D·tan(fov/2)) px; invert for r.
+    const persp = camera as THREE.PerspectiveCamera;
+    const focusDist = Math.max(altitude, MARKER_ALTITUDE);
+    const minScale =
+      (2 * MIN_DRAW_PX * focusDist * Math.tan(THREE.MathUtils.degToRad(persp.fov) / 2)) /
+      size.height;
     uScaleDot.value = THREE.MathUtils.clamp(
       (DISC_BASE_RADIUS * altitude) / refAltitude,
-      MIN_DISC_RADIUS,
+      minScale,
       MAX_DISC_RADIUS,
     );
     uScaleCross.value = THREE.MathUtils.clamp(
       (CROSS_BASE_RADIUS * altitude) / refAltitude,
-      MIN_DISC_RADIUS,
+      minScale,
       MAX_DISC_RADIUS,
     );
     markerRef.current?.scale.setScalar(uScaleDot.value);
