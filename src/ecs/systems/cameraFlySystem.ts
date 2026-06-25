@@ -263,6 +263,7 @@ export function cameraFlySystem(dt: number): void {
   // current pose when the real bundle sphere arrives so we tighten onto the wedge.
   const frameSphere = phase === "cone" ? store.get(frameSphereAtom) : null;
   if (phase === "cone" && frameSphere && !coneHadFrameSphere && progress > 0) {
+    settled = false;
     progress = 0;
     startPos.copy(camera.position);
     startTarget.copy(controls ? controls.target : destTarget);
