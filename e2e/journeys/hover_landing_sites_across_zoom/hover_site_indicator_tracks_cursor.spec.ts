@@ -50,19 +50,19 @@ test.describe("Hover and click landing sites across zoom levels", () => {
     // Surface: fly into a site, then walk the scripted camera through every step. At
     // each settled step the marker is a pinpoint, where the pick area is most prone to
     // drifting from it — so assert the node is still clickable *on* its marker while a
-    // cursor clear of it selects nothing. Probe the top-down zoom step, then advance to
-    // the oblique tilt step and re-probe: a node clickable when flown in must stay
+    // cursor clear of it selects nothing. Probe the oblique cone step, then advance to
+    // the top-down field step and re-probe: a node clickable when flown in must stay
     // clickable through the transition.
     await globe.flyToNearestSite();
 
-    const zoomStep = await globe.measureDriftAtCenteredSite("zoom");
-    expect(zoomStep.drift, driftMessage("surface · zoom step", zoomStep)).toBeLessThanOrEqual(
+    const coneStep = await globe.measureDriftAtCenteredSite("cone");
+    expect(coneStep.drift, driftMessage("surface · cone step", coneStep)).toBeLessThanOrEqual(
       MAX_DRIFT_PX,
     );
 
-    await globe.advanceToTilt();
-    const tiltStep = await globe.measureDriftAtCenteredSite("tilt");
-    expect(tiltStep.drift, driftMessage("surface · tilt step", tiltStep)).toBeLessThanOrEqual(
+    await globe.advanceToField();
+    const fieldStep = await globe.measureDriftAtCenteredSite("field");
+    expect(fieldStep.drift, driftMessage("surface · field step", fieldStep)).toBeLessThanOrEqual(
       MAX_DRIFT_PX,
     );
   });

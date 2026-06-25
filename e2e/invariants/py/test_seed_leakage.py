@@ -10,9 +10,9 @@ from pathlib import Path
 
 from app.strewnfields import _snapshot, normalize
 
-_FELL_SITES = (
-    Path(__file__).resolve().parents[3] / "model" / "synthetic" / "data" / "fell_sites.json"
-)
+_REPO = Path(__file__).resolve().parents[3]
+_FELL_SITES = _REPO / "model" / "synthetic" / "data" / "fell_sites.json"
+_SITE_CONES = _REPO / "service" / "app" / "data" / "site_cones.json"
 
 
 def test_no_strewnfield_name_in_seed_sites():
@@ -20,3 +20,12 @@ def test_no_strewnfield_name_in_seed_sites():
     seed_names = {normalize(site["name"]) for site in data["sites"]}
     test_set = set(_snapshot().keys())
     assert seed_names.isdisjoint(test_set)
+
+
+def test_no_strewnfield_name_in_served_cones():
+    # The served best-guess cones are derived from the same test-set-excluded seed set,
+    # so the held-out strewn fields must not leak into what the API hands the globe.
+    if not _SITE_CONES.exists():
+        return  # snapshot not built in this environment
+    cone_names = {normalize(name) for name in json.loads(_SITE_CONES.read_text())["sites"]}
+    assert cone_names.isdisjoint(set(_snapshot().keys()))

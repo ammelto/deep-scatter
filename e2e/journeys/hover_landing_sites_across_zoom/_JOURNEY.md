@@ -21,9 +21,9 @@ can actually see there.
    the site.
 3. Visitor zooms (mouse wheel) and repeats hovering at orbit and mid views.
 4. Visitor clicks a disc; the scripted camera scene (`cameraFlySystem`, driven by
-   `flySceneAtom`) eases straight down onto the impact point — its "zoom" phase
-   frames the site at screen centre at the deepest zoom — and the `SceneStepper`
-   appears.
+   `flySceneAtom`) flies in to the impact point — its first "cone" phase frames the
+   uncertainty cone obliquely, the site at screen centre at the deepest zoom — and
+   the `SceneStepper` appears.
 
 ## The bug this journey recreates
 
@@ -62,7 +62,7 @@ There is **no scene/test bridge** — the spec exercises the real WebGL canvas.
   correctly-sized pick region selects nothing, so this passes.
 - **Surface (flown in):** reaches the deepest zoom via the real **click → fly-in**
   (wheel zoom alone dives toward screen-centre, often open ocean; a click recentres
-  on the site). The "zoom" phase frames the site at screen centre, so the deep
+  on the site). The "cone" phase frames the site at screen centre, so the deep
   measurement is **detection-free** — it confirms the centred site is hoverable,
   then hovers 45px off centre. The bug selects it anyway; the indicator (centre) is
   45px from the cursor. Detection-free here so the `SceneStepper` overlay and dark

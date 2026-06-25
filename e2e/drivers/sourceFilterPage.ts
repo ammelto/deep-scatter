@@ -1,30 +1,18 @@
 import type { Page } from "@playwright/test";
 import { scaleTimeout } from "../utils/timeouts";
-import {
-  countMarkers,
-  decodePng,
-  type MarkerColor,
-  type PixelRect,
-} from "../utils/screenshotPixels";
+import { countMarkers, decodePng, type MarkerColor } from "../utils/screenshotPixels";
 import { GlobePage } from "./globePage";
 
-// Control-panel footprint in CSS pixels, excluded from marker detection. The panel
-// overlays the top-left corner; its amber count badge renders whenever the metbull
-// data has loaded (independent of the toggle), so without this it would be
-// miscounted as a metbull marker. Covered generously — markers elsewhere on the
-// globe are plentiful, so over-excluding the corner is harmless.
-const PANEL_CSS_WIDTH = 320;
-const PANEL_CSS_HEIGHT = 760;
-
 /**
- * Driver for the map-layer toggles ("Landings" / "Met Bull sites"). The markers
- * are WebGL instances on a canvas Playwright can't see through with selectors, so
- * this driver screenshots the live `<canvas>` and *counts* the visible markers of
- * each layer by core colour (white = NASA landings, amber = metbull). A toggle is
- * proven by the count crossing zero when its checkbox flips. Keeps all the
+ * Driver for the source filter chips ("NASA" / "Met Bull"). Both marker layers ride
+ * on the globe at once — NASA landings (white) and the Meteoritical Bulletin falls
+ * (amber). The markers are WebGL instances on a canvas Playwright can't see through
+ * with selectors, so this driver screenshots the live `<canvas>` and *counts* the
+ * visible markers of each layer by core colour. A source chip is proven by the
+ * count of the *other* layer crossing zero when it's selected. Keeps all the
  * selector/screenshot/pixel knowledge here so the spec reads in product terms.
  */
-export class LayerTogglePage {
+export class SourceFilterPage {
   readonly page: Page;
   readonly globe: GlobePage;
 
@@ -37,7 +25,7 @@ export class LayerTogglePage {
    * Load the app with the satellite tiles disabled (`?tiles=off`, so only the
    * markers sit on the base globe and pixel counts stay deterministic and
    * secret-free), then wait for both layers' full-stack round-trips and the
-   * rendered scene to settle. Defaults: Landings on, Met Bull sites off.
+   * rendered scene to settle. With no source chip selected, both layers draw.
    */
   async open(): Promise<void> {
     const landings = this.globe.waitForLandings();
@@ -52,17 +40,17 @@ export class LayerTogglePage {
     await this.settle();
   }
 
-  /** Flip the "Landings" toggle and let the points layer rebuild. */
-  async setLandings(on: boolean): Promise<void> {
-    if (on) await this.globe.landingsToggle.check();
-    else await this.globe.landingsToggle.uncheck();
+  /** Flip the "NASA" source chip and let the points layers rebuild. */
+  async setNasaFilter(on: boolean): Promise<void> {
+    if (on) await this.globe.nasaFilter.check();
+    else await this.globe.nasaFilter.uncheck();
     await this.settle();
   }
 
-  /** Flip the "Met Bull sites" toggle and let the points layer rebuild. */
-  async setMetbull(on: boolean): Promise<void> {
-    if (on) await this.globe.metbullToggle.check();
-    else await this.globe.metbullToggle.uncheck();
+  /** Flip the "Met Bull" source chip and let the points layers rebuild. */
+  async setMetbullFilter(on: boolean): Promise<void> {
+    if (on) await this.globe.metbullFilter.check();
+    else await this.globe.metbullFilter.uncheck();
     await this.settle();
   }
 
@@ -86,15 +74,11 @@ export class LayerTogglePage {
       }),
     );
     // The screenshot is in decoded pixels, which may be scaled from CSS pixels by
-    // the device pixel ratio; map the panel footprint into that space.
+    // the device pixel ratio; the panel's measured DOM box is mapped into that space
+    // so its amber count badge is never miscounted as a metbull marker.
     const scaleX = image.width / box.width;
     const scaleY = image.height / box.height;
-    const exclude: PixelRect = {
-      left: 0,
-      top: 0,
-      right: PANEL_CSS_WIDTH * scaleX,
-      bottom: PANEL_CSS_HEIGHT * scaleY,
-    };
+    const exclude = await this.globe.panelExclusion(box, scaleX, scaleY);
     return countMarkers(image, color, exclude);
   }
 

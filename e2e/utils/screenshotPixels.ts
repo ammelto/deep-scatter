@@ -25,6 +25,32 @@ export type DecodedImage = { width: number; height: number; data: Buffer };
 
 export type PixelRect = { left: number; top: number; right: number; bottom: number };
 
+export type Box = { x: number; y: number; width: number; height: number };
+
+/**
+ * The exclusion rect (in decoded-pixel space) covering the overlay panel's footprint on
+ * the canvas. The `<canvas>` is opaque to selectors, so markers are detected in pixels —
+ * but the panel is a DOM element, so its footprint is *measured* (`panelBox`, from
+ * `boundingBox()`) rather than hardcoded, and stays correct if the panel is resized or
+ * restyled. Both boxes are CSS px in page coordinates; `scale{X,Y}` map CSS px → the
+ * decoded pixels of the canvas screenshot. The panel overlays the canvas's top-left.
+ */
+export function panelExclusionRect(
+  panelBox: Box,
+  canvasBox: Box,
+  scaleX: number,
+  scaleY: number,
+): PixelRect {
+  const left = Math.max(0, panelBox.x - canvasBox.x);
+  const top = Math.max(0, panelBox.y - canvasBox.y);
+  return {
+    left: left * scaleX,
+    top: top * scaleY,
+    right: Math.min(canvasBox.width, left + panelBox.width) * scaleX,
+    bottom: Math.min(canvasBox.height, top + panelBox.height) * scaleY,
+  };
+}
+
 type Cluster = {
   centroid: Point;
   area: number;
@@ -66,6 +92,36 @@ export function changedFraction(before: DecodedImage, after: DecodedImage): numb
     if (delta > CHANGE_PIXEL_DELTA) changed += 1;
   }
   return sampled > 0 ? changed / sampled : 0;
+}
+
+// The scene clears to near-black space (#05060f, channel-sum 26) with only sparse,
+// bright stars (Scene.tsx); a surface view instead fills the frame with the lit globe
+// or its streamed terrain. A "space" pixel's channel sum stays below this — well above
+// pure background but far under any lit globe pixel, and the few bright stars sit above
+// it (so they don't count as space).
+const SPACE_MAX_CHANNEL_SUM = 60;
+
+/**
+ * Fraction of sampled pixels that are dark "space" background. This is a
+ * viewpoint-independent gauge of how zoomed-out the camera is: high when the whole globe
+ * sits in a field of space (the globe view), ≈0 at a deep surface view that fills the
+ * frame. The switch-sites journey uses it to tell a reset *through the globe* (a
+ * background spike between two deep views) apart from a straight cut from one site to the
+ * next (no spike).
+ */
+export function backgroundFraction(image: DecodedImage): number {
+  let sampled = 0;
+  let dark = 0;
+  for (let pixel = 0; pixel < image.width * image.height; pixel += CHANGE_SAMPLE_STRIDE) {
+    const offset = pixel * 4;
+    sampled += 1;
+    const sum =
+      channel(image.data, offset) +
+      channel(image.data, offset + 1) +
+      channel(image.data, offset + 2);
+    if (sum <= SPACE_MAX_CHANNEL_SUM) dark += 1;
+  }
+  return sampled > 0 ? dark / sampled : 0;
 }
 
 // The two marker layers differ only by core colour, so detection is parameterized
