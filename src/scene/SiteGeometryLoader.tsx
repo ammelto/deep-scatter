@@ -23,6 +23,7 @@ export function SiteGeometryLoader() {
       setGeometry(null);
       return;
     }
+    setGeometry(null);
     const controller = new AbortController();
     fetchSiteGeometry(siteName, controller.signal)
       .then((g) => {
