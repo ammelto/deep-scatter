@@ -7,6 +7,8 @@
     "mass",
     "recclass",
     "fall",
-    "year"
+    "year",
+    "has_strewnfield",
+    "strewnfield"
   ]
 }

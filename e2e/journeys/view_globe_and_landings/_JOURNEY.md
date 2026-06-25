@@ -38,4 +38,4 @@ globe — so I can explore where meteorites have fallen.
 ## Related invariants (not user scenarios)
 
 - `e2e/invariants/py/test_parse.py` — the NASA parser drops bad/null-island rows.
-- `e2e/invariants/py/test_cache.py`, `test_tiles.py` — the terrain-tile cache pipeline.
+- `e2e/invariants/py/test_cache.py`, `test_tiles.py` — the dark-basemap tile cache pipeline.

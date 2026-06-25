@@ -63,7 +63,7 @@ bunx playwright install --with-deps chromium
 
 ## Notes
 
-- **Stadia secret:** terrain-tile journeys need `STADIA_KEY` in the environment; the
+- **Stadia secret:** dark-basemap tile journeys need `STADIA_KEY` in the environment; the
   landings/globe journeys do not, so the default suite is green without secrets.
 - **Timeouts:** set `E2E_TIMEOUT_SCALE=1.5` (or higher) to inflate waits on a cold
   docker build or slow upstream NASA fetch without editing specs (`utils/timeouts.ts`).

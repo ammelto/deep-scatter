@@ -1,4 +1,4 @@
-"""Integration test for the cached terrain-tile route, driven through the ASGI app.
+"""Integration test for the cached dark-basemap tile route, driven through the ASGI app.
 
 Uses httpx's ASGITransport (same event loop as the DB fixture, so the in-memory
 SQLite engine is shared correctly) and monkeypatches the cache wiring + the Stadia
@@ -32,7 +32,7 @@ async def test_tile_is_cached_after_first_fetch(engine, storage, monkeypatch):
 
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
-        r1 = await client.get("/api/tiles/terrain/10/1/2.png")
+        r1 = await client.get("/api/tiles/dark/10/1/2.png")
         assert r1.status_code == 200
         assert r1.headers["content-type"] == "image/png"
         assert "max-age" in r1.headers["cache-control"]
@@ -40,7 +40,7 @@ async def test_tile_is_cached_after_first_fetch(engine, storage, monkeypatch):
         assert calls["n"] == 1
 
         # Same tile again — served from cache, no second upstream fetch.
-        r2 = await client.get("/api/tiles/terrain/10/1/2.png?site=site-7")
+        r2 = await client.get("/api/tiles/dark/10/1/2.png?site=site-7")
         assert r2.status_code == 200
         assert r2.content == b"PNGDATA"
         assert calls["n"] == 1

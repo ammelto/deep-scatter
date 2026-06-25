@@ -15,7 +15,7 @@ import { defineConfig, devices } from "@playwright/test";
  * Targeting a deployed origin instead: set E2E_BASE_URL (e.g. a Railway preview).
  * That suppresses the local `webServer` so we test the remote as-is.
  *
- * Stadia caveat: terrain-tile journeys need STADIA_KEY in the environment; the
+ * Stadia caveat: dark-basemap tile journeys need STADIA_KEY in the environment; the
  * landings/globe journeys do not, so the default suite is green without secrets.
  */
 

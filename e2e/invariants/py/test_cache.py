@@ -15,7 +15,7 @@ async def test_miss_fetches_once_then_serves_from_cache(session, storage):
         calls["n"] += 1
         return b"TILEBYTES"
 
-    key = "tiles/terrain/10/1/2.png"
+    key = "tiles/dark/10/1/2.png"
 
     # First request: a miss — fetch upstream once and store it.
     data = await cache.get_or_fetch(
@@ -50,7 +50,7 @@ async def test_site_id_links_site_to_asset(session, storage):
         return b"X"
 
     await cache.get_or_fetch(
-        session, storage, cache_key="tiles/terrain/10/3/4.png", fetch=fetch,
+        session, storage, cache_key="tiles/dark/10/3/4.png", fetch=fetch,
         content_type="image/png", source="stadia", site_id="site-42",
     )
 
@@ -69,7 +69,7 @@ async def test_refetches_when_object_missing_from_bucket(session, storage):
         calls["n"] += 1
         return b"A"
 
-    key = "tiles/terrain/10/5/6.png"
+    key = "tiles/dark/10/5/6.png"
     await cache.get_or_fetch(
         session, storage, cache_key=key, fetch=fetch,
         content_type="image/png", source="stadia",
