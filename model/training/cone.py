@@ -42,19 +42,27 @@ class Cone:
 
 
 # The support of ``D`` (and the normalisation box for ``to_features``): one
-# ``(lo, hi)`` per cone field, in the field's own SI units. Anchored on the generator's
-# ``Params`` defaults and widened modestly. Order defines the feature-vector layout.
+# ``(lo, hi)`` per cone field, in the field's own SI units. Order defines the
+# feature-vector layout. Aligned to the real per-site cone distribution
+# (``nasa_site_cones.parquet``) so the trainer covers what it will be asked at
+# inference:
+#   * ``sigma_alpha`` spans tight to near-uniform (5deg..180deg) — the model trains on
+#     data-rich, well-constrained cones *and* the wide-azimuth historical sites it must
+#     generalise to.
+#   * the mass law sits in the realistic, hunt-worthy regime; truly tiny-mass sites are
+#     filtered upstream (see ``sites.recoverable``) rather than learned, and inference
+#     inputs are clamped into this box by ``to_features``.
 RANGES: dict[str, tuple[float, float]] = {
     "theta0": (30.0 * _DEG, 60.0 * _DEG),
     "sigma_theta": (5.0 * _DEG, 15.0 * _DEG),
-    "sigma_alpha": (2.0 * _DEG, 25.0 * _DEG),
+    "sigma_alpha": (5.0 * _DEG, 180.0 * _DEG),
     "v_center": (12_000.0, 20_000.0),
     "hb_center": (15_000.0, 35_000.0),
     "wind_e": (-25.0, 25.0),
     "wind_n": (-25.0, 25.0),
     "pareto_s": (0.5, 0.9),
-    "log10_m_min": (-2.5, -1.5),
-    "log10_m_max": (1.0, 2.0),
+    "log10_m_min": (-3.0, -1.5),
+    "log10_m_max": (-0.5, 2.5),
     "log10_count": (math.log10(30.0), math.log10(200.0)),
 }
 
@@ -100,7 +108,10 @@ def to_features(cone: Cone) -> np.ndarray:
     """Encode a cone as a normalised feature vector in ``[-1, 1]`` (``float32``).
 
     Each field is mapped to ``[-1, 1]`` over its ``RANGES`` box so the network sees
-    inputs of comparable scale regardless of SI units.
+    inputs of comparable scale regardless of SI units. The result is **clamped** to
+    ``[-1, 1]``: sampled training cones already lie in the box (no-op), while a real
+    site whose cone falls outside ``D`` (e.g. an unusually large mass) is pinned to the
+    nearest trained value rather than extrapolated into territory the net never saw.
     """
 
     out = np.empty(FEATURE_DIM, dtype=np.float32)
@@ -108,7 +119,7 @@ def to_features(cone: Cone) -> np.ndarray:
         x = getattr(cone, name)
         mid, half = 0.5 * (lo + hi), 0.5 * (hi - lo)
         out[i] = (x - mid) / half
-    return out
+    return np.clip(out, -1.0, 1.0)
 
 
 def _assert_field_coverage() -> None:

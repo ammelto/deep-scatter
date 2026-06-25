@@ -32,21 +32,48 @@ def _predict(args: argparse.Namespace) -> None:
     from .train import load_checkpoint
 
     net, cfg = load_checkpoint(args.checkpoint, device=args.device)
-    cone = sample_cone(make_rng(args.cone_seed))
-    field = predict_field(net, cone, device=args.device)
 
+    # A real site (cone + pose from the parquet) takes precedence over a sampled cone.
+    if args.site_name is not None:
+        from .sites import get_site_cone
+
+        sc = get_site_cone(args.site_name)
+        cone, alpha0, lat, lng = sc.cone, sc.alpha0_deg, sc.lat, sc.lng
+        print(f"site {sc.name!r}: mass_total={sc.mass_total_kg:.3f} kg  cone={cone}")
+        if not sc.recoverable:
+            print("  ! WARNING: total mass below the recovery threshold — unlikely to be findable")
+    else:
+        cone = sample_cone(make_rng(args.cone_seed))
+        alpha0, lat, lng = args.alpha0, None, None
+        print(f"cone (seed={args.cone_seed}): {cone}")
+        if args.site is not None:
+            lat, lng = (float(x) for x in args.site.split(","))
+
+    field = predict_field(net, cone, device=args.device)
     peak = np.unravel_index(int(field.argmax()), field.shape)
-    print(f"cone (seed={args.cone_seed}): {cone}")
     print(f"field {field.shape}  sum={field.sum():.4f}  peak cell={peak}  peak p={field.max():.4f}")
 
-    if args.site is not None:
-        lat, lng = (float(x) for x in args.site.split(","))
-        placed = predict_at_site(net, cone, cfg, args.alpha0, lat, lng, device=args.device)
+    if lat is not None:
+        placed = predict_at_site(net, cone, cfg, alpha0, lat, lng, device=args.device)
         top = placed["cells"][int(field.ravel().argmax())]
         print(
-            f"placed at ({lat}, {lng}) alpha0={args.alpha0} deg  "
+            f"placed at ({lat:.4f}, {lng:.4f}) alpha0={alpha0:.1f} deg  "
             f"peak -> lat {top[0]:.4f} lng {top[1]:.4f}"
         )
+
+
+def _evaluate(args: argparse.Namespace) -> None:
+    from .eval import held_out_kl
+    from .train import load_checkpoint
+
+    net, cfg = load_checkpoint(args.checkpoint, device=args.device)
+    m = held_out_kl(
+        net, cfg, n_cones=args.n_cones, target_n_per_cone=args.target_n, device=args.device
+    )
+    print(f"held-out over {m.n_cones} cones (nats):")
+    print(f"  cross-entropy H(p*,p̂) = {m.mean_ce:.4f}")
+    print(f"  target entropy H(p*)  = {m.mean_entropy:.4f}")
+    print(f"  KL(p* || p̂)          = {m.mean_kl:.4f}   (lower is better; 0 = perfect)")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -68,11 +95,21 @@ def main(argv: list[str] | None = None) -> None:
 
     p = sub.add_parser("predict", help="predict a field from a checkpoint")
     p.add_argument("--checkpoint", required=True)
+    p.add_argument("--site-name", dest="site_name", type=str, default=None,
+                   help="real site name (cone + pose from nasa_site_cones.parquet)")
     p.add_argument("--cone-seed", dest="cone_seed", type=int, default=0)
-    p.add_argument("--site", type=str, default=None, help="'lat,lng' to geolocate the field")
+    p.add_argument("--site", type=str, default=None, help="'lat,lng' to geolocate a sampled cone")
     p.add_argument("--alpha0", type=float, default=0.0, help="centre azimuth, degrees")
     p.add_argument("--device", type=str, default="cpu")
     p.set_defaults(func=_predict)
+
+    ev = sub.add_parser("evaluate", help="held-out KL of a checkpoint against fresh cones")
+    ev.add_argument("--checkpoint", required=True)
+    ev.add_argument("--n-cones", dest="n_cones", type=int, default=64)
+    ev.add_argument("--target-n", dest="target_n", type=int, default=64,
+                    help="trajectories per held-out target (higher = lower-variance reference)")
+    ev.add_argument("--device", type=str, default="cpu")
+    ev.set_defaults(func=_evaluate)
 
     args = parser.parse_args(argv)
     args.func(args)
