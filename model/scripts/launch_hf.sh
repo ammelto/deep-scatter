@@ -11,9 +11,10 @@ set -euo pipefail
 STEPS="${1:-2000}"
 if [ "$STEPS" -le 200 ]; then CKPT_EVERY="$STEPS"; LOG_EVERY=10; else CKPT_EVERY=250; LOG_EVERY=25; fi
 
+# GitHub repo to clone the code from; HF Hub repo to push the trained model to.
 REPO="ammelto/paradigm"
 BRANCH="feat/field-predictor-training"
-HUB_REPO="ammelto/paradigm-field-predictor"
+HUB_REPO="seamossfet/paradigm-field-predictor"
 
 : "${HF_KEY:?set HF_KEY in your environment}"
 
