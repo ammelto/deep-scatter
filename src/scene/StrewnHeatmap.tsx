@@ -3,7 +3,7 @@ import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
 import { useFrame } from "@react-three/fiber";
 import { useAtomValue, useSetAtom } from "jotai";
-import { sceneTilesLoadingAtom, siteGeometryAtom, strewnHeatmapAtom } from "../state/atoms";
+import { flySceneAtom, sceneTilesLoadingAtom, siteGeometryAtom, strewnHeatmapAtom } from "../state/atoms";
 import { fetchSiteHeatmap, type Heatmap } from "../api/siteGeometry";
 import { enuToLocal, METERS_TO_UNITS, tangentFrame } from "./enuFrame";
 
@@ -210,6 +210,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 
 export function StrewnHeatmap({ globe }: { globe: ThreeGlobe }) {
   const bundle = useAtomValue(siteGeometryAtom);
+  const scene = useAtomValue(flySceneAtom);
   const setState = useSetAtom(strewnHeatmapAtom);
   const { status, heatmap } = useAtomValue(strewnHeatmapAtom);
   const sceneTilesLoading = useAtomValue(sceneTilesLoadingAtom);
@@ -290,11 +291,12 @@ export function StrewnHeatmap({ globe }: { globe: ThreeGlobe }) {
     };
   }, [bundle, globe, heatmap]);
 
-  // Show the loading animation until the predicted field *and* the fly-in basemap patches under
-  // it are all in; only then settle into the real heatmap (uMix → 1). Inference often returns
-  // before the tiles finish loading, so we keep animating until `sceneTilesLoading` clears — the
-  // field never lands over a blank map (see SceneBasemapPatches / sceneTilesLoadingAtom).
-  const visible = !!placement && (status === "loading" || status === "ready");
+  // The loading blob animates every frame; keep it for the field view only so the cone
+  // fly-in can settle (e2e reads pixel stability) while inference runs in the background.
+  const inFieldView = scene?.phase === "field";
+  const visible =
+    !!placement &&
+    (inFieldView ? status === "loading" || status === "ready" : status === "ready" && !!fieldTexture);
   const settled = status === "ready" && !sceneTilesLoading;
   const targetMix = settled && fieldTexture ? 1 : 0;
 
@@ -305,11 +307,14 @@ export function StrewnHeatmap({ globe }: { globe: ThreeGlobe }) {
     const material = materialRef.current;
     if (!material) return;
     const u = material.uniforms;
-    u.uTime.value = state.clock.elapsedTime;
+    if (status === "loading" && inFieldView) {
+      u.uTime.value = state.clock.elapsedTime;
+    }
     u.uField.value = fieldTexture;
     u.uHasField.value = fieldTexture ? 1 : 0;
     const mix = Number(u.uMix.value);
-    u.uMix.value = mix + (targetMix - mix) * Math.min(1, dt * MIX_RATE);
+    const mixRate = inFieldView ? MIX_RATE : 999;
+    u.uMix.value = mix + (targetMix - mix) * Math.min(1, dt * mixRate);
   });
 
   if (!visible) return null;
