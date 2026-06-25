@@ -86,7 +86,7 @@ export const flySceneAtom = atom<FlyScene | null>(null);
 
 /**
  * The framing sphere of the active scene's trajectory bundle, in globe-local
- * coordinates — published by `TrajectoryBundle` once its geometry loads and read
+ * coordinates — published by `SiteConeWedge` once its geometry loads and read
  * by `cameraFlySystem` so the cone framing (Step 1, and the Step 2 top-down)
  * fits the *actual* bundle (paths + ellipse), whatever its size. `null` falls
  * back to the static prior-cone bounds (Step 1) / fixed field extent (Step 2).

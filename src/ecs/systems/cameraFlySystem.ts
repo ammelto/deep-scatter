@@ -4,7 +4,7 @@ import { globe, viewer } from "../components";
 import { store } from "../../state/store";
 import { flySceneAtom, frameSphereAtom, type FlyPhase } from "../../state/atoms";
 import { setActiveTileSite } from "../../scene/tileSources";
-import { CONE_BOUNDING_CENTER_HEIGHT, CONE_BOUNDING_RADIUS } from "../../scene/coneModel";
+import { CONE_HEIGHT, CONE_THETA0_DEG, coneRimRadius } from "../../scene/coneModel";
 import { METERS_TO_UNITS } from "../../scene/enuFrame";
 
 /**
@@ -50,6 +50,10 @@ const EXIT_DISTANCE = 350;
 /** Seconds a zoom/tilt transition takes. The exit pull-back gets a touch longer. */
 const FLY_DURATION = 1.1;
 const EXIT_DURATION = 1.4;
+/** Scale the published bundle sphere so the oblique cone view fills the frame. */
+const CONE_FRAME_RADIUS_SCALE = 0.38;
+/** Hold the cone ease open this long for per-site geometry before falling back. */
+const CONE_FRAME_WAIT_SEC = 3;
 
 const DEG2RAD = Math.PI / 180;
 
@@ -79,6 +83,10 @@ let lastPhase: FlyPhase | null = null;
 let progress = 0;
 let settled = false;
 let savedMinDistance: number | null = null;
+/** Whether the cone phase already had a per-site framing sphere last frame. */
+let coneHadFrameSphere = false;
+/** Seconds spent waiting for a per-site framing sphere before settling on fallback. */
+let coneFrameWait = 0;
 
 // Scratch vectors reused each frame so the system allocates nothing. `startPos`/
 // `startTarget` hold the camera pose captured when a phase begins, so the cubic
@@ -199,10 +207,11 @@ export function cameraFlySystem(dt: number): void {
     if (frame) {
       coneCenter.set(frame.center[0], frame.center[1], frame.center[2]);
       object.localToWorld(coneCenter);
-      fitRadius = frame.radius;
+      fitRadius = frame.radius * CONE_FRAME_RADIUS_SCALE;
     } else {
-      coneCenter.copy(point).addScaledVector(normal, CONE_BOUNDING_CENTER_HEIGHT);
-      fitRadius = CONE_BOUNDING_RADIUS;
+      // Mean prior cone while geometry loads (tighter than the θ_min worst-case bound).
+      coneCenter.copy(point).addScaledVector(normal, CONE_HEIGHT / 2);
+      fitRadius = coneRimRadius(CONE_THETA0_DEG);
     }
     // Camera sits south of and above: up by sin(e), pulled south (−north) by cos(e).
     const e = FLY_ELEVATION_DEG * DEG2RAD;
@@ -224,18 +233,10 @@ export function cameraFlySystem(dt: number): void {
     // anchors on the field centre and pulls straight up the normal, in close to street
     // level (a tight central crop of the field, not the whole 120 km grid) so the basemap
     // streets/POIs read under the overlay; the cone fades back (SiteConeWedge) so the
-    // heatmap is the focus. Prefer the real per-site bundle sphere when a site publishes
-    // one (`frameSphereAtom`); fall back to the tight field-view radius.
-    const frame = store.get(frameSphereAtom);
-    let fitRadius: number;
-    if (frame) {
-      coneCenter.set(frame.center[0], frame.center[1], frame.center[2]);
-      object.localToWorld(coneCenter);
-      fitRadius = frame.radius;
-    } else {
-      coneCenter.copy(point); // the impact point — the heatmap grid is centred on it
-      fitRadius = FIELD_FIT_RADIUS;
-    }
+    // heatmap is the focus. Always frame the tight central crop — the bundle's bounding
+    // sphere (`frameSphereAtom`) covers the whole wedge and would sit the camera too high.
+    coneCenter.copy(point); // the impact point — the heatmap grid is centred on it
+    const fitRadius = FIELD_FIT_RADIUS;
     const fit = frameDistance(camera as THREE.PerspectiveCamera, fitRadius);
     dest.copy(coneCenter).addScaledVector(normal, fit);
     destTarget.copy(coneCenter);
@@ -251,10 +252,25 @@ export function cameraFlySystem(dt: number): void {
     lastPhase = phase;
     progress = 0;
     settled = false;
+    coneHadFrameSphere = false;
+    coneFrameWait = 0;
     startPos.copy(camera.position);
     startTarget.copy(controls ? controls.target : destTarget);
     startUp.copy(camera.up);
   }
+
+  // Site geometry often finishes loading mid fly-in — restart the ease from the
+  // current pose when the real bundle sphere arrives so we tighten onto the wedge.
+  const frameSphere = phase === "cone" ? store.get(frameSphereAtom) : null;
+  if (phase === "cone" && frameSphere && !coneHadFrameSphere && progress > 0) {
+    progress = 0;
+    startPos.copy(camera.position);
+    startTarget.copy(controls ? controls.target : destTarget);
+    startUp.copy(camera.up);
+  }
+  coneHadFrameSphere = phase === "cone" && frameSphere !== null;
+  if (phase === "cone" && !frameSphere) coneFrameWait += dt;
+  else coneFrameWait = 0;
 
   // Once settled, the view is the user's: orbit, zoom, and pan (enabled for the
   // scene in controlsZoomSystem) around the wedge until they advance or exit. We
@@ -282,7 +298,9 @@ export function cameraFlySystem(dt: number): void {
   controls?.update();
 
   if (progress >= 1) {
-    settled = true;
+    const holdForFrame =
+      phase === "cone" && frameSphere === null && coneFrameWait < CONE_FRAME_WAIT_SEC;
+    if (!holdForFrame) settled = true;
     if (phase === "exit") {
       // The pull-back to the globe is done. Restore the globe-view zoom clamp first
       // (the next phase recaptures it on its opening frame).

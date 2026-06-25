@@ -1,8 +1,9 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
-import { useAtomValue } from "jotai";
-import { flySceneAtom, siteGeometryAtom } from "../state/atoms";
+import { useAtomValue, useSetAtom } from "jotai";
+import { flySceneAtom, frameSphereAtom, siteGeometryAtom } from "../state/atoms";
+import { frameSphereFromPoints, pointsFromGeometry } from "./frameSphere";
 import type { SiteGeometry } from "../api/siteGeometry";
 import { CONE_HEIGHT, CONE_THETA_MIN_DEG, coneRimRadius } from "./coneModel";
 import { azimuthDir, enuToLocal, METERS_TO_UNITS, tangentFrame } from "./enuFrame";
@@ -138,6 +139,7 @@ function footprintRing(
 export function SiteConeWedge({ globe }: { globe: ThreeGlobe }) {
   const bundle = useAtomValue(siteGeometryAtom);
   const scene = useAtomValue(flySceneAtom);
+  const setFrameSphere = useSetAtom(frameSphereAtom);
   // Memoised on the bundle so the built geometry (notably the integrated gravity arcs)
   // isn't rebuilt on every unrelated render.
   const spec = useMemo(() => (bundle ? wedgeSpecFor(bundle) : null), [bundle]);
@@ -168,7 +170,23 @@ export function SiteConeWedge({ globe }: { globe: ThreeGlobe }) {
     // Gravity-curved entry trajectories fanning out into space, sampling the wedge's
     // azimuth × elevation spread — drawn for every site's wedge, NASA or metbull.
     const arcs = trajectoryArcs(frame, apex, spec.centerDirDeg, spec.azimuthSpreadDeg, CONE_COLOR);
-    return { frame, apex, wedge, footprint, arcs };
+    // Framing uses the mean-elevation slant (θ₀), not the θ_min worst case the drawn
+    // wedge shares with the generic prior cone — keeps the camera close enough that the
+    // cone view fills the frame instead of leaving most pixels as dark sky/terrain.
+    const frameSlant = Math.hypot(coneRimRadius(spec.thetaDeg), CONE_HEIGHT);
+    const frameWedge = trajectoryWedge(
+      frame,
+      apex,
+      spec.centerDirDeg,
+      spec.azimuthSpreadDeg,
+      frameSlant,
+    );
+    const framePoints = [apex, ...frameWedge.outer];
+    if (footprint) framePoints.push(...pointsFromGeometry(footprint));
+    const frameSphere = frameSphereFromPoints(framePoints);
+    frameWedge.volume.dispose();
+    frameWedge.edges.dispose();
+    return { frame, apex, wedge, footprint, arcs, frameSphere };
   }, [bundle, spec, globe]);
 
   useEffect(() => {
@@ -183,6 +201,14 @@ export function SiteConeWedge({ globe }: { globe: ThreeGlobe }) {
       }
     };
   }, [built]);
+
+  // Publish the per-site framing sphere (mean-θ wedge + footprint, no space arcs).
+  useEffect(() => {
+    setFrameSphere(built?.frameSphere ?? null);
+    return () => {
+      setFrameSphere(null);
+    };
+  }, [built, setFrameSphere]);
 
   if (!built || !spec) return null;
 
