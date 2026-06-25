@@ -1,5 +1,11 @@
 import { useAtom, useAtomValue } from "jotai";
-import { flySceneAtom, siteGeometryAtom, strewnHeatmapAtom, type FlyPhase } from "../state/atoms";
+import {
+  flySceneAtom,
+  sceneTilesLoadingAtom,
+  siteGeometryAtom,
+  strewnHeatmapAtom,
+  type FlyPhase,
+} from "../state/atoms";
 import type { SiteCone, SiteGeometry } from "../api/siteGeometry";
 import {
   CONE_BURST_ALTITUDE_KM,
@@ -113,8 +119,12 @@ export function PropertiesPanel() {
  */
 function HeatmapStatus() {
   const { status } = useAtomValue(strewnHeatmapAtom);
+  const sceneTilesLoading = useAtomValue(sceneTilesLoadingAtom);
 
-  if (status === "loading") {
+  // Stay in the loading state until the prediction *and* the fly-in basemap patches under it are
+  // all in — even when inference returns first — mirroring the overlay's held animation
+  // (StrewnHeatmap), so the heatmap doesn't read as "shown" over a still-loading map.
+  if (status === "loading" || (status === "ready" && sceneTilesLoading)) {
     return (
       <p className="props__heatmap" data-testid="heatmap-status">
         <span className="props__spinner" aria-hidden /> Predicting fall heatmap…

@@ -117,6 +117,19 @@ export type StrewnHeatmapState = { status: HeatmapStatus; heatmap: Heatmap | nul
 export const strewnHeatmapAtom = atom<StrewnHeatmapState>({ status: "idle", heatmap: null });
 
 /**
+ * Whether the active site's fly-in basemap patches are still loading — both the dark, medium-
+ * fidelity cone patch and the light, high-fidelity field patch. `SceneBasemapPatches` owns these
+ * localized tile patches (rendered in place of the engine's per-level streaming); it flips the
+ * flag true when a site is picked and back to false once every tile in *both* patches has loaded
+ * (or immediately, when tiles are off). Both are *preloaded during the cone view*, so the field
+ * patch is ready to fade in the instant the user toggles to the strewn-field view. `StrewnHeatmap`
+ * holds its loading animation — and `PropertiesPanel` its "predicting" indicator — until both the
+ * predicted field *and* this imagery are in, so the heatmap never settles over a blank, still-
+ * loading map even when inference returns first. Default `false`: nothing to wait on.
+ */
+export const sceneTilesLoadingAtom = atom(false);
+
+/**
  * The meteorite landings fetched from the Python service, in globe-ready form.
  * Filled once by `useLandings`; the points layer reads it to build the cloud.
  */

@@ -9,6 +9,7 @@ import { StrewnField } from "./StrewnField";
 import { UncertaintyCone } from "./UncertaintyCone";
 import { SiteConeWedge } from "./SiteConeWedge";
 import { StrewnHeatmap } from "./StrewnHeatmap";
+import { SceneBasemapPatches } from "./SceneBasemapPatches";
 import { SiteGeometryLoader } from "./SiteGeometryLoader";
 
 // three-globe ships these example textures; swap for your own assets later.
@@ -53,6 +54,7 @@ export function Globe() {
       <StrewnField globe={object} />
       <UncertaintyCone globe={object} />
       <SiteConeWedge globe={object} />
+      <SceneBasemapPatches globe={object} />
       <StrewnHeatmap globe={object} />
       <SiteGeometryLoader />
     </primitive>

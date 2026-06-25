@@ -3,7 +3,7 @@ import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
 import { useFrame } from "@react-three/fiber";
 import { useAtomValue, useSetAtom } from "jotai";
-import { siteGeometryAtom, strewnHeatmapAtom } from "../state/atoms";
+import { sceneTilesLoadingAtom, siteGeometryAtom, strewnHeatmapAtom } from "../state/atoms";
 import { fetchSiteHeatmap, type Heatmap } from "../api/siteGeometry";
 import { enuToLocal, METERS_TO_UNITS, tangentFrame } from "./enuFrame";
 
@@ -212,6 +212,7 @@ export function StrewnHeatmap({ globe }: { globe: ThreeGlobe }) {
   const bundle = useAtomValue(siteGeometryAtom);
   const setState = useSetAtom(strewnHeatmapAtom);
   const { status, heatmap } = useAtomValue(strewnHeatmapAtom);
+  const sceneTilesLoading = useAtomValue(sceneTilesLoadingAtom);
   const materialRef = useRef<THREE.ShaderMaterial>(null);
 
   // Every selected site gets the predicted heatmap now — NASA cones, synthesized 'Found'
@@ -289,10 +290,13 @@ export function StrewnHeatmap({ globe }: { globe: ThreeGlobe }) {
     };
   }, [bundle, globe, heatmap]);
 
-  // Show the animation while predicting; show the field once ready.
+  // Show the loading animation until the predicted field *and* the fly-in basemap patches under
+  // it are all in; only then settle into the real heatmap (uMix → 1). Inference often returns
+  // before the tiles finish loading, so we keep animating until `sceneTilesLoading` clears — the
+  // field never lands over a blank map (see SceneBasemapPatches / sceneTilesLoadingAtom).
   const visible = !!placement && (status === "loading" || status === "ready");
-  const animateState = status === "loading";
-  const targetMix = animateState ? 0 : fieldTexture ? 1 : 0;
+  const settled = status === "ready" && !sceneTilesLoading;
+  const targetMix = settled && fieldTexture ? 1 : 0;
 
   // Animate the procedural field and ease uMix toward its target each frame, writing
   // straight into the material's own uniforms (the reliable path — don't assume the prop

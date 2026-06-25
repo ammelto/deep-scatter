@@ -48,15 +48,23 @@ export function setActiveTileSite(id: string | null): void {
 }
 
 /** Which Stadia basemap style a tile request should use. */
-type BasemapStyle = "dark" | "light";
+export type BasemapStyle = "dark" | "light";
 
 /**
- * Stadia basemap tile, requested from our cached backend route so the STADIA_KEY stays
- * server-side and tiles are stored after first fetch. Path order is `{level}/{x}/{y}`.
+ * The cached backend basemap-tile URL (Path order `{level}/{x}/{y}`), so the STADIA_KEY stays
+ * server-side and tiles are stored after first fetch. Tagged with the impact site so the
+ * backend links the tile to it; `siteId` defaults to the site the current fly-to is tagging,
+ * but `SceneBasemapPatches` passes the active site explicitly for its preloaded patches.
  */
-function basemapTiles(style: BasemapStyle, x: number, y: number, l: number): string {
+export function basemapTileUrl(
+  style: BasemapStyle,
+  x: number,
+  y: number,
+  l: number,
+  siteId: string | null = activeTileSite,
+): string {
   const url = `/api/tiles/${style}/${String(l)}/${String(x)}/${String(y)}.png`;
-  return activeTileSite ? `${url}?site=${encodeURIComponent(activeTileSite)}` : url;
+  return siteId ? `${url}?site=${encodeURIComponent(siteId)}` : url;
 }
 
 /**
@@ -75,9 +83,19 @@ const BASEMAP_FROM_LEVEL = 10;
 export function hybridTiles(x: number, y: number, l: number): string {
   const scene = store.get(flySceneAtom);
   const style: BasemapStyle = scene?.phase === "field" ? "light" : "dark";
-  if (scene !== null) return basemapTiles(style, x, y, l);
-  return l >= BASEMAP_FROM_LEVEL ? basemapTiles(style, x, y, l) : esriImagery(x, y, l);
+  if (scene !== null) return basemapTileUrl(style, x, y, l);
+  return l >= BASEMAP_FROM_LEVEL ? basemapTileUrl(style, x, y, l) : esriImagery(x, y, l);
 }
 
 /** Deepest tile level the engine will request (Stadia Alidade Smooth styles reach 20). */
 export const TILE_MAX_LEVEL = 20;
+
+/**
+ * Max engine level *during a fly-in scene*. The deep, focused fidelity is rendered as our own
+ * bounded patches (`SceneBasemapPatches`); the engine only needs to paint a coarse styled
+ * backdrop behind them, so we cap it here (`globeConfigSystem`) instead of letting it stream a
+ * fresh tile set at every level the camera descends through — which hammered the Stadia endpoint.
+ * Level 8 (~156 km tiles) fills the screen border and the far globe in a few tiles; during a scene
+ * `hybridTiles` serves the basemap at every level, so these are dark/light, matching the patches.
+ */
+export const SCENE_MAX_LEVEL = 8;

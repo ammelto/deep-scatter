@@ -8,6 +8,12 @@ import { globe, viewer } from "../components";
  * while the globe spins). This single call drives tile loading for both manual
  * zoom and the click-to-fly animation. Runs last, after the camera and globe
  * transforms have settled for the frame.
+ *
+ * The engine handles the *coarse* global basemap (its level tracks camera
+ * altitude, capped low during scenes by `globeConfigSystem`). The focused fly-in
+ * fidelity is drawn as separate preloaded patches (`SceneBasemapPatches`), so we
+ * never force the engine to a high level over a wide view — which would enumerate
+ * an unbounded tile grid and lock up the tab.
  */
 export function tileEngineSystem(): void {
   const globeMatch = world.first(globe);
