@@ -43,7 +43,18 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        launchOptions: {
+          args: [
+            "--headless=new",
+            "--use-angle=metal",
+            "--ignore-gpu-blocklist",
+            "--enable-gpu",
+            "--enable-zero-copy",
+          ],
+        },
+      },
     },
     // Future: a dedicated `deployed` project pinned to a Railway preview URL.
     // For now any external target is reached by setting E2E_BASE_URL, which the
