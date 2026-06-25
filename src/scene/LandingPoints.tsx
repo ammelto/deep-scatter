@@ -3,13 +3,9 @@ import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useAtomValue, useSetAtom } from "jotai";
-import {
-  flySceneAtom,
-  hasStrewnfieldAtom,
-  hoveredLandingAtom,
-  landingsAtom,
-  showPointsAtom,
-} from "../state/atoms";
+import { flySceneAtom, hoveredLandingAtom, landingsAtom, siteFiltersAtom } from "../state/atoms";
+import type { Landing } from "../api/landings";
+import { landingMatches } from "../state/sites";
 import { flyToLanding } from "./flyTo";
 import { pickInstance } from "./pickInstance";
 
@@ -26,6 +22,10 @@ const MARKER_ALTITUDE = 0.0005;
 // a constant on-screen size. BASE is the radius at the default view.
 const GLOBE_RADIUS = 100; // three-globe renders at radius 100 (see Globe.tsx)
 const DISC_BASE_RADIUS = 1.1;
+// Ground-truth strewn-field falls draw as a distinct, smaller "X" so they read as
+// precise pinpoints (and don't blob together) amid the white landing dots. A
+// fraction of the dot radius keeps them legible but unobtrusive.
+const CROSS_BASE_RADIUS = DISC_BASE_RADIUS * 0.55;
 const SIZE_REF_DISTANCE = 350; // camera distance at the initial view (see Scene)
 const MIN_DISC_RADIUS = 0.008;
 const MAX_DISC_RADIUS = 3.3;
@@ -71,100 +71,162 @@ function makeCircleTexture(): THREE.Texture {
 }
 
 /**
- * The meteorite landings layer. Each landing is an instance of a flat circle disc
- * lying tangent to the globe surface (oriented to the local normal), so the
- * markers sit *on* the map rather than billboarding above it. Rendered as a child
- * of the globe `<primitive>`, it inherits the globe's rotation and stays glued to
- * each lat/lng; positions come from the globe's own `getCoords`.
+ * A white "X" with a black halo, marking a known (ground-truth) strewn-field fall.
+ * The two diagonal strokes are drawn black-then-white so the cross reads over any
+ * terrain just like the dot markers. Rendered on a square plane (corners included),
+ * with a margin so the arms stop short of the marker's pick radius.
+ */
+function makeCrossTexture(): THREE.Texture {
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("2d canvas context unavailable");
+  }
+  const margin = size * 0.22;
+  const lo = margin;
+  const hi = size - margin;
+  ctx.lineCap = "round";
+  const stroke = (width: number, color: string) => {
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(lo, lo);
+    ctx.lineTo(hi, hi);
+    ctx.moveTo(hi, lo);
+    ctx.lineTo(lo, hi);
+    ctx.stroke();
+  };
+  stroke(size * 0.24, "rgba(0,0,0,1)"); // black halo first…
+  stroke(size * 0.12, "rgba(255,255,255,1)"); // …then the white core on top
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/**
+ * Build a flat-marker material whose instances scale per frame from a shared
+ * uniform (`uScale`), so resizing every disc is a single uniform write rather than
+ * rebuilding each instance matrix. The texture is drawn as-authored (`color: #fff`).
+ */
+function makeMarkerMaterial(sprite: THREE.Texture, uScale: { value: number }) {
+  const m = new THREE.MeshBasicMaterial({
+    map: sprite,
+    color: "#ffffff",
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    // Lift the discs in the depth buffer so they never z-fight the tiles.
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+  });
+  // Scale each instance's local geometry by uScale before the instance matrix
+  // (which carries only position + surface orientation) places it.
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uScale = uScale;
+    shader.vertexShader =
+      "uniform float uScale;\n" +
+      shader.vertexShader.replace(
+        "#include <begin_vertex>",
+        "#include <begin_vertex>\n  transformed *= uScale;",
+      );
+  };
+  return m;
+}
+
+// Place every instance of `items` on the surface, rotated so its marker lies flat
+// against the globe. Shared by both layers below.
+function placeInstances(mesh: THREE.InstancedMesh, items: readonly Landing[], globe: ThreeGlobe) {
+  const matrix = new THREE.Matrix4();
+  const position = new THREE.Vector3();
+  const quaternion = new THREE.Quaternion();
+  const unitScale = new THREE.Vector3(1, 1, 1);
+  for (let i = 0; i < items.length; i++) {
+    const { x, y, z } = globe.getCoords(items[i].lat, items[i].lng, MARKER_ALTITUDE);
+    position.set(x, y, z);
+    // The outward normal at a surface point is just its direction from centre.
+    quaternion.setFromUnitVectors(_faceNormal, position.clone().normalize());
+    matrix.compose(position, quaternion, unitScale);
+    mesh.setMatrixAt(i, matrix);
+  }
+  mesh.count = items.length;
+  mesh.instanceMatrix.needsUpdate = true;
+  mesh.computeBoundingSphere();
+}
+
+/**
+ * The meteorite landings layer. Each landing is an instance of a flat marker lying
+ * tangent to the globe surface (oriented to the local normal), so the markers sit
+ * *on* the map rather than billboarding above it. Rendered as a child of the globe
+ * `<primitive>`, it inherits the globe's rotation and stays glued to each lat/lng;
+ * positions come from the globe's own `getCoords`.
  *
- * One InstancedMesh draws all ~32k discs in a single call. Their radius scales
- * with camera distance via a shader uniform (`uScale`) — one write per frame
- * instead of rebuilding every instance matrix.
+ * Two InstancedMeshes split the draw: ordinary landings are white dots, while the
+ * known (ground-truth) strewn-field falls — `has_strewnfield` — are smaller "X"
+ * markers so they stand out and pinpoint each site. Each mesh scales its instances
+ * via a shader uniform (`uScale`) — one write per frame instead of rebuilding every
+ * instance matrix.
  *
- * Hovering a disc writes it (with the cursor position) into `hoveredLandingAtom`
- * for the tooltip; clicking flies the camera to it. We reject intersections on
- * the far hemisphere so markers behind the globe can't be picked through it.
+ * Hovering a marker writes it (with the cursor position) into `hoveredLandingAtom`
+ * for the tooltip; clicking flies the camera to it. We reject intersections on the
+ * far hemisphere so markers behind the globe can't be picked through it.
  */
 export function LandingPoints({ globe }: { globe: ThreeGlobe }) {
   const landings = useAtomValue(landingsAtom);
-  const show = useAtomValue(showPointsAtom);
-  const onlyStrewnfield = useAtomValue(hasStrewnfieldAtom);
+  const filters = useAtomValue(siteFiltersAtom);
   const hovered = useAtomValue(hoveredLandingAtom);
   const setHovered = useSetAtom(hoveredLandingAtom);
   const setFlyScene = useSetAtom(flySceneAtom);
 
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
-  const meshRef = useRef<THREE.InstancedMesh>(null);
+  const dotsRef = useRef<THREE.InstancedMesh>(null);
+  const crossesRef = useRef<THREE.InstancedMesh>(null);
   const markerRef = useRef<THREE.Mesh>(null);
 
-  const sprite = useMemo(makeCircleTexture, []);
+  const dotSprite = useMemo(makeCircleTexture, []);
+  const crossSprite = useMemo(makeCrossTexture, []);
 
-  // Unit disc; the shader scales it per frame, so the geometry itself is constant.
-  const geometry = useMemo(() => new THREE.CircleGeometry(1, 24), []);
+  // Unit disc for the dots; a unit square (half-extent 1) for the X so the cross
+  // arms reach the corners. Both are scaled per frame by the shader, so the
+  // geometries themselves are constant.
+  const dotGeometry = useMemo(() => new THREE.CircleGeometry(1, 24), []);
+  const crossGeometry = useMemo(() => new THREE.PlaneGeometry(2, 2), []);
 
-  // Drives the per-frame disc radius. Shared with the material's shader so updating
-  // `.value` resizes every instance with a single uniform write.
-  const uScale = useMemo(() => ({ value: DISC_BASE_RADIUS }), []);
+  // Drives the per-frame marker radius. Shared with each material's shader so
+  // updating `.value` resizes every instance with a single uniform write.
+  const uScaleDot = useMemo(() => ({ value: DISC_BASE_RADIUS }), []);
+  const uScaleCross = useMemo(() => ({ value: CROSS_BASE_RADIUS }), []);
 
-  const material = useMemo(() => {
-    const m = new THREE.MeshBasicMaterial({
-      map: sprite,
-      // Draw the sprite as-authored (white dot + black ring); see makeCircleTexture.
-      color: "#ffffff",
-      transparent: true,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      // Lift the discs in the depth buffer so they never z-fight the tiles.
-      polygonOffset: true,
-      polygonOffsetFactor: -2,
-      polygonOffsetUnits: -2,
-    });
-    // Scale each instance's local geometry by uScale before the instance matrix
-    // (which carries only position + surface orientation) places it.
-    m.onBeforeCompile = (shader) => {
-      shader.uniforms.uScale = uScale;
-      shader.vertexShader =
-        "uniform float uScale;\n" +
-        shader.vertexShader.replace(
-          "#include <begin_vertex>",
-          "#include <begin_vertex>\n  transformed *= uScale;",
-        );
-    };
-    return m;
-  }, [sprite, uScale]);
-
-  // The subset actually drawn/picked. With the "has strewnfield" filter on, only
-  // mapped falls remain; otherwise it's every landing. Everything below indexes
-  // `visible` (not `landings`) so hover/click stay aligned with what's rendered.
-  const visible = useMemo(
-    () => (onlyStrewnfield ? landings.filter((l) => l.has_strewnfield) : landings),
-    [landings, onlyStrewnfield],
+  const dotMaterial = useMemo(
+    () => makeMarkerMaterial(dotSprite, uScaleDot),
+    [dotSprite, uScaleDot],
+  );
+  const crossMaterial = useMemo(
+    () => makeMarkerMaterial(crossSprite, uScaleCross),
+    [crossSprite, uScaleCross],
   );
 
-  // Place every instance: position on the surface, rotated so the disc lies flat
-  // against it. Rebuilt when the visible landings change *or* the layer toggles on
-  // — the mesh unmounts while hidden (`show` is false), so a fresh mount must
-  // repopulate its instance matrices, which `visible`/`globe` alone wouldn't trigger.
+  // The subsets actually drawn/picked: every landing that passes the shared filter
+  // predicate (source, recoverability, mapped strewn field, observed-fall, the data
+  // each record carries, and the name search — the same filters the table applies),
+  // split into plain dots and the X-marked ground-truth strewn fields. Everything
+  // below indexes these subsets (not `landings`) so hover/click stay aligned with
+  // what each mesh renders.
+  const visible = useMemo(
+    () => landings.filter((l) => landingMatches(l, filters)),
+    [landings, filters],
+  );
+  const dots = useMemo(() => visible.filter((l) => !l.has_strewnfield), [visible]);
+  const crosses = useMemo(() => visible.filter((l) => l.has_strewnfield), [visible]);
+
+  // Place each subset's instances whenever the visible landings change.
   useLayoutEffect(() => {
-    const mesh = meshRef.current;
-    if (!mesh) return;
-    const matrix = new THREE.Matrix4();
-    const position = new THREE.Vector3();
-    const quaternion = new THREE.Quaternion();
-    const unitScale = new THREE.Vector3(1, 1, 1);
-    for (let i = 0; i < visible.length; i++) {
-      const { x, y, z } = globe.getCoords(visible[i].lat, visible[i].lng, MARKER_ALTITUDE);
-      position.set(x, y, z);
-      // The outward normal at a surface point is just its direction from centre.
-      quaternion.setFromUnitVectors(_faceNormal, position.clone().normalize());
-      matrix.compose(position, quaternion, unitScale);
-      mesh.setMatrixAt(i, matrix);
-    }
-    mesh.count = visible.length;
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.computeBoundingSphere();
-  }, [visible, globe, show]);
+    if (dotsRef.current) placeInstances(dotsRef.current, dots, globe);
+    if (crossesRef.current) placeInstances(crossesRef.current, crosses, globe);
+  }, [dots, crosses, globe]);
 
   // Local-space position of the hovered point, to anchor the highlight marker.
   const highlightPos = useMemo(() => {
@@ -173,28 +235,36 @@ export function LandingPoints({ globe }: { globe: ThreeGlobe }) {
     return [x, y, z] as const;
   }, [hovered, globe]);
 
-  // Resize the discs (and the hover marker) by altitude above the surface, so they
+  // Resize the markers (and the hover marker) by altitude above the surface, so they
   // stay visible from orbit and shrink to pinpoints as the camera nears the ground.
   useFrame(() => {
     const dist = camera.position.distanceTo(globe.getWorldPosition(_center));
     const altitude = dist - GLOBE_RADIUS;
     const refAltitude = SIZE_REF_DISTANCE - GLOBE_RADIUS;
-    const radius = THREE.MathUtils.clamp(
+    uScaleDot.value = THREE.MathUtils.clamp(
       (DISC_BASE_RADIUS * altitude) / refAltitude,
       MIN_DISC_RADIUS,
       MAX_DISC_RADIUS,
     );
-    uScale.value = radius;
-    markerRef.current?.scale.setScalar(radius);
+    uScaleCross.value = THREE.MathUtils.clamp(
+      (CROSS_BASE_RADIUS * altitude) / refAltitude,
+      MIN_DISC_RADIUS,
+      MAX_DISC_RADIUS,
+    );
+    markerRef.current?.scale.setScalar(uScaleDot.value);
   });
 
-  if (!show || landings.length === 0) return null;
+  if (landings.length === 0) return null;
 
   // Resolve the landing under a pointer event via the shared screen-space pick
-  // (far-hemisphere reject + drawn-radius gate; see pickInstance). Indexes
-  // `visible`, the subset actually drawn, so hover/click stay aligned with it.
-  const pickLanding = (event: ThreeEvent<MouseEvent>) => {
-    const mesh = meshRef.current;
+  // (far-hemisphere reject + drawn-radius gate; see pickInstance). Indexes the
+  // subset its mesh draws, so hover/click stay aligned with it.
+  const pickLanding = (
+    event: ThreeEvent<MouseEvent>,
+    mesh: THREE.InstancedMesh | null,
+    subset: readonly Landing[],
+    uScale: { value: number },
+  ) => {
     if (!mesh) return null;
     const id = pickInstance(
       event,
@@ -204,37 +274,59 @@ export function LandingPoints({ globe }: { globe: ThreeGlobe }) {
       uScale.value,
       MIN_PICK_RADIUS_PX,
     );
-    return id === null ? null : (visible[id] ?? null);
+    return id === null ? null : (subset[id] ?? null);
   };
 
-  const handleMove = (event: ThreeEvent<PointerEvent>) => {
-    const landing = pickLanding(event);
-    if (!landing) return;
-    event.stopPropagation();
-    setHovered({ landing, x: event.nativeEvent.clientX, y: event.nativeEvent.clientY });
-  };
+  const handleMove =
+    (
+      mesh: () => THREE.InstancedMesh | null,
+      subset: readonly Landing[],
+      uScale: { value: number },
+    ) =>
+    (event: ThreeEvent<PointerEvent>) => {
+      const landing = pickLanding(event, mesh(), subset, uScale);
+      if (!landing) return;
+      event.stopPropagation();
+      setHovered({ landing, x: event.nativeEvent.clientX, y: event.nativeEvent.clientY });
+    };
 
-  // Clicking a landing starts the scripted camera scene at Step 1 (zoom in); the
-  // stepper advances the phases. The globe no longer auto-rotates, so the point
-  // stays put under the camera through the scene.
-  const handleClick = (event: ThreeEvent<MouseEvent>) => {
-    const landing = pickLanding(event);
-    if (!landing) return;
-    event.stopPropagation();
-    flyToLanding(landing, setFlyScene);
-  };
+  // Clicking a landing starts the scripted camera scene at the cone view; the
+  // properties panel's view toggle switches views. The globe no longer auto-rotates,
+  // so the point stays put under the camera through the scene.
+  const handleClick =
+    (
+      mesh: () => THREE.InstancedMesh | null,
+      subset: readonly Landing[],
+      uScale: { value: number },
+    ) =>
+    (event: ThreeEvent<MouseEvent>) => {
+      const landing = pickLanding(event, mesh(), subset, uScale);
+      if (!landing) return;
+      event.stopPropagation();
+      flyToLanding(landing, setFlyScene);
+    };
 
   return (
     <>
       <instancedMesh
-        ref={meshRef}
-        args={[geometry, material, landings.length]}
+        ref={dotsRef}
+        args={[dotGeometry, dotMaterial, landings.length]}
         frustumCulled={false}
-        onPointerMove={handleMove}
+        onPointerMove={handleMove(() => dotsRef.current, dots, uScaleDot)}
         onPointerOut={() => {
           setHovered(null);
         }}
-        onClick={handleClick}
+        onClick={handleClick(() => dotsRef.current, dots, uScaleDot)}
+      />
+      <instancedMesh
+        ref={crossesRef}
+        args={[crossGeometry, crossMaterial, landings.length]}
+        frustumCulled={false}
+        onPointerMove={handleMove(() => crossesRef.current, crosses, uScaleCross)}
+        onPointerOut={() => {
+          setHovered(null);
+        }}
+        onClick={handleClick(() => crossesRef.current, crosses, uScaleCross)}
       />
       {highlightPos && (
         <mesh ref={markerRef} position={highlightPos}>

@@ -1,6 +1,6 @@
-import { useAtomValue } from "jotai";
-import { flySceneAtom, siteGeometryAtom } from "../state/atoms";
-import type { SiteGeometry } from "../api/siteGeometry";
+import { useAtom, useAtomValue } from "jotai";
+import { flySceneAtom, siteGeometryAtom, strewnHeatmapAtom, type FlyPhase } from "../state/atoms";
+import type { SiteCone, SiteGeometry } from "../api/siteGeometry";
 import {
   CONE_BURST_ALTITUDE_KM,
   CONE_THETA0_DEG,
@@ -9,46 +9,205 @@ import {
   coneRimRadiusKm,
 } from "../scene/coneModel";
 
+/** The two camera views the panel toggles between (exit isn't a view). */
+const VIEWS: { phase: Exclude<FlyPhase, "exit">; label: string }[] = [
+  { phase: "cone", label: "Entry cone" },
+  { phase: "field", label: "Strewn field" },
+];
+
 /**
  * The numbers behind whatever the user just flew into, shown as a properties panel
- * for the active scene. It mirrors what the globe draws: when the service has a
- * per-site Tier-2 sample field, its label wedge + scatter axis + footprint are on
- * screen (`TierTwoField`), so we show those — including the azimuth/axis alignment,
- * the headline sanity-check number; otherwise the static prior cone is drawn
- * (`UncertaintyCone`) and we show its priors and the rim-radius formula.
+ * for the active scene: a NASA best-guess cone (`SiteConeWedge`) → a wind-aligned
+ * directional cone or an isotropic mass-scaled footprint; a metbull observed fall → a
+ * brief note (its old sample-field scatter was synthetic and is gone); or, while a fetch
+ * is in flight or the name is unknown, the generic prior cone (`UncertaintyCone`). Every
+ * site also gets the predicted strewn-field heatmap (`StrewnHeatmap`), whose load state
+ * shows here via `HeatmapStatus`.
  *
- * The drawn-vs-shown split keys off the same `siteGeometryAtom` the renderer uses,
- * so the panel never describes a shape that isn't visible. Plain HTML overlay, like
- * `ControlsPanel` / `SceneStepper`.
+ * Also the home for the scene's site-level controls (unified here rather than a separate
+ * floating bar): the `ViewToggle` that flips the scripted camera between the entry-cone
+ * and strewn-field views (`flySceneAtom.phase`, driven by `cameraFlySystem`), and the
+ * close button that exits the scene back to the globe.
+ *
+ * The drawn-vs-shown split keys off the same `siteGeometryAtom` the renderers use, so
+ * the panel never describes a shape that isn't visible. Plain HTML overlay, like
+ * `SiteTable`.
  */
 export function PropertiesPanel() {
-  const scene = useAtomValue(flySceneAtom);
+  const [scene, setScene] = useAtom(flySceneAtom);
   const bundle = useAtomValue(siteGeometryAtom);
 
   if (!scene) return null;
 
   const title = scene.siteName ?? "Impact site";
   const { lat, lng } = scene.target;
+  const { phase } = scene;
+  const exiting = phase === "exit";
 
   return (
     <div className="props" data-testid="properties-panel">
-      <h2 className="props__title">{title}</h2>
-      <p className="props__coords">
-        {fmtLat(lat)} · {fmtLng(lng)}
-      </p>
-      {bundle ? <BundleMath bundle={bundle} /> : <PriorConeMath />}
+      <div className="props__header">
+        <div className="props__heading">
+          <h2 className="props__title">{title}</h2>
+          <p className="props__coords">
+            {fmtLat(lat)} · {fmtLng(lng)}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="props__close"
+          aria-label="Exit scene"
+          disabled={exiting}
+          onClick={() => {
+            setScene({ ...scene, phase: "exit" });
+          }}
+        >
+          ×
+        </button>
+      </div>
+
+      <div className="props__views" role="group" aria-label="Camera view">
+        {VIEWS.map((view) => {
+          const active = phase === view.phase;
+          return (
+            <button
+              key={view.phase}
+              type="button"
+              data-testid={`view-toggle-${view.phase}`}
+              className={"props__view" + (active ? " props__view--active" : "")}
+              aria-pressed={active}
+              disabled={exiting || active}
+              onClick={() => {
+                setScene({ ...scene, phase: view.phase });
+              }}
+            >
+              {view.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {bundle?.recoverable === false && (
+        <p className="props__warning" data-testid="recoverability-warning">
+          Too little mass to recover — the total fallen mass is below the threshold worth hunting,
+          so no strewn field is predicted here.
+        </p>
+      )}
+      {bundle?.cone ? (
+        <ConeMath bundle={bundle} cone={bundle.cone} />
+      ) : bundle?.sample_field ? (
+        <ObservedFallMath bundle={bundle} />
+      ) : (
+        <PriorConeMath />
+      )}
+      <HeatmapStatus />
     </div>
   );
 }
 
 /**
- * The representative Tier-2 sample field the service drew for this site
- * (model.md §9/§10): the label azimuth wedge, the recovered scatter's axis, and the
- * alignment between them — the sanity check. These are the numbers the drawn field
- * (`TierTwoField`) was built from.
+ * The predicted strewn-field heatmap's load state, fetched separately from the geometry
+ * (inference is slow). Mirrors `strewnHeatmapAtom`, which `StrewnHeatmap` owns: a spinner
+ * while predicting, a quiet confirmation once it's painted, or an unavailable note if the
+ * inference engine couldn't be reached. Renders nothing when there's nothing to predict.
  */
-function BundleMath({ bundle }: { bundle: SiteGeometry }) {
-  const { sample_field: field, ellipse } = bundle;
+function HeatmapStatus() {
+  const { status } = useAtomValue(strewnHeatmapAtom);
+
+  if (status === "loading") {
+    return (
+      <p className="props__heatmap" data-testid="heatmap-status">
+        <span className="props__spinner" aria-hidden /> Predicting fall heatmap…
+      </p>
+    );
+  }
+  if (status === "ready") {
+    return (
+      <p className="props__heatmap props__heatmap--ready" data-testid="heatmap-status">
+        Fall-probability heatmap shown
+      </p>
+    );
+  }
+  if (status === "unavailable") {
+    return (
+      <p className="props__heatmap props__heatmap--error" data-testid="heatmap-status">
+        Fall heatmap unavailable — prediction engine unreachable.
+      </p>
+    );
+  }
+  return null;
+}
+
+/**
+ * The NASA site's best-guess entry cone (training.md §1) — the directional wedge the
+ * globe draws (`SiteConeWedge`). No fireball measured the entry azimuth, so the cone is
+ * centred on the prevailing-wind bearing with a wide, wind-steadiness-set spread; the
+ * footprint is the Monte-Carlo scale of where fragments most likely fell.
+ */
+function ConeMath({ bundle, cone }: { bundle: SiteGeometry; cone: SiteCone }) {
+  // Isotropic: a 'Found' meteorite with no observed fall — uniform azimuth, no wind pose,
+  // just a mass-scaled circular footprint. Directional: an observed fall, wind-aligned.
+  const isotropic = cone.confidence_tier === "prior_isotropic";
+  const [windE, windN] = bundle.wind_enu_ms;
+  const windBearing = ((Math.atan2(windE, windN) * 180) / Math.PI + 360) % 360;
+
+  return (
+    <>
+      <p className="props__lead">{isotropic ? "Best-guess footprint" : "Best-guess entry cone"}</p>
+
+      <Section label="Azimuth α">
+        {isotropic ? (
+          <Row term="prior" value="uniform 0–360°" />
+        ) : (
+          <>
+            <Row term="center (wind)" value={`${fmt(cone.center_dir_deg, 0)}°`} />
+            <Row term="half-width ±Δ" value={`${fmt(cone.azimuth_spread_deg, 0)}°`} />
+          </>
+        )}
+      </Section>
+
+      <Section label="Entry elevation θ (deg)">
+        <Row term="mean θ₀" value={`${fmt(cone.theta0_deg, 0)}°`} />
+        <Row
+          term="range"
+          value={`${fmt(cone.theta_min_deg, 0)}° – ${fmt(cone.theta_max_deg, 0)}°`}
+        />
+      </Section>
+
+      <Section label={isotropic ? "Footprint (2σ)" : "Footprint (2σ) · wind"}>
+        {isotropic ? (
+          <Row term="radius" value={fmtKm(cone.footprint_semi_major_m * 2)} />
+        ) : (
+          <>
+            <Row
+              term="major × minor"
+              value={`${fmtKm(cone.footprint_semi_major_m * 2)} × ${fmtKm(cone.footprint_semi_minor_m * 2)}`}
+            />
+            <Row term="aspect" value={fmt(cone.footprint_aspect, 1)} />
+            <Row
+              term="wind"
+              value={`${fmt(cone.wind_speed_ms, 1)} m/s → ${fmt(windBearing, 0)}°`}
+            />
+          </>
+        )}
+      </Section>
+
+      <p className="props__note">
+        {isotropic
+          ? "Found, not an observed fall: no trajectory, so the azimuth is a uniform prior. The mass-scaled footprint is roughly where fragments would scatter."
+          : "No fireball: the azimuth is the prevailing-wind best guess (a wide prior), not a measured entry. The footprint is where fragments most likely fell."}
+      </p>
+    </>
+  );
+}
+
+/**
+ * A Meteoritical Bulletin observed fall (a `sample_field` bundle). It has no measured
+ * entry cone, and its old per-stone scatter was *synthetic* — so rather than describe a
+ * field we no longer draw, we name it an observed fall and let the predicted heatmap below
+ * stand as the strewn-field estimate. Wind is the one real, useful number on the bundle.
+ */
+function ObservedFallMath({ bundle }: { bundle: SiteGeometry }) {
   const [windE, windN] = bundle.wind_enu_ms;
   const windSpeed = Math.hypot(windE, windN);
   // Bearing the wind blows toward, clockwise from north (ENU east/north order).
@@ -56,26 +215,15 @@ function BundleMath({ bundle }: { bundle: SiteGeometry }) {
 
   return (
     <>
-      <p className="props__lead">
-        Tier-{field.tier} sample field {field.tier === 2 ? "(resolvable)" : "(ambiguous)"}
-      </p>
+      <p className="props__lead">Observed fall</p>
 
-      <Section label="Resolvability">
-        <Row term="aspect λ₁/λ₂" value={fmt(field.aspect_ratio, 0)} />
-        <Row term="stones kept" value={field.n_kept.toString()} />
-      </Section>
-
-      <Section label="Footprint (2σ) · wind">
-        <Row
-          term="major × minor"
-          value={`${fmtKm(ellipse.semi_major_m * 2)} × ${fmtKm(ellipse.semi_minor_m * 2)}`}
-        />
-        <Row term="wind" value={`${fmt(windSpeed, 1)} m/s → ${fmt(windBearing, 0)}°`} />
+      <Section label="Near-surface wind">
+        <Row term="speed → bearing" value={`${fmt(windSpeed, 1)} m/s → ${fmt(windBearing, 0)}°`} />
       </Section>
 
       <p className="props__note">
-        Sanity check: the label wedge (α ± Δ) should align with the scatter axis, stones grading
-        heavy down-range.
+        Recorded in the Meteoritical Bulletin. No mapped strewn field exists, so the heatmap below
+        is the model&rsquo;s predicted fall probability.
       </p>
     </>
   );

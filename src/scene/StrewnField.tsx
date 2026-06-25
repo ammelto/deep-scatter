@@ -7,8 +7,8 @@ import type { Landing, StrewnfieldStone } from "../api/landings";
 import { landingsAtom } from "../state/atoms";
 
 // Strewn fields are kilometers across, so this layer is meaningless from orbit
-// and would just be a speck. Reveal it only once the camera drops near a site
-// (the inverse of AgeBars, which hides on approach). World units; globe r=100.
+// and would just be a speck. Reveal it only once the camera drops near a site.
+// World units; globe r=100.
 const GLOBE_RADIUS = 100;
 const SHOW_BELOW_ALTITUDE = 40;
 

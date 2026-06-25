@@ -1,10 +1,9 @@
 import { Provider } from "jotai";
 import { store } from "./state/store";
 import { Scene } from "./scene/Scene";
-import { ControlsPanel } from "./ui/ControlsPanel";
+import { SiteTable } from "./ui/SiteTable";
 import { LandingTooltip } from "./ui/LandingTooltip";
 import { PropertiesPanel } from "./ui/PropertiesPanel";
-import { SceneStepper } from "./ui/SceneStepper";
 import { useLandings } from "./api/useLandings";
 import { useMetbullSites } from "./api/useMetbullSites";
 
@@ -19,10 +18,9 @@ function Paradigm() {
   return (
     <>
       <Scene />
-      <ControlsPanel />
+      <SiteTable />
       <LandingTooltip />
       <PropertiesPanel />
-      <SceneStepper />
     </>
   );
 }

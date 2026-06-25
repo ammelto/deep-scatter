@@ -5,10 +5,11 @@ import { spawnGlobe } from "../ecs/entities";
 import { TILE_MAX_LEVEL } from "./tileSources";
 import { LandingPoints } from "./LandingPoints";
 import { MetbullPoints } from "./MetbullPoints";
-import { AgeBars } from "./AgeBars";
 import { StrewnField } from "./StrewnField";
 import { UncertaintyCone } from "./UncertaintyCone";
-import { TierTwoField } from "./TierTwoField";
+import { SiteConeWedge } from "./SiteConeWedge";
+import { StrewnHeatmap } from "./StrewnHeatmap";
+import { SiteGeometryLoader } from "./SiteGeometryLoader";
 
 // three-globe ships these example textures; swap for your own assets later.
 const EARTH_TEXTURE = "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg";
@@ -49,10 +50,11 @@ export function Globe() {
     <primitive object={object}>
       <LandingPoints globe={object} />
       <MetbullPoints globe={object} />
-      <AgeBars globe={object} />
       <StrewnField globe={object} />
       <UncertaintyCone globe={object} />
-      <TierTwoField globe={object} />
+      <SiteConeWedge globe={object} />
+      <StrewnHeatmap globe={object} />
+      <SiteGeometryLoader />
     </primitive>
   );
 }

@@ -4,7 +4,7 @@ import { hoveredLandingAtom } from "../state/atoms";
 /**
  * A cursor-following label that names the meteorite under the pointer. Reads
  * `hoveredLandingAtom` (written by the points layer) and renders nothing when
- * nothing is hovered. Plain HTML overlay, like ControlsPanel.
+ * nothing is hovered. Plain HTML overlay, like SiteTable.
  */
 export function LandingTooltip() {
   const hovered = useAtomValue(hoveredLandingAtom);

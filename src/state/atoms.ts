@@ -1,7 +1,8 @@
 import { atom } from "jotai";
 import type { Landing } from "../api/landings";
 import type { MetbullSite } from "../api/metbull";
-import type { SiteGeometry } from "../api/siteGeometry";
+import type { Heatmap, SiteGeometry } from "../api/siteGeometry";
+import { NO_SITE_FILTERS, type SiteFilters } from "./sites";
 
 /**
  * UI-facing configuration for the scene. These atoms are the "component data
@@ -14,25 +15,11 @@ import type { SiteGeometry } from "../api/siteGeometry";
  *   3. bind a control to it in the UI.
  */
 
-/** Toggle the atmospheric glow shell around the globe. */
+/**
+ * The atmospheric glow shell around the globe. Always on (`globeConfigSystem`
+ * reads it each frame); there is no longer a UI toggle for it.
+ */
 export const atmosphereAtom = atom(true);
-
-/** Toggle the meteorite landing points layer. */
-export const showPointsAtom = atom(true);
-
-/**
- * Toggle the Meteoritical Bulletin seed-sites layer: observed falls re-derived
- * offline from the archived metbull records, drawn as a distinct reference layer
- * beside the NASA landings. Off by default. The `metbullSitesAtom` below holds
- * the fetched data; `MetbullPoints` reads both.
- */
-export const showMetbullAtom = atom(false);
-
-/**
- * Toggle the age-bars layer: a vertical column rising from each dated landing
- * site, its height proportional to the meteorite's age (older → taller).
- */
-export const showAgeBarsAtom = atom(false);
 
 /**
  * Whether the satellite tile engine streams imagery as the camera zooms in.
@@ -47,25 +34,30 @@ function initialTilesEnabled(): boolean {
 export const tilesEnabledAtom = atom(initialTilesEnabled());
 
 /**
- * Filter: when true, restrict the landings layer to meteorites that have a
- * mapped strewn field (`landing.has_strewnfield`). The points layer reads this
- * to subset what it draws and picks; off by default (show everything).
+ * The active search + filter state for the site table. Both the table and the
+ * globe marker layers read it and apply the same predicate (`siteMatches` /
+ * `landingMatches` / `metbullMatches`), so the two always show the same subset:
+ * narrowing by source, recoverability, a mapped strewn field, observed-fall, the
+ * data each record carries, or the name search subsets the globe in lockstep.
  */
-export const hasStrewnfieldAtom = atom(false);
+export const siteFiltersAtom = atom<SiteFilters>(NO_SITE_FILTERS);
 
 /**
- * Phases of the scripted, stepper-driven camera scene started by clicking a
- * landing:
- *   - "zoom": Step 1 — ease straight down onto the impact point (top-down).
- *   - "tilt": Step 2 — tilt to the low, oblique azimuth view of the point.
- *   - "exit": un-tilt and pull back out to the globe, then end the scene.
+ * Phases of the scripted camera scene started by clicking a landing, switched by
+ * the properties panel's view toggle:
+ *   - "cone": Step 1 — tilt to the low, oblique azimuth view that frames the
+ *     uncertainty cone and its parameter labels.
+ *   - "field": Step 2 — rise to a birds-eye, straight-down view over the
+ *     predicted strewn-field heatmap (the cone fades back; the heatmap is the
+ *     focus and the camera anchor).
+ *   - "exit": pull back out to the globe, then end the scene.
  */
-export type FlyPhase = "zoom" | "tilt" | "exit";
+export type FlyPhase = "cone" | "field" | "exit";
 
 /**
  * The active camera scene, or `null` when idle. `cameraFlySystem` reads `phase`
- * to pick the destination and drives the camera there; the stepper UI advances
- * the phase (Next: zoom→tilt, X: →exit). Each phase eases in then *settles*, so
+ * to pick the destination and drives the camera there; the properties panel's view
+ * toggle sets the phase (cone ⇄ field, close: →exit). Each phase eases in then *settles*, so
  * the user can still orbit/zoom/pan (pan is enabled while a scene runs) until they
  * advance. On exit
  * arrival the system clears this atom and restores the globe view. Set by a
@@ -77,14 +69,27 @@ export type FlyScene = {
   // The site's name, used to fetch its trajectory bundle (`/api/site-geometry`).
   // Absent for callers that don't identify a named site.
   siteName?: string;
+  // A site picked *while this scene was still flown in*. Set by `flyToSite` when the
+  // user selects a different site mid-scene: rather than cut straight there, the scene
+  // first runs its exit pull-back to the globe (resetting the fly-in), and
+  // `cameraFlySystem` re-enters at this pending site once the exit settles — so
+  // reselecting always resets through the globe view before diving into the new site.
+  next?: PendingSite;
+};
+/** A site queued to fly into after the current scene's exit pull-back completes. */
+export type PendingSite = {
+  target: { lat: number; lng: number };
+  tileSiteId: string | null;
+  siteName?: string;
 };
 export const flySceneAtom = atom<FlyScene | null>(null);
 
 /**
  * The framing sphere of the active scene's trajectory bundle, in globe-local
  * coordinates — published by `TrajectoryBundle` once its geometry loads and read
- * by `cameraFlySystem` so Step 2 fits the *actual* bundle (paths + ellipse),
- * whatever its size. `null` falls back to the static prior-cone bounds.
+ * by `cameraFlySystem` so the cone framing (Step 1, and the Step 2 top-down)
+ * fits the *actual* bundle (paths + ellipse), whatever its size. `null` falls
+ * back to the static prior-cone bounds (Step 1) / fixed field extent (Step 2).
  */
 export type FrameSphere = { center: [number, number, number]; radius: number };
 export const frameSphereAtom = atom<FrameSphere | null>(null);
@@ -96,6 +101,20 @@ export const frameSphereAtom = atom<FrameSphere | null>(null);
  * fall back to the static prior cone only when there is no bundle to show.
  */
 export const siteGeometryAtom = atom<SiteGeometry | null>(null);
+
+/**
+ * The predicted strewn-field heatmap for the active site, fetched on its own
+ * longer-running request (inference can be slow). `StrewnHeatmap` owns the fetch and
+ * publishes status here; it renders the overlay when `ready`, and `PropertiesPanel`
+ * reads `status` to show a loading / unavailable indicator:
+ *   - "idle": no recoverable site selected (nothing to predict).
+ *   - "loading": the heatmap request is in flight (show the spinner).
+ *   - "ready": `heatmap` is populated and painted on the globe.
+ *   - "unavailable": inference was asked but failed (e.g. the Space is down).
+ */
+export type HeatmapStatus = "idle" | "loading" | "ready" | "unavailable";
+export type StrewnHeatmapState = { status: HeatmapStatus; heatmap: Heatmap | null };
+export const strewnHeatmapAtom = atom<StrewnHeatmapState>({ status: "idle", heatmap: null });
 
 /**
  * The meteorite landings fetched from the Python service, in globe-ready form.

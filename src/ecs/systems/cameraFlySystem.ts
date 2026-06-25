@@ -5,25 +5,32 @@ import { store } from "../../state/store";
 import { flySceneAtom, frameSphereAtom, type FlyPhase } from "../../state/atoms";
 import { setActiveTileSite } from "../../scene/tileSources";
 import { CONE_BOUNDING_CENTER_HEIGHT, CONE_BOUNDING_RADIUS } from "../../scene/coneModel";
+import { METERS_TO_UNITS } from "../../scene/enuFrame";
 
-// Camera *height* over the impact point, as a fraction of the globe radius. Tuned
-// for the deepest zoom — low enough that the engine requests Alidade Smooth Dark's
-// deepest levels (up to TILE_MAX_LEVEL = 20) and the satellite→dark-basemap switch
-// (see tileSources) triggers. This is the vertical height above the surface; the
-// oblique framing below offsets the camera horizontally on top of it.
-const FLY_ALTITUDE = 0.0015;
 /**
- * Elevation of the camera above the impact site's local horizon, in degrees. We
- * deliberately come in low (not birds-eye) so the meteor's cone of uncertainty,
- * which rises from the impact point toward the sky, reads as a shape on approach
+ * Elevation of the camera above the impact site's local horizon, in degrees, for
+ * Step 1. We deliberately come in low (not birds-eye) so the meteor's cone of
+ * uncertainty, which rises from the impact point toward the sky, reads as a shape
  * rather than collapsing to a circle seen from directly overhead.
  */
 const FLY_ELEVATION_DEG = 20;
 /**
- * Slack around the cone's bounding sphere when Step 2 frames it, so it sits
- * comfortably inside the viewport rather than touching the edges.
+ * Slack around the framed bounding sphere (the cone in Step 1, the strewn-field
+ * grid in Step 2) so it sits comfortably inside the viewport rather than touching
+ * the edges.
  */
 const FRAME_MARGIN = 1.18;
+/**
+ * Radius (world units) Step 2 frames over the predicted strewn-field heatmap. The field
+ * itself spans 120 km (inference grid 48 × 2.5 km cells), but framing the *whole* grid
+ * sits the camera so high the basemap is unreadable. We deliberately frame a much tighter
+ * region centred on the impact point — the densest, most-searchable part of the field —
+ * so the camera comes in to street level: close enough that the tile engine streams in
+ * roads and points of interest the hunter can actually navigate by, with the heatmap
+ * (lower opacity now) laid over them. The user can still zoom out to see the full field.
+ */
+const FIELD_VIEW_RADIUS_M = 4_000;
+const FIELD_FIT_RADIUS = FIELD_VIEW_RADIUS_M * METERS_TO_UNITS;
 /**
  * Degrees of latitude used to derive the local "north" tangent, which fixes the
  * viewing azimuth: the camera sits to the south of the point and looks north, so
@@ -32,11 +39,12 @@ const FRAME_MARGIN = 1.18;
 const NORTH_DELTA_DEG = 2;
 /**
  * OrbitControls' minDistance is set for the globe view (just outside the radius-100
- * surface). Once we retarget onto the impact point itself the camera sits ~2 units
- * away, so we relax the clamp during the fly or `controls.update()` would shove the
- * camera back out to 101 and undo the framing.
+ * surface). Once we retarget onto the impact point itself the camera sits well under a
+ * unit away (the field view comes in to ~0.17 units / street level), so we relax the
+ * clamp during the fly or `controls.update()` would shove the camera back out and undo
+ * the framing. Kept below the closest framed distance so the street-level zoom holds.
  */
-const FLY_MIN_DISTANCE = 0.5;
+const FLY_MIN_DISTANCE = 0.1;
 /** Distance from the globe centre the camera pulls back to when the scene exits. */
 const EXIT_DISTANCE = 350;
 /** Seconds a zoom/tilt transition takes. The exit pull-back gets a touch longer. */
@@ -45,8 +53,8 @@ const EXIT_DURATION = 1.4;
 
 const DEG2RAD = Math.PI / 180;
 
-// World "up" — the camera's orbit axis in the globe view and Step 1's top-down
-// zoom. Step 2 swaps it for the site's surface normal (see `destUp` below).
+// World "up" — the camera's orbit axis in the globe view and Step 2's birds-eye
+// top-down. Step 1 swaps it for the site's surface normal (see `destUp` below).
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 
 /** Cubic ease-in-out: gentle acceleration and deceleration for a smooth tween. */
@@ -102,25 +110,29 @@ function frameDistance(camera: THREE.PerspectiveCamera, radius: number): number 
 
 /**
  * Drives the scripted camera scene started by clicking a landing. The scene runs
- * in phases (see `flySceneAtom`), advanced by the stepper UI:
+ * in phases (see `flySceneAtom`), switched by the properties panel's view toggle:
  *
- *   - "zoom" (Step 1): ease straight down onto the impact point — a top-down view.
- *   - "tilt" (Step 2): tilt to `FLY_ELEVATION_DEG` above the local horizon, looking
- *     at the point from the south, so the cone of uncertainty (drawn there later)
- *     reads as a shape rather than collapsing to a circle seen from overhead.
- *   - "exit": un-tilt and pull back out to the globe, then tear the scene down.
+ *   - "cone" (Step 1): tilt to `FLY_ELEVATION_DEG` above the local horizon, looking
+ *     at the point from the south, and frame the uncertainty cone with its parameter
+ *     labels, so the cone reads as a shape rather than collapsing to a circle seen
+ *     from overhead.
+ *   - "field" (Step 2): rise to a birds-eye, straight-down view over the predicted
+ *     strewn-field heatmap and frame the whole field grid, so the heatmap (the cone
+ *     fades back here; see `SiteConeWedge`) becomes the focus and the camera anchor.
+ *   - "exit": pull back out to the globe, then tear the scene down.
  *
- * Each phase tweens in over a fixed duration — zoom/tilt with a cubic ease-in-out
+ * Each phase tweens in over a fixed duration — cone/field with a cubic ease-in-out
  * (smooth acceleration and deceleration), the exit with a softer quintic ease-out
  * (an immediate pull-away that settles gently) — and then *settles*: the system
  * stops steering so the user can orbit, zoom, and pan freely (pan is enabled for
- * the scene; see controlsZoomSystem) until they press Next or X. The wedge centre
+ * the scene; see controlsZoomSystem) until they switch view or close. The framed centre
  * is the orbit target the fly-in lands on, and stays the pivot until the user pans
- * away from it. In Step 2 the camera's up is set to the site's surface normal so
+ * away from it. In Step 1 the camera's up is set to the site's surface normal so
  * OrbitControls circles the wedge about its *local* vertical — without it a drag
- * wraps over the world poles and rolls the whole globe. All vectors come from the
- * globe's own `getCoords` and are converted to world space each frame, keeping the
- * framing correct as the camera flies in.
+ * wraps over the world poles and rolls the whole globe; Step 2's top-down keeps the
+ * world up (a local-up axis there is parallel to the view and degenerate). All
+ * vectors come from the globe's own `getCoords` and are converted to world space
+ * each frame, keeping the framing correct as the camera flies in.
  */
 export function cameraFlySystem(dt: number): void {
   const scene = store.get(flySceneAtom);
@@ -159,18 +171,8 @@ export function cameraFlySystem(dt: number): void {
     destTarget.copy(center);
     // Restore the world orbit axis for the globe view we're returning to.
     destUp.copy(WORLD_UP);
-  } else if (phase === "zoom") {
-    // Step 1: straight down, a fixed altitude above the point (top-down).
-    const height = FLY_ALTITUDE * center.distanceTo(point);
-    dest.copy(point).addScaledVector(normal, height);
-    destTarget.copy(point);
-    // Top-down: the view looks down the normal, so keep the world up — a local-up
-    // axis here would be parallel to the view and make the orbit degenerate.
-    destUp.copy(WORLD_UP);
-    // Relax the globe-view zoom clamp so the close target isn't shoved back out.
-    if (controls) controls.minDistance = Math.min(controls.minDistance, FLY_MIN_DISTANCE);
-  } else {
-    // Step 2: tilt to the oblique azimuth and frame the *whole* uncertainty cone,
+  } else if (phase === "cone") {
+    // Step 1: tilt to the oblique azimuth and frame the *whole* uncertainty cone,
     // however wide. Local "north" tangent fixes the azimuth — aim a couple of
     // degrees poleward and project onto the tangent plane (sampling toward the
     // equator and flipping near the pole; any tangent as a last resort).
@@ -216,6 +218,32 @@ export function cameraFlySystem(dt: number): void {
     destUp.copy(normal);
     // Relax the globe-view zoom clamp so the close target isn't shoved back out.
     if (controls) controls.minDistance = Math.min(controls.minDistance, FLY_MIN_DISTANCE);
+  } else {
+    // Step 2: rise to a birds-eye, straight-down view over the predicted strewn-field
+    // heatmap, which spreads flat across the ground around the impact point. The camera
+    // anchors on the field centre and pulls straight up the normal, in close to street
+    // level (a tight central crop of the field, not the whole 120 km grid) so the basemap
+    // streets/POIs read under the overlay; the cone fades back (SiteConeWedge) so the
+    // heatmap is the focus. Prefer the real per-site bundle sphere when a site publishes
+    // one (`frameSphereAtom`); fall back to the tight field-view radius.
+    const frame = store.get(frameSphereAtom);
+    let fitRadius: number;
+    if (frame) {
+      coneCenter.set(frame.center[0], frame.center[1], frame.center[2]);
+      object.localToWorld(coneCenter);
+      fitRadius = frame.radius;
+    } else {
+      coneCenter.copy(point); // the impact point — the heatmap grid is centred on it
+      fitRadius = FIELD_FIT_RADIUS;
+    }
+    const fit = frameDistance(camera as THREE.PerspectiveCamera, fitRadius);
+    dest.copy(coneCenter).addScaledVector(normal, fit);
+    destTarget.copy(coneCenter);
+    // Top-down: the view looks down the normal, so keep the world up — a local-up
+    // axis here would be parallel to the view and make the orbit degenerate.
+    destUp.copy(WORLD_UP);
+    // Relax the globe-view zoom clamp so the close target isn't shoved back out.
+    if (controls) controls.minDistance = Math.min(controls.minDistance, FLY_MIN_DISTANCE);
   }
 
   // A new phase (or scene) re-arms the cubic tween from the camera's current pose.
@@ -256,11 +284,23 @@ export function cameraFlySystem(dt: number): void {
   if (progress >= 1) {
     settled = true;
     if (phase === "exit") {
-      // Restore the globe view and end the scene.
+      // The pull-back to the globe is done. Restore the globe-view zoom clamp first
+      // (the next phase recaptures it on its opening frame).
       if (controls && savedMinDistance !== null) controls.minDistance = savedMinDistance;
       savedMinDistance = null;
-      setActiveTileSite(null);
-      store.set(flySceneAtom, null);
+      if (scene.next) {
+        // A site was reselected mid-scene: now that we're back at the globe, re-enter at
+        // the pending site's cone. Retarget the tiles to it (held off until now so the
+        // old site's tiles weren't requested during the pull-back). The phase change back
+        // to "cone" re-arms the tween, so the camera dives in from the globe.
+        const { target: nextTarget, tileSiteId, siteName } = scene.next;
+        setActiveTileSite(tileSiteId);
+        store.set(flySceneAtom, { target: nextTarget, phase: "cone", siteName });
+      } else {
+        // Restore the globe view and end the scene.
+        setActiveTileSite(null);
+        store.set(flySceneAtom, null);
+      }
     }
   }
 }

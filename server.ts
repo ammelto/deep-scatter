@@ -102,6 +102,11 @@ async function serveStatic(pathname: string): Promise<Response> {
 const server = Bun.serve({
   port: PORT,
   hostname: HOST,
+  // The heatmap endpoint proxies to an external inference Space that can cold-start
+  // (tens of seconds). Bun closes a connection idle past `idleTimeout` (default ~10s),
+  // which would 502 that slow request, so raise it to the max. Normal requests are
+  // unaffected — it's a ceiling on silence, not a forced wait.
+  idleTimeout: 255,
   async fetch(req) {
     const url = new URL(req.url);
     const { pathname } = url;

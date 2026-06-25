@@ -3,7 +3,8 @@ import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useAtomValue, useSetAtom } from "jotai";
-import { flySceneAtom, metbullSitesAtom, showMetbullAtom } from "../state/atoms";
+import { flySceneAtom, metbullSitesAtom, siteFiltersAtom } from "../state/atoms";
+import { metbullMatches } from "../state/sites";
 import { flyToSite } from "./flyTo";
 import { pickInstance } from "./pickInstance";
 
@@ -64,9 +65,17 @@ function makeCircleTexture(): THREE.Texture {
  * rotation and stays glued to each lat/lng.
  */
 export function MetbullPoints({ globe }: { globe: ThreeGlobe }) {
-  const sites = useAtomValue(metbullSitesAtom);
-  const show = useAtomValue(showMetbullAtom);
+  const allSites = useAtomValue(metbullSitesAtom);
+  const filters = useAtomValue(siteFiltersAtom);
   const setFlyScene = useSetAtom(flySceneAtom);
+
+  // The metbull sites that pass the shared filter predicate — the same filters the
+  // table applies, so this amber layer and the table stay in lockstep. Everything
+  // below indexes this subset so hover/click line up with what the mesh draws.
+  const sites = useMemo(
+    () => allSites.filter((s) => metbullMatches(s, filters)),
+    [allSites, filters],
+  );
 
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
@@ -104,10 +113,8 @@ export function MetbullPoints({ globe }: { globe: ThreeGlobe }) {
     return m;
   }, [sprite, uScale]);
 
-  // Place every instance: position on the surface, rotated so the disc lies flat
-  // against it. Rebuilt when the sites change *or* the layer toggles on — the mesh
-  // unmounts while hidden (`show` is false), so a fresh mount must repopulate its
-  // instance matrices, which `sites`/`globe` alone wouldn't trigger.
+  // Place the filtered instances: position on the surface, rotated so the disc lies
+  // flat against it. Rebuilt whenever the visible sites change.
   useLayoutEffect(() => {
     const mesh = meshRef.current;
     if (!mesh) return;
@@ -125,7 +132,7 @@ export function MetbullPoints({ globe }: { globe: ThreeGlobe }) {
     mesh.count = sites.length;
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
-  }, [sites, globe, show]);
+  }, [sites, globe]);
 
   // Resize the discs (and the hover marker) by altitude above the surface,
   // matching the landings layer.
@@ -142,7 +149,7 @@ export function MetbullPoints({ globe }: { globe: ThreeGlobe }) {
     markerRef.current?.scale.setScalar(radius);
   });
 
-  if (!show || sites.length === 0) return null;
+  if (sites.length === 0) return null;
 
   // Resolve the metbull site under a pointer event via the shared screen-space
   // pick (far-hemisphere reject + drawn-radius gate; see pickInstance).
@@ -187,7 +194,7 @@ export function MetbullPoints({ globe }: { globe: ThreeGlobe }) {
     <>
       <instancedMesh
         ref={meshRef}
-        args={[geometry, material, sites.length]}
+        args={[geometry, material, allSites.length]}
         frustumCulled={false}
         onPointerMove={handleMove}
         onPointerOut={() => {
