@@ -44,6 +44,9 @@ services:
       S3_REGION: us-east-1
       # Real secret — supplied from the environment (.env / shell), never committed.
       STADIA_KEY: ${STADIA_KEY:-}
+      # Strewn-field inference engine (HF Gradio Space). Supplied from the environment,
+      # like STADIA_KEY; unset → the site-geometry route just omits the predicted heatmap.
+      PARADIGM_INFERENCE_URL: ${PARADIGM_INFERENCE_URL:-}
     # Override the image's 30s-interval healthcheck (kept for prod) with a fast
     # probe: Docker fires the FIRST check only after one full interval, so a 30s
     # interval makes `dev`/`web` block ~30s on `service_healthy` with no output —

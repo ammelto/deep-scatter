@@ -25,11 +25,7 @@ _FIELDS = ("id", "name", "mass", "recclass", "fall", "year", "reclat", "reclong"
 def _column_index(meta: dict) -> dict[str, int]:
     """Map Socrata fieldName -> position in each data row."""
     columns = meta.get("view", {}).get("columns", [])
-    return {
-        col["fieldName"]: i
-        for i, col in enumerate(columns)
-        if col.get("fieldName") in _FIELDS
-    }
+    return {col["fieldName"]: i for i, col in enumerate(columns) if col.get("fieldName") in _FIELDS}
 
 
 def _to_float(value: object) -> float | None:
@@ -125,6 +121,14 @@ class LandingsRepository:
             landings = await self._fetch()
             self._cache = _CacheEntry(landings=landings, fetched_at=time.monotonic())
             return landings
+
+    async def get_by_name(self, name: str) -> Landing | None:
+        """The first landing with this exact name, or None. Used to synthesize a cone
+        for finds that have no precomputed geometry."""
+        for landing in await self.get_landings():
+            if landing.name == name:
+                return landing
+        return None
 
 
 repository = LandingsRepository()

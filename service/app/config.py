@@ -51,13 +51,31 @@ class Settings(BaseSettings):
     s3_secret_key: str | None = Field(default=None, validation_alias="S3_SECRET_KEY")
     s3_region: str = Field(default="us-east-1", validation_alias="S3_REGION")
 
-    # Stadia Maps dark basemap. The key moved here from the frontend so it stays
-    # server-side and the service can fetch tiles to populate the cache.
+    # Stadia Maps street/POI basemaps. The key moved here from the frontend so it stays
+    # server-side and the service can fetch tiles to populate the cache. Two styles, picked
+    # per view by the frontend (see tileSources.ts):
+    #   - dark ("Alidade Smooth Dark"): the cone fly-in view, served 1x.
+    #   - light ("Alidade Smooth"): the top-down heatmap field view — high-contrast under the
+    #     warm overlay, fetched at @2x (512px HiDPI) for crisp, readable labels.
     stadia_key: str | None = Field(default=None, validation_alias="STADIA_KEY")
-    stadia_tile_url: str = "https://tiles.stadiamaps.com/tiles/alidade_smooth_dark"
+    stadia_tile_url_dark: str = "https://tiles.stadiamaps.com/tiles/alidade_smooth_dark"
+    stadia_tile_url_light: str = "https://tiles.stadiamaps.com/tiles/alidade_smooth"
 
     # Cache-Control returned with cached tiles, so the browser/CDN holds them too.
     tile_cache_control: str = "public, max-age=86400"
+
+    # --- Strewn-field inference engine (Hugging Face Space) ----------------
+    # Inference (the torch field-predictor) is hosted off the service as a Gradio
+    # Space; the site-geometry route calls it for a predicted heatmap. A Space id
+    # ("user/strewnfield-inference") or full URL. Unset → the route simply omits the
+    # heatmap (the service stays fully functional without it).
+    inference_url: str | None = None
+
+    # Per-request budget for the Space call. The Space cold-starts when idle, so the
+    # first call after a nap can be slow; this is generous because the heatmap is fetched
+    # on its own endpoint (it never blocks the scene), and bounded so a dead Space can't
+    # hang a worker forever.
+    inference_timeout_seconds: float = 90.0
 
 
 settings = Settings()

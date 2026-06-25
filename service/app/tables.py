@@ -3,7 +3,7 @@
 Three tables, deliberately split so the cache primitive is reusable beyond tiles:
 
 - ``cached_assets`` is the generic cache: one row per stored object, keyed by a
-  ``cache_key`` (for tiles, the slippy coordinate ``tiles/dark/{z}/{x}/{y}.png``).
+  ``cache_key`` (for tiles, the styled slippy coordinate ``tiles/{style}/{z}/{x}/{y}.png``).
   Because the key is the *tile*, not the site, tiles dedupe naturally across sites
   and users — a tile fetched once is reused everywhere.
 - ``impact_sites`` is the entity future per-site computations hang off of. Rows are
