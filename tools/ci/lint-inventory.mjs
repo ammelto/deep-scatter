@@ -55,7 +55,12 @@ results.push(run("eslint", bin("eslint"), ["."]));
 results.push(run("prettier", bin("prettier"), [".", "--check", "--log-level", "warn"]));
 results.push(run("tsc (app)", bin("tsc"), ["-b", "--noEmit"]));
 results.push(run("tsc (e2e)", bin("tsc"), ["-p", "e2e/tsconfig.json"]));
-results.push(run("ruff", "uv", ["run", "ruff", "check", "."], { cwd: join(repoRoot, "service") }));
+results.push(
+  run("ruff (service)", "uv", ["run", "ruff", "check", "."], { cwd: join(repoRoot, "service") }),
+);
+results.push(
+  run("ruff (model)", "uv", ["run", "ruff", "check", "."], { cwd: join(repoRoot, "model") }),
+);
 
 const failed = results.filter((step) => !step.ok);
 process.stdout.write(`\n── summary ──\n`);
