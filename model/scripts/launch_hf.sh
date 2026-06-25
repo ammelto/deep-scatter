@@ -12,11 +12,14 @@ STEPS="${1:-2000}"
 if [ "$STEPS" -le 200 ]; then CKPT_EVERY="$STEPS"; LOG_EVERY=10; else CKPT_EVERY=250; LOG_EVERY=25; fi
 
 # GitHub repo to clone the code from; HF Hub repo to push the trained model to.
+# Override the Hub destination with:  HUB_REPO=you/repo zsh model/scripts/launch_hf.sh
 REPO="ammelto/paradigm"
 BRANCH="feat/field-predictor-training"
-HUB_REPO="seamossfet/paradigm-field-predictor"
+HUB_REPO="${HUB_REPO:-seamossfet/paradigm-field-predictor}"
 
 : "${HF_KEY:?set HF_KEY in your environment}"
+
+echo ">> submitting HF job: HUB_REPO=${HUB_REPO}  STEPS=${STEPS}  flavor=t4-small" >&2
 
 REMOTE="set -euo pipefail; \
 pip install -q uv; \
