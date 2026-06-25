@@ -35,8 +35,84 @@ from .params import Params, make_rng
 _SYNTHETIC_DIR = Path(__file__).resolve().parent
 _REPO_ROOT = _SYNTHETIC_DIR.parent.parent
 _DEFAULT_OUT = _REPO_ROOT / "model" / "data" / "trajectories" / "nasa_site_cones.parquet"
+_DEFAULT_CONES_JSON = _REPO_ROOT / "service" / "app" / "data" / "site_cones.json"
 _DEFAULT_ERA5_CACHE = _SYNTHETIC_DIR / "data" / "era5"
 _NASA_URL = "https://data.nasa.gov/docs/legacy/meteorite_landings/Meteorite_Landings.json"
+
+
+def cone_bundle(row: dict) -> dict:
+    """Project one parquet row to the service ``SiteGeometry`` (cone) JSON shape.
+
+    The service reads this dependency-light JSON (no pyarrow in the deployed container);
+    the parquet stays the queryable training artifact. Both come from the same rows.
+    """
+
+    return {
+        "name": row["site_name"],
+        "origin": {"lat": row["lat_deg"], "lng": row["lng_deg"]},
+        "atmo_tier": row["atmo_tier"],
+        "wind_enu_ms": [row["wind_e_ms"], row["wind_n_ms"]],
+        "cone": {
+            "center_dir_deg": row["center_dir_deg"],
+            "azimuth_spread_deg": row["azimuth_spread_deg"],
+            "theta0_deg": row["theta0_deg"],
+            "theta_min_deg": row["theta_min_deg"],
+            "theta_max_deg": row["theta_max_deg"],
+            "footprint_semi_major_m": row["footprint_semi_major_m"],
+            "footprint_semi_minor_m": row["footprint_semi_minor_m"],
+            "footprint_aspect": row["footprint_aspect"],
+            "wind_speed_ms": row["wind_speed_ms"],
+            "mass_total_g": row["mass_total_g"],
+            "mass_source": row["mass_source"],
+            "confidence_tier": row["confidence_tier"],
+        },
+    }
+
+
+def footprint_fit(rows: list[dict]) -> dict:
+    """Power law ``rep_radius_m = 10**a * mass_g**b`` over the observed-fall footprints.
+
+    The area-equivalent radius ``sqrt(semi_major*semi_minor)`` of each calibrated MC
+    footprint, regressed on log10 mass. The service applies this to *un*-precomputed
+    landings (the 44k 'Found' meteorites) so each still gets a mass-scaled footprint
+    without a per-site Monte-Carlo — the cheap surrogate for the cone we do not store.
+    Clamped to the fitted mass/​radius range so extrapolation stays bounded.
+    """
+
+    import numpy as np
+
+    mass = np.array([r["mass_total_g"] for r in rows], dtype=float)
+    rep = np.sqrt(
+        np.array([r["footprint_semi_major_m"] for r in rows], dtype=float)
+        * np.array([r["footprint_semi_minor_m"] for r in rows], dtype=float)
+    )
+    b, a = np.polyfit(np.log10(mass), np.log10(rep), 1)
+    return {
+        "log10_a": float(a),
+        "b": float(b),
+        "rep_min_m": float(rep.min()),
+        "rep_max_m": float(rep.max()),
+        "_note": "rep_radius_m = 10**log10_a * mass_g**b, clamped to [rep_min_m, rep_max_m]",
+    }
+
+
+def write_site_cones_json(rows: list[dict], path: Path) -> None:
+    """Write the committed ``site_cones.json`` snapshot the service serves."""
+
+    out = {
+        "_note": (
+            "Per-NASA-site best-guess entry cones (training.md §1) — the service "
+            "projection of model/data/trajectories/nasa_site_cones.parquet. Served at "
+            "/api/site-geometry/{name} for sites without a metbull sample field. "
+            "Regenerate with `python -m synthetic.export_wedges`."
+        ),
+        "_source": "model/synthetic.export_wedges",
+        # Mass→footprint law the service applies to landings with no precomputed cone.
+        "_footprint_fit": footprint_fit(rows),
+        "sites": {row["site_name"]: cone_bundle(row) for row in rows},
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out) + "\n")
 
 
 def _fetch_name_to_id(url: str) -> dict[str, str]:
@@ -74,6 +150,9 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="synthetic.export_wedges", description=__doc__)
     parser.add_argument("--sites", default=str(SITES_PATH), help="seed sites JSON")
     parser.add_argument("--out", default=str(_DEFAULT_OUT), help="output parquet path")
+    parser.add_argument(
+        "--cones-json", default=str(_DEFAULT_CONES_JSON), help="service site_cones.json path"
+    )
     parser.add_argument("--seed", type=int, default=42, help="RNG seed for reproducibility")
     parser.add_argument("--era5-cache", default=str(_DEFAULT_ERA5_CACHE), help="ERA5 cache dir")
     parser.add_argument("--samples", type=int, default=48, help="MC fields per site")
@@ -122,6 +201,10 @@ def main(argv: list[str] | None = None) -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(table, out_path)
     print(f"wrote {len(rows)} site cones to {out_path}", file=sys.stderr)
+
+    cones_json = Path(args.cones_json)
+    write_site_cones_json(rows, cones_json)
+    print(f"wrote {len(rows)} cone bundles to {cones_json}", file=sys.stderr)
     return 0
 
 

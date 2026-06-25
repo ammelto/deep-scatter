@@ -1,0 +1,14 @@
+# Hugging Face Space runtime deps for the inference engine.
+#
+# The staged ``training/`` + ``synthetic/`` packages (see stage.sh) are imported as
+# local source, so only their third-party deps are listed here — plus torch (to run
+# the net) and gradio (to serve it). geomloss is deliberately absent: it is only used
+# by the training loss, never by inference.
+gradio>=5
+torch>=2.2
+numpy>=2.0
+scipy>=1.13
+pyarrow>=16
+# Pulls the trained checkpoint from the HF model repo at runtime (predictor.py), so
+# weights never ship in this Space. Usually present via gradio, but pin it explicitly.
+huggingface_hub>=0.24
