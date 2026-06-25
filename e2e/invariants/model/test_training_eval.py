@@ -68,3 +68,22 @@ def test_score_stones_against_predicted_field():
     assert 0 < s.in_grid <= 12
     assert math.isfinite(s.mean_logp)
     assert math.isclose(s.uniform_logp, math.log(1.0 / (16 * 16)))
+
+
+def test_evaluate_strewnfields_pipeline():
+    """The held-out strewn-field overlap test runs end-to-end on real cones + stones."""
+
+    from training.eval import evaluate_strewnfields, load_strewnfield_stones
+
+    stones = load_strewnfield_stones()
+    assert len(stones) >= 20  # ~32 held-out meteorites
+
+    cfg = TrainConfig(grid=24)
+    net = ConeFieldNet(cfg)
+    r = evaluate_strewnfields(net, cfg)
+
+    assert r.n_sites > 0
+    assert 0.0 <= r.mean_coverage <= 1.0
+    assert math.isfinite(r.mean_logp)
+    assert math.isclose(r.uniform_logp, math.log(1.0 / (24 * 24)))
+    assert len(r.per_site) == r.n_sites

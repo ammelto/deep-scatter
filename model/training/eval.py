@@ -15,8 +15,10 @@ Two complementary checks:
 
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import dataclass, replace
+from pathlib import Path
 
 import numpy as np
 
@@ -27,6 +29,11 @@ from .cone import Cone, sample_cone
 from .config import TrainConfig
 from .infer import predict_field
 from .model import ConeFieldNet
+from .sites import load_site_cones
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_STREWNFIELD_CONES = _REPO_ROOT / "model" / "data" / "trajectories" / "strewnfield_cones.parquet"
+_STREWNFIELDS_JSON = _REPO_ROOT / "service" / "app" / "data" / "strewnfields.json"
 
 
 @dataclass(frozen=True, slots=True)
@@ -119,3 +126,63 @@ def score_stones(
         mean_logp=mean_logp,
         uniform_logp=math.log(1.0 / (grid * grid)),
     )
+
+
+def load_strewnfield_stones(path: str | Path | None = None) -> dict[str, np.ndarray]:
+    """Held-out ground truth: ``{normalised name -> (M, 2) lat/lng}`` recovered stones."""
+
+    data = json.loads(Path(path or _STREWNFIELDS_JSON).read_text())
+    out: dict[str, np.ndarray] = {}
+    for name, stones in data.items():
+        if name.startswith("_") or not stones:
+            continue
+        out[name.strip().lower()] = np.array([[s["lat"], s["lng"]] for s in stones], dtype=float)
+    return out
+
+
+@dataclass(frozen=True, slots=True)
+class StrewnfieldReport:
+    """Aggregate of the held-out strewn-field overlap test."""
+
+    n_sites: int
+    mean_logp: float  # mean over sites of per-site mean log p̂ at the stones
+    uniform_logp: float  # the no-skill baseline; mean_logp above it = the model concentrates
+    mean_coverage: float  # mean fraction of stones inside the predicted grid extent
+    per_site: list[tuple[str, StoneScore]]
+
+
+def evaluate_strewnfields(
+    net: ConeFieldNet,
+    cfg: TrainConfig,
+    *,
+    cones_path: str | Path | None = None,
+    strewnfields_path: str | Path | None = None,
+    device: str = "cpu",
+) -> StrewnfieldReport:
+    """Score predicted heatmaps against the held-out strewn fields (ground truth).
+
+    For each test meteorite we feed its deployment-realistic cone (wide prior azimuth,
+    climatological wind, mass-anchored Pareto — built by ``synthetic.export_wedges``) to
+    the model, place the field at the site, and score where stones were actually found.
+    ``mean_logp`` above ``uniform_logp`` means the model concentrates probability where the
+    meteorites really are — i.e. it usefully narrows the search.
+    """
+
+    cones = load_site_cones(cones_path or _STREWNFIELD_CONES)
+    stones = load_strewnfield_stones(strewnfields_path)
+
+    per_site: list[tuple[str, StoneScore]] = []
+    for key, sc in cones.items():
+        if key not in stones:
+            continue
+        s = score_stones(
+            net, cfg, sc.cone, sc.alpha0_deg, sc.lat, sc.lng, stones[key], device=device
+        )
+        per_site.append((sc.name, s))
+
+    scored = [s for _, s in per_site if s.in_grid > 0]
+    n = len(scored)
+    mean_logp = float(np.mean([s.mean_logp for s in scored])) if n else float("nan")
+    coverage = float(np.mean([s.in_grid / s.n_stones for _, s in per_site])) if per_site else 0.0
+    uniform = math.log(1.0 / (cfg.grid * cfg.grid))
+    return StrewnfieldReport(len(per_site), mean_logp, uniform, coverage, per_site)

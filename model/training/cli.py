@@ -63,10 +63,26 @@ def _predict(args: argparse.Namespace) -> None:
 
 
 def _evaluate(args: argparse.Namespace) -> None:
-    from .eval import held_out_kl
     from .train import load_checkpoint
 
     net, cfg = load_checkpoint(args.checkpoint, device=args.device)
+
+    if args.strewnfields:
+        from .eval import evaluate_strewnfields
+
+        r = evaluate_strewnfields(net, cfg, device=args.device)
+        print(f"held-out strewn-field overlap over {r.n_sites} sites (nats):")
+        print(f"  mean log p̂ at stones = {r.mean_logp:.4f}")
+        print(f"  uniform baseline      = {r.uniform_logp:.4f}   (higher than this = useful)")
+        print(f"  mean stone coverage   = {r.mean_coverage:.1%} inside predicted extent")
+        worst = sorted((s.mean_logp, n) for n, s in r.per_site if s.in_grid)[:3]
+        best = sorted(((s.mean_logp, n) for n, s in r.per_site if s.in_grid), reverse=True)[:3]
+        print(f"  best:  {[n for _, n in best]}")
+        print(f"  worst: {[n for _, n in worst]}")
+        return
+
+    from .eval import held_out_kl
+
     m = held_out_kl(
         net, cfg, n_cones=args.n_cones, target_n_per_cone=args.target_n, device=args.device
     )
@@ -103,8 +119,10 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--device", type=str, default="cpu")
     p.set_defaults(func=_predict)
 
-    ev = sub.add_parser("evaluate", help="held-out KL of a checkpoint against fresh cones")
+    ev = sub.add_parser("evaluate", help="held-out KL, or strewn-field overlap with --strewnfields")
     ev.add_argument("--checkpoint", required=True)
+    ev.add_argument("--strewnfields", action="store_true",
+                    help="score against the held-out strewn-field ground truth instead of KL")
     ev.add_argument("--n-cones", dest="n_cones", type=int, default=64)
     ev.add_argument("--target-n", dest="target_n", type=int, default=64,
                     help="trajectories per held-out target (higher = lower-variance reference)")
