@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "lint:fix": "node tools/ci/lint-inventory.mjs --fix",
     "lint:enforce": "node tools/ci/lint-inventory.mjs --enforce",
+    "lint:structure": "node tools/ci/structure-lint.mjs",
     "format": "prettier --write .",
     "test:e2e": "playwright test -c e2e/playwright.config.ts",
     "test:py": "uv run --project service pytest e2e/invariants/py"
