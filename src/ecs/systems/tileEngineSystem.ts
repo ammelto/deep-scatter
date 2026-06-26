@@ -9,11 +9,10 @@ import { globe, viewer } from "../components";
  * zoom and the click-to-fly animation. Runs last, after the camera and globe
  * transforms have settled for the frame.
  *
- * The engine handles the *coarse* global basemap (its level tracks camera
- * altitude, capped low during scenes by `globeConfigSystem`). The focused fly-in
- * fidelity is drawn as separate preloaded patches (`SceneBasemapPatches`), so we
- * never force the engine to a high level over a wide view — which would enumerate
- * an unbounded tile grid and lock up the tab.
+ * The engine's level tracks camera altitude, so it sharpens as the camera descends —
+ * through the cone fly-in and the top-down strewn-field view alike (the same level-of-detail
+ * the globe view uses). The field view's deep tiles are warmed ahead of the toggle by
+ * `SceneTilePreloader`, so they resolve from cache the moment the engine requests them.
  */
 export function tileEngineSystem(): void {
   const globeMatch = world.first(globe);
