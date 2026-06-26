@@ -70,10 +70,9 @@ export type FlyScene = {
   // Absent for callers that don't identify a named site.
   siteName?: string;
   // A site picked *while this scene was still flown in*. Set by `flyToSite` when the
-  // user selects a different site mid-scene: rather than cut straight there, the scene
-  // first runs its exit pull-back to the globe (resetting the fly-in), and
-  // `cameraFlySystem` re-enters at this pending site once the exit settles — so
-  // reselecting always resets through the globe view before diving into the new site.
+  // user selects a different site mid-scene: the scene runs a pull-back proportional
+  // to how far the new site is (nearby sites stay close; far ones reset through the
+  // globe), and `cameraFlySystem` re-enters at this pending site once that settles.
   next?: PendingSite;
 };
 /** A site queued to fly into after the current scene's exit pull-back completes. */
@@ -85,11 +84,20 @@ export type PendingSite = {
 export const flySceneAtom = atom<FlyScene | null>(null);
 
 /**
+ * Whether the active scene's camera has finished easing into its current phase and handed
+ * control back to the user (orbit/zoom/pan) — published every frame by `cameraFlySystem`.
+ * `false` while a phase tweens (the initial cone dive, a view toggle, the exit pull-back) and
+ * `true` once it settles; `false` when no scene is running. `StrewnHeatmap` reads it so its
+ * loading overlay keeps animating until *both* the fly-in has settled and the prediction is in.
+ */
+export const cameraSettledAtom = atom(false);
+
+/**
  * The framing sphere of the active scene's trajectory bundle, in globe-local
  * coordinates — published by `SiteConeWedge` once its geometry loads and read
  * by `cameraFlySystem` so the cone framing (Step 1, and the Step 2 top-down)
  * fits the *actual* bundle (paths + ellipse), whatever its size. `null` falls
- * back to the static prior-cone bounds (Step 1) / fixed field extent (Step 2).
+ * back to the static prior-cone bounds in Step 1.
  */
 export type FrameSphere = { center: [number, number, number]; radius: number };
 export const frameSphereAtom = atom<FrameSphere | null>(null);
@@ -117,15 +125,15 @@ export type StrewnHeatmapState = { status: HeatmapStatus; heatmap: Heatmap | nul
 export const strewnHeatmapAtom = atom<StrewnHeatmapState>({ status: "idle", heatmap: null });
 
 /**
- * Whether the active site's fly-in basemap patches are still loading — both the dark, medium-
- * fidelity cone patch and the light, high-fidelity field patch. `SceneBasemapPatches` owns these
- * localized tile patches (rendered in place of the engine's per-level streaming); it flips the
- * flag true when a site is picked and back to false once every tile in *both* patches has loaded
- * (or immediately, when tiles are off). Both are *preloaded during the cone view*, so the field
- * patch is ready to fade in the instant the user toggles to the strewn-field view. `StrewnHeatmap`
- * holds its loading animation — and `PropertiesPanel` its "predicting" indicator — until both the
- * predicted field *and* this imagery are in, so the heatmap never settles over a blank, still-
- * loading map even when inference returns first. Default `false`: nothing to wait on.
+ * Whether the active site's deep strewn-field basemap tiles are still being warmed.
+ * `SceneTilePreloader` owns this: when a site is picked (during the cone view) it prefetches the
+ * block of deep tiles the top-down field view will land on — priming the browser + backend caches
+ * so the tile engine paints them instantly on toggle rather than streaming them in. It flips the
+ * flag true when a site is picked and back to false once every tile has settled (or immediately,
+ * when tiles are off). `StrewnHeatmap` holds its loading animation — and `PropertiesPanel` its
+ * "predicting" indicator — until both the predicted field *and* this imagery are in, so the heatmap
+ * never settles over a blank, still-loading map even when inference returns first. Default `false`:
+ * nothing to wait on.
  */
 export const sceneTilesLoadingAtom = atom(false);
 

@@ -3,9 +3,15 @@ import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
 import { useFrame } from "@react-three/fiber";
 import { useAtomValue, useSetAtom } from "jotai";
-import { flySceneAtom, sceneTilesLoadingAtom, siteGeometryAtom, strewnHeatmapAtom } from "../state/atoms";
-import { fetchSiteHeatmap, type Heatmap } from "../api/siteGeometry";
-import { enuToLocal, METERS_TO_UNITS, tangentFrame } from "./enuFrame";
+import {
+  cameraSettledAtom,
+  sceneTilesLoadingAtom,
+  siteGeometryAtom,
+  strewnHeatmapAtom,
+} from "../../state/atoms";
+import { fetchSiteHeatmap, type Heatmap } from "../../api/siteGeometry";
+import { enuToLocal, METERS_TO_UNITS, tangentFrame } from "../camera/enuFrame";
+import { fieldQuadExtentM } from "../camera/fieldFraming";
 
 /**
  * The predictor's strewn-field overlay for the selected site, painted flat on the globe
@@ -36,23 +42,16 @@ const TEX_RES = 256; // field raster resolution (px per side)
 const BLOB_CELL_SCALE = 1.5; // blob radius as a multiple of cell size, so neighbours merge
 const MIX_RATE = 1.8; // how fast uMix eases toward its target (≈ a 1–2 s settle)
 
+const LOADING_OPACITY = 0.45;
+const FIELD_OPACITY = 0.5;
+
 // The inference grid is fixed for every site (model/inference/training/config.py:
 // grid=48, extent_m=60_000) → a 120 km × 120 km field centred on the impact point. The
 // overlay quad spans this full possible extent so the loading animation covers the whole
 // area the heatmap can land on, not just the cone footprint.
-const FIELD_HALF_M = 60_000;
-const FIELD_EXTENT_M = 2 * FIELD_HALF_M;
-
-// The loading visual is a circular disc that encloses the square grid (the heatmap is a
-// grid, but a circle reads better while loading). To fit an enclosing circle, the quad is
-// grown past the grid so its inscribed circle circumscribes the grid corners
-// (√2 ×) with a little margin; the data field is baked centred into that larger quad.
-const ENCLOSE_FACTOR = Math.SQRT2 * 1.06;
-
 /** Side length (metres) of the overlay quad: the field grid grown to fit the loading circle. */
 function quadExtentM(heatmap: Heatmap | null): number {
-  const dataExtentM = heatmap ? heatmap.grid * heatmap.cell_m : FIELD_EXTENT_M;
-  return dataExtentM * ENCLOSE_FACTOR;
+  return fieldQuadExtentM(heatmap);
 }
 
 /**
@@ -210,11 +209,11 @@ const FRAGMENT_SHADER = /* glsl */ `
 
 export function StrewnHeatmap({ globe }: { globe: ThreeGlobe }) {
   const bundle = useAtomValue(siteGeometryAtom);
-  const scene = useAtomValue(flySceneAtom);
+  const cameraSettled = useAtomValue(cameraSettledAtom);
   const setState = useSetAtom(strewnHeatmapAtom);
   const { status, heatmap } = useAtomValue(strewnHeatmapAtom);
   const sceneTilesLoading = useAtomValue(sceneTilesLoadingAtom);
-  const materialRef = useRef<THREE.ShaderMaterial>(null);
+  const heatMaterialRef = useRef<THREE.ShaderMaterial>(null);
 
   // Every selected site gets the predicted heatmap now — NASA cones, synthesized 'Found'
   // cones, and metbull observed falls alike (their old scatter was synthetic). We have a
@@ -247,11 +246,11 @@ export function StrewnHeatmap({ globe }: { globe: ThreeGlobe }) {
     };
   }, [eligible, name, setState]);
 
-  const uniforms = useMemo(
+  const heatUniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uOpacity: { value: 0.45 }, // loading veil opacity
-      uFieldOpacity: { value: 0.5 }, // peak opacity of the settled field — kept low so the map reads through
+      uOpacity: { value: LOADING_OPACITY },
+      uFieldOpacity: { value: FIELD_OPACITY },
       uMix: { value: 0 },
       uHasField: { value: 0 },
       uField: { value: null as THREE.Texture | null },
@@ -291,50 +290,59 @@ export function StrewnHeatmap({ globe }: { globe: ThreeGlobe }) {
     };
   }, [bundle, globe, heatmap]);
 
-  // The loading blob animates every frame; keep it for the field view only so the cone
-  // fly-in can settle (e2e reads pixel stability) while inference runs in the background.
-  const inFieldView = scene?.phase === "field";
-  const visible =
-    !!placement &&
-    (inFieldView ? status === "loading" || status === "ready" : status === "ready" && !!fieldTexture);
-  const settled = status === "ready" && !sceneTilesLoading;
-  const targetMix = settled && fieldTexture ? 1 : 0;
+  // The overlay is part of the cone scene, not a field-view-only thing: it appears the moment a
+  // recoverable site loads and animates its procedural loading look over the impact point in
+  // both views (the "Strewn field" button just reorients the camera). It keeps animating until
+  // the load has finished *and* the fly-in camera has settled — whichever happens last — then
+  // eases into the static predicted field (`uMix` 0→1) and holds it.
+  const visible = !!placement && (status === "loading" || status === "ready");
+  const loadComplete = status === "ready" && !sceneTilesLoading && !!fieldTexture;
 
-  // Animate the procedural field and ease uMix toward its target each frame, writing
-  // straight into the material's own uniforms (the reliable path — don't assume the prop
-  // object and the material's uniforms stay the same reference).
+  // Latch the settle once both gates clear, so a later view toggle (which re-tweens the camera,
+  // dropping `cameraSettled` back to false) doesn't restart the loading animation. The fetch
+  // effect resets status to "loading" on each new site, which re-arms the latch below.
+  const settledIntoField = useRef(false);
+  if (status === "loading") settledIntoField.current = false;
+
+  // Drive the morph each frame, writing straight into the material's own uniforms (the reliable
+  // path — don't assume the prop object and the material's uniforms stay the same reference).
+  // The blobs drift for the whole morph (while uMix < 1) so they stay alive through the
+  // cross-fade, not just while inference is pending.
   useFrame((state, dt) => {
-    const material = materialRef.current;
-    if (!material) return;
-    const u = material.uniforms;
-    if (status === "loading" && inFieldView) {
-      u.uTime.value = state.clock.elapsedTime;
-    }
-    u.uField.value = fieldTexture;
-    u.uHasField.value = fieldTexture ? 1 : 0;
-    const mix = Number(u.uMix.value);
-    const mixRate = inFieldView ? MIX_RATE : 999;
-    u.uMix.value = mix + (targetMix - mix) * Math.min(1, dt * mixRate);
+    const heatMaterial = heatMaterialRef.current;
+    if (!heatMaterial) return;
+    if (loadComplete && cameraSettled) settledIntoField.current = true;
+    const targetMix = settledIntoField.current ? 1 : 0;
+    const heatU = heatMaterial.uniforms;
+    heatU.uField.value = fieldTexture;
+    heatU.uHasField.value = fieldTexture ? 1 : 0;
+    heatU.uOpacity.value = LOADING_OPACITY;
+    heatU.uFieldOpacity.value = FIELD_OPACITY;
+    const mix = Number(heatU.uMix.value);
+    if (mix < 1) heatU.uTime.value = state.clock.elapsedTime;
+    heatU.uMix.value = mix + (targetMix - mix) * Math.min(1, dt * MIX_RATE);
   });
 
   if (!visible) return null;
 
   return (
-    <mesh position={placement.position} quaternion={placement.quaternion} renderOrder={1}>
-      <planeGeometry args={[placement.side, placement.side]} />
-      <shaderMaterial
-        ref={materialRef}
-        vertexShader={VERTEX_SHADER}
-        fragmentShader={FRAGMENT_SHADER}
-        uniforms={uniforms}
-        transparent
-        depthWrite={false}
-        side={THREE.DoubleSide}
-        toneMapped={false}
-        polygonOffset
-        polygonOffsetFactor={-4}
-        polygonOffsetUnits={-4}
-      />
-    </mesh>
+    <group position={placement.position} quaternion={placement.quaternion}>
+      <mesh>
+        <planeGeometry args={[placement.side, placement.side]} />
+        <shaderMaterial
+          ref={heatMaterialRef}
+          vertexShader={VERTEX_SHADER}
+          fragmentShader={FRAGMENT_SHADER}
+          uniforms={heatUniforms}
+          transparent
+          depthWrite={false}
+          side={THREE.DoubleSide}
+          toneMapped={false}
+          polygonOffset
+          polygonOffsetFactor={-4}
+          polygonOffsetUnits={-4}
+        />
+      </mesh>
+    </group>
   );
 }
