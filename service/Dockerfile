@@ -16,9 +16,9 @@ ENV PORT=8000
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
   CMD python -c "import urllib.request,os,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:'+os.environ.get('PORT','8000')+'/healthz').status==200 else 1)"
-# Bind IPv4 (0.0.0.0) by default — Railway's deploy healthcheck connects over IPv4,
-# so a backend that only listens on `::` fails every healthcheck attempt and the
-# deploy never goes live (which then surfaces as the frontend's `/api` proxy 502ing
-# with "upstream service unreachable"). Override with UVICORN_HOST when you need a
-# different bind. See docker-compose.yml.
-CMD ["sh", "-c", "uv run uvicorn app.main:app --host ${UVICORN_HOST:-0.0.0.0} --port ${PORT}"]
+# Hypercorn dual-stack bind — Railway needs BOTH families for a private service:
+# the deploy healthcheck (and any public edge) connects over IPv4 (0.0.0.0), while
+# private networking (`*.railway.internal`, how the frontend reaches us) is IPv6
+# (::). uvicorn's --host takes only one address and `::` doesn't accept IPv4, so it
+# can't satisfy both; Hypercorn binds multiple addresses. See docker-compose.yml.
+CMD ["sh", "-c", "uv run hypercorn app.main:app --bind 0.0.0.0:${PORT} --bind [::]:${PORT}"]

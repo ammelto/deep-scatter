@@ -17,6 +17,7 @@ dependencies = [
     # Lightweight (httpx + huggingface_hub under the hood) — it does NOT pull in torch
     # or gradio's server stack; inference itself runs on the Space, not here.
     "gradio-client>=1.3",
+    "hypercorn>=0.17",
 ]
 
 [dependency-groups]
