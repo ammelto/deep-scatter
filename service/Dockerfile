@@ -16,9 +16,10 @@ ENV PORT=8000
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
   CMD python -c "import urllib.request,os,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:'+os.environ.get('PORT','8000')+'/healthz').status==200 else 1)"
-# Hypercorn dual-stack bind — Railway needs BOTH families for a private service:
-# the deploy healthcheck (and any public edge) connects over IPv4 (0.0.0.0), while
-# private networking (`*.railway.internal`, how the frontend reaches us) is IPv6
-# (::). uvicorn's --host takes only one address and `::` doesn't accept IPv4, so it
-# can't satisfy both; Hypercorn binds multiple addresses. See docker-compose.yml.
-CMD ["sh", "-c", "uv run hypercorn app.main:app --bind 0.0.0.0:${PORT} --bind [::]:${PORT}"]
+# Single dual-stack bind on `[::]`. On Linux (Railway + the compose containers) an
+# IPv6 wildcard socket is dual-stack (IPV6_V6ONLY=0), so one `[::]` listener serves
+# BOTH the IPv4 deploy healthcheck and IPv6 private networking (`*.railway.internal`,
+# how the frontend reaches us). Do NOT also bind 0.0.0.0 — the dual-stack `[::]`
+# socket already owns the IPv4 space, so a second bind dies with EADDRINUSE. (uvicorn
+# couldn't do this: it forces v6-only, hence the switch to Hypercorn.)
+CMD ["sh", "-c", "uv run hypercorn app.main:app --bind [::]:${PORT}"]
