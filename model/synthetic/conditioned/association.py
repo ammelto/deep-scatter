@@ -10,10 +10,10 @@ from __future__ import annotations
 
 import numpy as np
 
-from .. import darkflight
-from ..atmosphere import AtmosphereProvider
-from ..geodetic import geodetic_to_enu
-from ..trajectory import Label, burst_point, launch_velocity
+from synthetic.physics import darkflight
+from synthetic.physics.atmosphere import AtmosphereProvider
+from synthetic.physics.geodetic import geodetic_to_enu
+from synthetic.physics.trajectory import Label, burst_point, launch_velocity
 
 
 def within_tolerance(

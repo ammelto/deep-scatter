@@ -13,7 +13,12 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ..circular import kappa_from_resultant, mean_direction, resultant_length, sigma_circ
+from synthetic.physics.circular import (
+    kappa_from_resultant,
+    mean_direction,
+    resultant_length,
+    sigma_circ,
+)
 
 
 @dataclass(frozen=True, slots=True)

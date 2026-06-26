@@ -26,12 +26,12 @@ The runner clones the repo, installs `model[train]`, then runs the entry script.
 hf jobs run --flavor t4-small \
   --secrets GITHUB_TOKEN=$(gh auth token) \
   --secrets HF_TOKEN=$HF_KEY \
-  -e HUB_REPO=seamossfet/paradigm-field-predictor \
+  -e HUB_REPO=seamossfet/deep-scatter-field-predictor \
   -e STEPS=2000 -e BATCH=128 -e NPER=4 -e OT_BATCH=16 \
   python:3.11 \
   bash -c 'set -euo pipefail; \
     pip install -q uv; \
-    git clone -q https://$GITHUB_TOKEN@github.com/ammelto/paradigm.git src; \
+    git clone -q https://$GITHUB_TOKEN@github.com/ammelto/deep-scatter.git src; \
     cd src && git checkout -q feat/field-predictor-training; \
     uv pip install --system -q "./model[train]"; \
     python model/scripts/hf_job.py'
@@ -50,7 +50,7 @@ hf jobs logs <job-id> -f   # stream logs (per-step loss prints here)
 After it finishes, pull the trained model:
 
 ```bash
-hf download seamossfet/paradigm-field-predictor --local-dir model/training/_generated
+hf download seamossfet/deep-scatter-field-predictor --local-dir model/training/_generated
 ```
 
 Then predict locally:

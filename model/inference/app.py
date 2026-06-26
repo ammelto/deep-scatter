@@ -1,7 +1,7 @@
 """Gradio Space: the strewn-field inference engine, served as a tiny HTTP API.
 
 One function — site name in, predicted heatmap out — exposed at the ``/predict``
-API endpoint so the paradigm service can call it with ``gradio_client`` (the service
+API endpoint so the Deep Scatter service can call it with ``gradio_client`` (the service
 never imports torch; inference lives here instead). The same UI doubles as a manual
 smoke test: type a site, see its field cells and recovery verdict.
 

@@ -13,9 +13,9 @@ if [ "$STEPS" -le 200 ]; then CKPT_EVERY="$STEPS"; LOG_EVERY=10; else CKPT_EVERY
 
 # GitHub repo to clone the code from; HF Hub repo to push the trained model to.
 # Override the Hub destination with:  HUB_REPO=you/repo zsh model/scripts/launch_hf.sh
-REPO="ammelto/paradigm"
+REPO="ammelto/deep-scatter"
 BRANCH="feat/field-predictor-training"
-HUB_REPO="${HUB_REPO:-seamossfet/paradigm-field-predictor}"
+HUB_REPO="${HUB_REPO:-seamossfet/deep-scatter-field-predictor}"
 
 : "${HF_KEY:?set HF_KEY in your environment}"
 

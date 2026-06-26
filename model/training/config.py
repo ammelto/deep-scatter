@@ -1,6 +1,6 @@
 """Trainer configuration (training.md §10).
 
-A frozen dataclass mirroring ``synthetic.params.Params``: this is an offline numeric
+A frozen dataclass mirroring ``synthetic.sampling.params.Params``: this is an offline numeric
 tool, so immutability + cheap ``dataclasses.replace`` for sweeps is all we need, with
 no per-step validation overhead. The grid geometry (``grid``/``extent_m``) defines the
 canonical frame shared by the Monte-Carlo target (``target.py``) and the network

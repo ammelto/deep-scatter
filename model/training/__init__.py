@@ -7,21 +7,21 @@ average fragment footprint of a cone of uncertainty, trained by maximum likeliho
 
 from __future__ import annotations
 
-from .cone import Cone, cone_to_params, sample_cone, to_features
-from .config import TrainConfig
-from .eval import (
+from training.config import TrainConfig
+from training.geometry.cone import Cone, cone_to_params, sample_cone, to_features
+from training.geometry.grid import CanonicalGrid, normalize
+from training.geometry.sites import SiteCone, get_site_cone, load_site_cones
+from training.net.eval import (
     evaluate_strewnfields,
     held_out_kl,
     load_strewnfield_stones,
     score_stones,
 )
-from .grid import CanonicalGrid, normalize
-from .infer import predict_at_site, predict_field
-from .loss import SinkhornLoss, cross_entropy, softmax_field, total_loss
-from .model import ConeFieldNet
-from .sites import SiteCone, get_site_cone, load_site_cones
-from .target import build_target
-from .train import load_checkpoint, train
+from training.net.infer import predict_at_site, predict_field
+from training.net.loss import SinkhornLoss, cross_entropy, softmax_field, total_loss
+from training.net.model import ConeFieldNet
+from training.net.train import load_checkpoint, train
+from training.targets.target import build_target
 
 __all__ = [
     "CanonicalGrid",

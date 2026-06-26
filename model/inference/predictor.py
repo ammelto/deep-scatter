@@ -22,16 +22,16 @@ from functools import lru_cache
 import numpy as np
 from huggingface_hub import hf_hub_download
 
-from training.cone import RANGES, Cone
-from training.grid import CanonicalGrid
-from training.infer import predict_field
-from training.sites import RECOVERABLE_MIN_TOTAL_KG, get_site_cone
-from training.train import load_checkpoint
+from training.geometry.cone import RANGES, Cone
+from training.geometry.grid import CanonicalGrid
+from training.geometry.sites import RECOVERABLE_MIN_TOTAL_KG, get_site_cone
+from training.net.infer import predict_field
+from training.net.train import load_checkpoint
 
 # The trained weights live in their own (private) HF model repo, not in this Space — so
 # the Space tracks the model without re-uploading checkpoints. They are pulled via the
 # Hub API on first use; the private repo needs an ``HF_TOKEN`` secret on the Space.
-_CKPT_REPO = os.environ.get("FIELD_PREDICTOR_REPO", "seamossfet/paradigm-field-predictor")
+_CKPT_REPO = os.environ.get("FIELD_PREDICTOR_REPO", "seamossfet/deep-scatter-field-predictor")
 _CKPT_FILE = os.environ.get("FIELD_PREDICTOR_FILE", "field_predictor.pt")
 # Optional explicit local checkpoint, for dev runs against a specific file without a
 # network round-trip; takes precedence over the Hub download when it exists.

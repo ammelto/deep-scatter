@@ -11,7 +11,7 @@ pinned: false
 # Strewn-field inference engine
 
 The amortised cone → probability-field predictor, hosted as a Gradio Space and called
-by the paradigm service so that **inference stays off the service** (no torch in the
+by the Deep Scatter service so that **inference stays off the service** (no torch in the
 web container) without precomputing every site offline.
 
 Site name in → predicted strewn-field heatmap out, in one forward pass:
@@ -20,7 +20,7 @@ Site name in → predicted strewn-field heatmap out, in one forward pass:
    §7 pose from `nasa_site_cones.parquet`.
 2. `training.infer.predict_field` runs the trained net. The checkpoint is **not** bundled
    here — `predictor.py` pulls `field_predictor.pt` from the HF model repo
-   `seamossfet/paradigm-field-predictor` via `hf_hub_download` on first use, so the Space
+   `seamossfet/deep-scatter-field-predictor` via `hf_hub_download` on first use, so the Space
    tracks the model without re-uploading weights.
 3. The canonical field is rotated into the site's real centre azimuth and emitted as
    ENU-metre cells `[e_m, n_m, prob]`, with the recovery verdict.
@@ -31,7 +31,7 @@ Names with no precomputed cone (almost every 'Found' meteorite) return
 ### Required Space secret
 
 The model repo is private, so set an **`HF_TOKEN`** secret on the Space (Settings →
-Variables and secrets) with read access to `seamossfet/paradigm-field-predictor`.
+Variables and secrets) with read access to `seamossfet/deep-scatter-field-predictor`.
 Override the source with `FIELD_PREDICTOR_REPO` / `FIELD_PREDICTOR_FILE`, or point at a
 local file with `FIELD_PREDICTOR_CKPT` for offline runs.
 

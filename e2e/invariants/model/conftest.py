@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from synthetic.params import Params, make_rng
+from synthetic.sampling.params import Params, make_rng
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

@@ -1,5 +1,5 @@
 [project]
-name = "paradigm-model"
+name = "deep-scatter-model"
 version = "0.1.0"
 description = "Forward generator for synthetic meteorite strewnfields (trajectory -> labeled fragment field)."
 readme = "README.md"
@@ -31,7 +31,7 @@ train = [
 ]
 
 [project.scripts]
-synthetic-gen = "synthetic.cli:main"
+synthetic-gen = "synthetic.export.cli:main"
 field-train = "training.cli:main"
 
 [dependency-groups]

@@ -15,14 +15,14 @@ from pathlib import Path
 
 import numpy as np
 
-from ..atmosphere import AtmosphereProvider, ExponentialAtmosphere, sample_wind
-from ..field import ConditionedInputs, FieldResult, generate_field
-from ..params import Params
-from ..trajectory import Label, sample_label
-from .climatology import ClimatologyMissing, climatology_atmosphere, load_climatology
-from .era5 import netcdf_to_atmosphere
-from .era5_download import _cache_key, download_profile
-from .fireball import (
+from synthetic.conditioned.era.climatology import (
+    ClimatologyMissing,
+    climatology_atmosphere,
+    load_climatology,
+)
+from synthetic.conditioned.era.era5 import netcdf_to_atmosphere
+from synthetic.conditioned.era.era5_download import _cache_key, download_profile
+from synthetic.conditioned.fireball import (
     Fireball,
     entry_covariance,
     isotropic_velocity_cov,
@@ -30,9 +30,13 @@ from .fireball import (
     velocity_enu,
     velocity_to_angles,
 )
-from .posterior import PosteriorCone, posterior_cone
-from .sites import DATA_PATH as SITES_PATH
-from .sites import Site, load_sites
+from synthetic.conditioned.geometry.sites import DATA_PATH as SITES_PATH
+from synthetic.conditioned.geometry.sites import Site, load_sites
+from synthetic.conditioned.posterior import PosteriorCone, posterior_cone
+from synthetic.physics.atmosphere import AtmosphereProvider, ExponentialAtmosphere, sample_wind
+from synthetic.physics.trajectory import Label, sample_label
+from synthetic.sampling.field import ConditionedInputs, FieldResult, generate_field
+from synthetic.sampling.params import Params
 
 _VELOCITY_FRAC = 0.03  # §7.5 worked example: 3% per-component velocity error
 _CONE_SAMPLES = 2000

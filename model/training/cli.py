@@ -7,14 +7,13 @@ from dataclasses import replace
 
 import numpy as np
 
-from synthetic.params import make_rng
-
-from .cone import sample_cone
-from .config import TrainConfig
+from synthetic.sampling.params import make_rng
+from training.config import TrainConfig
+from training.geometry.cone import sample_cone
 
 
 def _train(args: argparse.Namespace) -> None:
-    from .train import train
+    from training.net.train import train
 
     cfg = TrainConfig()
     overrides = {
@@ -28,14 +27,14 @@ def _train(args: argparse.Namespace) -> None:
 
 
 def _predict(args: argparse.Namespace) -> None:
-    from .infer import predict_at_site, predict_field
-    from .train import load_checkpoint
+    from training.net.infer import predict_at_site, predict_field
+    from training.net.train import load_checkpoint
 
     net, cfg = load_checkpoint(args.checkpoint, device=args.device)
 
     # A real site (cone + pose from the parquet) takes precedence over a sampled cone.
     if args.site_name is not None:
-        from .sites import get_site_cone
+        from training.geometry.sites import get_site_cone
 
         sc = get_site_cone(args.site_name)
         cone, alpha0, lat, lng = sc.cone, sc.alpha0_deg, sc.lat, sc.lng
@@ -63,12 +62,12 @@ def _predict(args: argparse.Namespace) -> None:
 
 
 def _evaluate(args: argparse.Namespace) -> None:
-    from .train import load_checkpoint
+    from training.net.train import load_checkpoint
 
     net, cfg = load_checkpoint(args.checkpoint, device=args.device)
 
     if args.strewnfields:
-        from .eval import evaluate_strewnfields
+        from training.net.eval import evaluate_strewnfields
 
         r = evaluate_strewnfields(net, cfg, device=args.device)
         print(f"held-out strewn-field overlap over {r.n_sites} sites (nats):")
@@ -81,7 +80,7 @@ def _evaluate(args: argparse.Namespace) -> None:
         print(f"  worst: {[n for _, n in worst]}")
         return
 
-    from .eval import held_out_kl
+    from training.net.eval import held_out_kl
 
     m = held_out_kl(
         net, cfg, n_cones=args.n_cones, target_n_per_cone=args.target_n, device=args.device

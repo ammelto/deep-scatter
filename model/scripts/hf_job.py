@@ -33,7 +33,7 @@ def _config():
 def main() -> None:
     import torch
 
-    from training.train import train
+    from training.net.train import train
 
     cfg = _config()
     print(f"cuda available: {torch.cuda.is_available()}  device: {cfg.device}")
