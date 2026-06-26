@@ -7,7 +7,7 @@ parsing lives in pure functions so it's testable without a browser or network.
 """
 
 from app.models import Landing
-from app.strewnfields import attach_strewnfields, lookup, normalize
+from app.sources.strewnfields import attach_strewnfields, lookup, normalize
 from scripts.scrape_strewnfields import parse_listing, parse_stones
 
 # A trimmed strewn-field listing: two result rows linking to meteorite pages.

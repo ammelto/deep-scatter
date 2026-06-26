@@ -119,7 +119,7 @@ class SiteCone(BaseModel):
     (``center_dir_deg``, the §7 pose proxy) with a wide azimuth half-width
     (``azimuth_spread_deg``), the §2 entry-elevation prior, and a Monte-Carlo footprint
     scale (where the fragments are expected to fall). Precomputed offline per site by
-    ``synthetic.export_wedges``; the globe draws this when a NASA landing is picked,
+    ``synthetic.export.export_wedges``; the globe draws this when a NASA landing is picked,
     instead of the generic prior cone."""
 
     center_dir_deg: float = Field(description="Cone axis azimuth (prevailing-wind bearing).")

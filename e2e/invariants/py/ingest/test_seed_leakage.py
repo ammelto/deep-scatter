@@ -8,9 +8,9 @@ asserts the committed ``fell_sites.json`` honours that.
 import json
 from pathlib import Path
 
-from app.strewnfields import _snapshot, normalize
+from app.sources.strewnfields import _snapshot, normalize
 
-_REPO = Path(__file__).resolve().parents[3]
+_REPO = Path(__file__).resolve().parents[4]
 _FELL_SITES = _REPO / "model" / "synthetic" / "data" / "fell_sites.json"
 _SITE_CONES = _REPO / "service" / "app" / "data" / "site_cones.json"
 

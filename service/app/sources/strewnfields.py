@@ -18,9 +18,9 @@ from collections.abc import Iterable
 from functools import lru_cache
 from pathlib import Path
 
-from .models import Landing, Strewnfield, StrewnfieldStone
+from app.models import Landing, Strewnfield, StrewnfieldStone
 
-_DATA_PATH = Path(__file__).parent / "data" / "strewnfields.json"
+_DATA_PATH = Path(__file__).parents[1] / "data" / "strewnfields.json"
 
 
 def normalize(name: str) -> str:

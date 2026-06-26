@@ -1,11 +1,11 @@
-"""Tests for the reusable cache pipeline (app.cache.get_or_fetch)."""
+"""Tests for the reusable cache pipeline (app.store.cache.get_or_fetch)."""
 
 from __future__ import annotations
 
 from sqlalchemy import select
 
-from app import cache
-from app.tables import CachedAsset, ImpactSite, SiteAsset
+from app.store import cache
+from app.store.tables import CachedAsset, ImpactSite, SiteAsset
 
 
 async def test_miss_fetches_once_then_serves_from_cache(session, storage):

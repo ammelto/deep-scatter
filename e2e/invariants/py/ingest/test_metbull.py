@@ -7,8 +7,8 @@ the globe's toggleable reference layer. These tests pin the committed data's
 shape and the held-out test-set invariant so a bad export can't ship silently.
 """
 
-from app.metbull import load_sites
-from app.strewnfields import _snapshot, normalize
+from app.sources.metbull import load_sites
+from app.sources.strewnfields import _snapshot, normalize
 
 
 def test_load_sites_parses_committed_snapshot():

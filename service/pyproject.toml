@@ -1,5 +1,5 @@
 [project]
-name = "paradigm-service"
+name = "deep-scatter-service"
 version = "0.1.0"
 description = "Python middleware that fetches NASA meteorite landing data and serves globe-ready locations."
 readme = "README.md"

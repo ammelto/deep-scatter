@@ -1,6 +1,6 @@
 """Async SQLAlchemy engine + session wiring for the tile/asset cache.
 
-The cache is *optional infrastructure*: when ``PARADIGM`` has no ``DATABASE_URL``
+The cache is *optional infrastructure*: when ``DEEP_SCATTER`` has no ``DATABASE_URL``
 configured, ``engine`` is ``None`` and ``cache_enabled()`` is False — callers then
 fall back to proxying upstream directly (see ``tiles.py``). This keeps the service
 runnable with zero extra services (e.g. a bare ``uvicorn`` run or a test that only
@@ -23,7 +23,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase
 
-from .config import settings
+from app.config import settings
 
 
 class Base(DeclarativeBase):
@@ -64,7 +64,7 @@ async def init_db() -> None:
     if engine is None:
         return
     # Import models so they're registered on Base.metadata before create_all.
-    from . import tables  # noqa: F401
+    from app.store import tables  # noqa: F401
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)

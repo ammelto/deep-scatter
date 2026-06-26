@@ -1,7 +1,7 @@
 """Load the committed per-site trajectory bundles.
 
 The snapshot (``app/data/site_geometry.json``) is produced offline by the model's
-``python -m synthetic.export_site_geometry``, which integrates a bundle of
+``python -m synthetic.export.export_site_geometry``, which integrates a bundle of
 dark-flight paths per seed site. Like the other snapshots the runtime never touches
 the network — it reads the JSON once and serves one site's bundle on demand, keyed
 by name, when the globe starts a scene for it.
@@ -17,9 +17,9 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from .models import SiteGeometry
+from app.models import SiteGeometry
 
-_DATA_PATH = Path(__file__).parent / "data" / "site_geometry.json"
+_DATA_PATH = Path(__file__).parents[1] / "data" / "site_geometry.json"
 
 
 @lru_cache(maxsize=1)

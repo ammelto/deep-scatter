@@ -21,8 +21,8 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .storage import Storage
-from .tables import CachedAsset, ImpactSite, SiteAsset
+from app.store.storage import Storage
+from app.store.tables import CachedAsset, ImpactSite, SiteAsset
 
 Fetch = Callable[[], Awaitable[bytes]]
 

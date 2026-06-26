@@ -10,8 +10,8 @@ from __future__ import annotations
 import httpx
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-import app.db as db_mod
-import app.tiles as tiles_mod
+import app.store.db as db_mod
+import app.sources.tiles as tiles_mod
 from app.main import app
 
 
@@ -45,13 +45,15 @@ async def test_tile_is_cached_after_first_fetch(engine, storage, monkeypatch):
         assert r2.content == b"PNGDATA"
         assert calls["n"] == 1
 
-        # The light style is a separate cache namespace — same coord still misses and fetches.
-        r3 = await client.get("/api/tiles/light/10/1/2.png")
+        # A different coord is a separate cache key — misses and fetches once more.
+        r3 = await client.get("/api/tiles/dark/10/3/4.png")
         assert r3.status_code == 200
         assert r3.content == b"PNGDATA"
         assert calls["n"] == 2
 
-        # Unknown styles are rejected before any upstream fetch.
-        r4 = await client.get("/api/tiles/teal/10/1/2.png")
-        assert r4.status_code == 404
+        # Dark is the only style now — every other one (the retired "light" included) is
+        # rejected before any upstream fetch.
+        for style in ("light", "teal"):
+            rejected = await client.get(f"/api/tiles/{style}/10/1/2.png")
+            assert rejected.status_code == 404
         assert calls["n"] == 2

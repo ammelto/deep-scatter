@@ -14,9 +14,9 @@ from dataclasses import dataclass
 
 import httpx
 
-from .config import settings
-from .models import Landing
-from .strewnfields import attach_strewnfields
+from app.config import settings
+from app.models import Landing
+from app.sources.strewnfields import attach_strewnfields
 
 # Socrata field names we pull out of each row.
 _FIELDS = ("id", "name", "mass", "recclass", "fall", "year", "reclat", "reclong")

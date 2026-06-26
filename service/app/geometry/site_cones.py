@@ -2,7 +2,7 @@
 
 The snapshot (``app/data/site_cones.json``) is the service-facing projection of the
 model's ``model/data/trajectories/nasa_site_cones.parquet``, written offline by
-``python -m synthetic.export_wedges``. One ``SiteGeometry`` (carrying a ``cone``, not a
+``python -m synthetic.export.export_wedges``. One ``SiteGeometry`` (carrying a ``cone``, not a
 ``sample_field``) per NASA observed-fall site, keyed by name. Read once, served on demand
 when the globe starts a scene for a site that has no richer metbull sample field — so NASA
 landings no longer 404 on ``/api/site-geometry`` and draw their own directional cone.
@@ -19,9 +19,9 @@ import math
 from functools import lru_cache
 from pathlib import Path
 
-from .models import Landing, SiteCone, SiteGeometry, SiteOrigin
+from app.models import Landing, SiteCone, SiteGeometry, SiteOrigin
 
-_DATA_PATH = Path(__file__).parent / "data" / "site_cones.json"
+_DATA_PATH = Path(__file__).parents[1] / "data" / "site_cones.json"
 
 # Entry-angle prior (model/synthetic/params.py theta0/min/max), degrees — the same
 # prior the precomputed cones and the frontend's coneModel carry.

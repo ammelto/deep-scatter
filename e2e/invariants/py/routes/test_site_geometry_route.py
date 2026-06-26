@@ -22,10 +22,10 @@ from app.models import (
     SiteGeometry,
     SiteOrigin,
 )
-from app.nasa import repository
+from app.sources.nasa import repository
 from app.routes import router
-from app.site_cones import load_cones, synthesize_cone
-from app.site_geometry import load_geometry
+from app.geometry.site_cones import load_cones, synthesize_cone
+from app.geometry.site_geometry import load_geometry
 
 _app = FastAPI()
 _app.include_router(router)

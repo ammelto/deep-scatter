@@ -18,7 +18,7 @@ from botocore.config import Config
 from botocore.exceptions import ClientError
 from fastapi.concurrency import run_in_threadpool
 
-from .config import settings
+from app.config import settings
 
 
 @runtime_checkable

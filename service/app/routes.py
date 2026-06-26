@@ -7,17 +7,17 @@ from functools import lru_cache
 import httpx
 from fastapi import APIRouter, HTTPException, Path, Query
 
-from .inference import fetch_heatmap
-from .metbull import load_sites
-from .models import Heatmap, LandingsResponse, MetbullSite, MetbullSitesResponse, SiteGeometry
-from .nasa import repository
-from .site_cones import get_site_cone, synthesize_cone
-from .site_geometry import get_site_geometry
+from app.geometry.inference import fetch_heatmap
+from app.geometry.site_cones import get_site_cone, synthesize_cone
+from app.geometry.site_geometry import get_site_geometry
+from app.models import Heatmap, LandingsResponse, MetbullSite, MetbullSitesResponse, SiteGeometry
+from app.sources.metbull import load_sites
+from app.sources.nasa import repository
 
 router = APIRouter()
 
 # Total mass below which a strewn field has too little material to be worth hunting —
-# mirrors the model's training.sites.RECOVERABLE_MIN_TOTAL_KG. Below it the UI shows a
+# mirrors the model's training.geometry.sites.RECOVERABLE_MIN_TOTAL_KG. Below it the UI shows a
 # 'too small to find' warning and the heatmap endpoint 404s.
 _RECOVERABLE_MIN_TOTAL_G = 1_000.0
 # Stand-in total when a site carries no reported mass (mirrors site_cones._DEFAULT_MASS_G).

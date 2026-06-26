@@ -32,8 +32,8 @@ if str(_SERVICE_DIR) not in sys.path:
     sys.path.insert(0, str(_SERVICE_DIR))
 
 from app.config import settings  # noqa: E402  (path set up above)
-from app.nasa import parse_landings  # noqa: E402
-from app.strewnfields import _snapshot, normalize  # noqa: E402
+from app.sources.nasa import parse_landings  # noqa: E402
+from app.sources.strewnfields import _snapshot, normalize  # noqa: E402
 
 _DATA_DIR = _REPO_ROOT / "model" / "synthetic" / "data"
 _OUT_PATH = _DATA_DIR / "fell_sites.json"

@@ -1,6 +1,6 @@
 """Parser unit tests against a tiny fixture in the real Socrata shape."""
 
-from app.nasa import parse_landings
+from app.sources.nasa import parse_landings
 
 # Columns mirror the real export: meta_data columns first, then the named ones.
 _META = {

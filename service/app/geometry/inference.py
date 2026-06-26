@@ -25,8 +25,8 @@ import threading
 
 from anyio import fail_after, to_thread
 
-from .config import settings
-from .models import Heatmap
+from app.config import settings
+from app.models import Heatmap
 
 logger = logging.getLogger(__name__)
 
@@ -130,7 +130,7 @@ async def fetch_heatmap(
         global _warned_no_url
         if not _warned_no_url:
             logger.warning(
-                "PARADIGM_INFERENCE_URL is not set — serving no heatmaps (geometry still works)"
+                "DEEP_SCATTER_INFERENCE_URL is not set — serving no heatmaps (geometry still works)"
             )
             _warned_no_url = True
         return None

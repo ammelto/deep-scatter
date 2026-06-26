@@ -17,9 +17,9 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from .models import MetbullSite
+from app.models import MetbullSite
 
-_DATA_PATH = Path(__file__).parent / "data" / "metbull_sites.json"
+_DATA_PATH = Path(__file__).parents[1] / "data" / "metbull_sites.json"
 
 
 @lru_cache(maxsize=1)

@@ -21,7 +21,7 @@ from datetime import datetime
 from sqlalchemy import BigInteger, DateTime, Float, ForeignKey, Integer, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
-from .db import Base
+from app.store.db import Base
 
 
 class ImpactSite(Base):

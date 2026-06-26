@@ -31,7 +31,7 @@ for _p in (_SERVICE_DIR, _SERVICE_DIR / "scripts"):
 from scrape_fall_dates import _LISTING_KEY, parse_record_date, read_cached_html  # noqa: E402
 from scrape_strewnfields import _parse_coord, _parse_mass, parse_listing  # noqa: E402
 
-from app.strewnfields import _snapshot, normalize  # noqa: E402
+from app.sources.strewnfields import _snapshot, normalize  # noqa: E402
 
 # Two consumers, kept in sync by writing both on every regen: the synthetic
 # generator reads the model copy as a seed; the service reads the app/data copy

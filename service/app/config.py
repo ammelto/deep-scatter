@@ -1,4 +1,4 @@
-"""Runtime configuration, sourced from the environment (prefix ``PARADIGM_``)."""
+"""Runtime configuration, sourced from the environment (prefix ``DEEP_SCATTER_``)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_prefix="PARADIGM_", env_file=".env", extra="ignore"
+        env_prefix="DEEP_SCATTER_", env_file=".env", extra="ignore"
     )
 
     # The NASA "Meteorite Landings" dataset, exported in the classic Socrata
@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     ]
 
     # --- Tile cache: Postgres metadata + S3 object storage -----------------
-    # These are read WITHOUT the PARADIGM_ prefix (via validation_alias) because
+    # These are read WITHOUT the DEEP_SCATTER_ prefix (via validation_alias) because
     # Railway/MinIO inject them under their conventional plain names. The cache is
     # optional: when DATABASE_URL is unset the tile route falls back to proxying
     # Stadia directly (see tiles.py), so the app still runs without the infra.
@@ -46,20 +46,17 @@ class Settings(BaseSettings):
     # S3-compatible object storage (Railway-hosted MinIO in prod, the MinIO
     # container in dev). Endpoint is the bucket service's URL; keys authenticate.
     s3_endpoint_url: str | None = Field(default=None, validation_alias="S3_ENDPOINT_URL")
-    s3_bucket: str = Field(default="paradigm-tiles", validation_alias="S3_BUCKET")
+    s3_bucket: str = Field(default="deep-scatter-tiles", validation_alias="S3_BUCKET")
     s3_access_key: str | None = Field(default=None, validation_alias="S3_ACCESS_KEY")
     s3_secret_key: str | None = Field(default=None, validation_alias="S3_SECRET_KEY")
     s3_region: str = Field(default="us-east-1", validation_alias="S3_REGION")
 
-    # Stadia Maps street/POI basemaps. The key moved here from the frontend so it stays
-    # server-side and the service can fetch tiles to populate the cache. Two styles, picked
-    # per view by the frontend (see tileSources.ts):
-    #   - dark ("Alidade Smooth Dark"): the cone fly-in view, served 1x.
-    #   - light ("Alidade Smooth"): the top-down heatmap field view — high-contrast under the
-    #     warm overlay, fetched at @2x (512px HiDPI) for crisp, readable labels.
+    # Stadia Maps street/POI basemap. The key moved here from the frontend so it stays
+    # server-side and the service can fetch tiles to populate the cache. A single "Alidade Smooth
+    # Dark" style (served 1x) backs every view — cone fly-in and top-down field alike
+    # (see tileSources.ts).
     stadia_key: str | None = Field(default=None, validation_alias="STADIA_KEY")
     stadia_tile_url_dark: str = "https://tiles.stadiamaps.com/tiles/alidade_smooth_dark"
-    stadia_tile_url_light: str = "https://tiles.stadiamaps.com/tiles/alidade_smooth"
 
     # Cache-Control returned with cached tiles, so the browser/CDN holds them too.
     tile_cache_control: str = "public, max-age=86400"
