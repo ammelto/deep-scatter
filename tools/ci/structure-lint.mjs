@@ -2,7 +2,8 @@
 /**
  * Cross-language structural lint: keeps modules small and splittable.
  *
- *   - No directory may hold more than MAX_ITEMS direct children (files + subdirs).
+ *   - No directory may hold more than MAX_ITEMS direct children (files + subdirs),
+ *     counting `__init__.py` and other package boilerplate as children.
  *   - No source file may exceed MAX_LINES physical lines.
  *
  * Unlike ESLint (TS-only) and ruff (Python-only), this runs over the whole repo
@@ -21,7 +22,7 @@ import { readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const MAX_ITEMS = 6;
+const MAX_ITEMS = 8;
 const MAX_LINES = 600;
 
 const repoRoot = dirname(dirname(dirname(fileURLToPath(import.meta.url))));

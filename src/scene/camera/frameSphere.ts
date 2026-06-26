@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { FrameSphere } from "../state/atoms";
+import type { FrameSphere } from "../../state/atoms";
 
 /** Minimum bounding sphere over a set of globe-local points (for camera framing). */
 export function frameSphereFromPoints(points: THREE.Vector3[]): FrameSphere {

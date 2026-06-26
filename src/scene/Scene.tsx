@@ -1,8 +1,8 @@
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Stars } from "@react-three/drei";
-import { Globe } from "./Globe";
-import { ViewerBridge } from "./ViewerBridge";
-import { SystemsRunner } from "./SystemsRunner";
+import { Globe } from "./basemap/Globe";
+import { ViewerBridge } from "./runtime/ViewerBridge";
+import { SystemsRunner } from "./runtime/SystemsRunner";
 
 /**
  * The root R3F scene. This is the canvas we own end-to-end: lights, background,

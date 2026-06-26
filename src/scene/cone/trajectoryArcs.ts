@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { flightDir, GLOBE_RADIUS, type Frame } from "./enuFrame";
+import { flightDir, GLOBE_RADIUS, type Frame } from "../camera/enuFrame";
 import { WEDGE_THETA_MAX_DEG, WEDGE_THETA_MIN_DEG } from "./trajectoryWedge";
 
 /**

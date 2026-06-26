@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
-import { bootstrapSystems, runSystems } from "../ecs/systems";
+import { bootstrapSystems, runSystems } from "../../ecs/systems";
 
 /**
  * The single heartbeat of the simulation. Lives inside the Canvas so it has

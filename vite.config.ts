@@ -68,10 +68,10 @@ export default defineConfig(() => {
       watch: { usePolling: true, interval: 100 },
       // Proxy the landings API to the Python service so the browser talks to the
       // frontend origin (no CORS, no hardcoded port). Override the target with
-      // the PARADIGM_SERVICE env var.
+      // the DEEP_SCATTER_SERVICE env var.
       proxy: {
         "/api": {
-          target: process.env.PARADIGM_SERVICE ?? "http://localhost:8000",
+          target: process.env.DEEP_SCATTER_SERVICE ?? "http://localhost:8000",
           changeOrigin: true,
         },
       },

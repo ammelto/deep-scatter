@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { useThree } from "@react-three/fiber";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { world } from "../ecs/core";
-import { viewer } from "../ecs/components";
-import { spawnViewer } from "../ecs/entities";
+import { world } from "../../ecs/core";
+import { viewer } from "../../ecs/components";
+import { spawnViewer } from "../../ecs/entities";
 
 /**
  * Bridges R3F's camera and default controls into the ECS as the singleton

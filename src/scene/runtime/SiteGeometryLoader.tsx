@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useSetAtom, useAtomValue } from "jotai";
-import { fetchSiteGeometry } from "../api/siteGeometry";
-import { flySceneAtom, siteGeometryAtom } from "../state/atoms";
+import { fetchSiteGeometry } from "../../api/siteGeometry";
+import { flySceneAtom, siteGeometryAtom } from "../../state/atoms";
 
 /**
  * Owns the on-demand fetch of the active scene's site geometry (`/api/site-geometry`),

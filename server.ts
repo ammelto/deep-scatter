@@ -119,4 +119,4 @@ const server = Bun.serve({
   },
 });
 
-console.log(`paradigm listening on ${server.url.href}`);
+console.log(`deep-scatter listening on ${server.url.href}`);

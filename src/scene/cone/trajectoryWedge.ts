@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { CONE_THETA_MAX_DEG, CONE_THETA_MIN_DEG } from "./coneModel";
-import { flightDir, type Frame } from "./enuFrame";
+import { flightDir, type Frame } from "../camera/enuFrame";
 
 /**
  * The 3D trajectory wedge: the bundle of entry rays the meteor could have arrived

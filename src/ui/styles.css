@@ -171,6 +171,19 @@ body,
   background: rgba(255, 159, 69, 0.2);
 }
 
+.panel__site--selected {
+  background: rgba(255, 159, 69, 0.12);
+  box-shadow: inset 3px 0 0 #ff9f45;
+}
+
+.panel__site--selected:hover {
+  background: rgba(255, 159, 69, 0.2);
+}
+
+.panel__site--selected:focus-visible {
+  background: rgba(255, 159, 69, 0.24);
+}
+
 .sites__td {
   padding: 6px 8px;
   border-bottom: 1px solid rgba(120, 150, 220, 0.08);

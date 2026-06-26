@@ -3,8 +3,8 @@ import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useAtomValue } from "jotai";
-import type { Landing, StrewnfieldStone } from "../api/landings";
-import { landingsAtom } from "../state/atoms";
+import type { Landing, StrewnfieldStone } from "../../api/landings";
+import { landingsAtom } from "../../state/atoms";
 
 // Strewn fields are kilometers across, so this layer is meaningless from orbit
 // and would just be a speck. Reveal it only once the camera drops near a site.

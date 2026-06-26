@@ -2,7 +2,7 @@ import { useMemo, useEffect, useState } from "react";
 import * as THREE from "three";
 import { Billboard, Text, Html } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
-import { azimuthDir, flightDir, type Frame } from "./enuFrame";
+import { azimuthDir, flightDir, type Frame } from "../camera/enuFrame";
 import { WEDGE_THETA_MAX_DEG, WEDGE_THETA_MIN_DEG } from "./trajectoryWedge";
 
 const LABEL_COLOR = "#ffd400"; // the azimuth / half-width / elevation measurements
