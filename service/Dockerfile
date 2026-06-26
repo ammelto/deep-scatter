@@ -16,9 +16,9 @@ ENV PORT=8000
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
   CMD python -c "import urllib.request,os,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:'+os.environ.get('PORT','8000')+'/healthz').status==200 else 1)"
-# Bind IPv6 (::) by default — Railway's private network is IPv6-only, so a backend
-# that only listens on 0.0.0.0 is unreachable service-to-service. Override with
-# UVICORN_HOST locally: Docker Desktop disables IPv6 in containers, so a `::`-only
-# socket is unreachable (even the healthcheck below can't see it) — compose sets
-# UVICORN_HOST=0.0.0.0 there. See docker-compose.yml.
-CMD ["sh", "-c", "uv run uvicorn app.main:app --host ${UVICORN_HOST:-::} --port ${PORT}"]
+# Bind IPv4 (0.0.0.0) by default — Railway's deploy healthcheck connects over IPv4,
+# so a backend that only listens on `::` fails every healthcheck attempt and the
+# deploy never goes live (which then surfaces as the frontend's `/api` proxy 502ing
+# with "upstream service unreachable"). Override with UVICORN_HOST when you need a
+# different bind. See docker-compose.yml.
+CMD ["sh", "-c", "uv run uvicorn app.main:app --host ${UVICORN_HOST:-0.0.0.0} --port ${PORT}"]
