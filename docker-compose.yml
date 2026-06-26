@@ -30,10 +30,6 @@ services:
       - "8000:8000"
     environment:
       PORT: "8000"
-      # Docker Desktop disables IPv6 in containers, so the prod-default `::` bind
-      # is unreachable locally (healthcheck + frontend proxy both fail). Bind IPv4
-      # here; Railway leaves this unset and keeps the IPv6-only `::` default.
-      UVICORN_HOST: "0.0.0.0"
       # Tile cache: Postgres metadata + MinIO/S3 objects. Mirrors the prod env vars
       # the service reads (see config.py). Creds match the postgres/minio services.
       DATABASE_URL: postgresql://deepscatter:deepscatter@postgres:5432/deepscatter
