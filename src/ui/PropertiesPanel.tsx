@@ -13,7 +13,7 @@ import {
   CONE_THETA_MAX_DEG,
   CONE_THETA_MIN_DEG,
   coneRimRadiusKm,
-} from "../scene/coneModel";
+} from "../scene/cone/coneModel";
 
 /** The two camera views the panel toggles between (exit isn't a view). */
 const VIEWS: { phase: Exclude<FlyPhase, "exit">; label: string }[] = [
@@ -95,8 +95,7 @@ export function PropertiesPanel() {
 
       {bundle?.recoverable === false && (
         <p className="props__warning" data-testid="recoverability-warning">
-          Too little mass to recover — the total fallen mass is below the threshold worth hunting,
-          so no strewn field is predicted here.
+          Too little mass to recover.
         </p>
       )}
       {bundle?.cone ? (

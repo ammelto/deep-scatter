@@ -9,9 +9,15 @@ import {
   type Row,
   type SortingState,
 } from "@tanstack/react-table";
-import { flySceneAtom, landingsAtom, metbullSitesAtom, siteFiltersAtom } from "../state/atoms";
+import {
+  flySceneAtom,
+  landingsAtom,
+  metbullSitesAtom,
+  siteFiltersAtom,
+  type FlyScene,
+} from "../state/atoms";
 import { fmtMass, mergeSites, siteMatches, type Site, type SiteFilters } from "../state/sites";
-import { flyToSite } from "../scene/flyTo";
+import { flyToSite } from "../scene/camera/flyTo";
 
 // Filtering narrows the full dataset and the table sorts the whole match set, but
 // only the top slice is put in the DOM — rendering every row would choke it. The
@@ -23,8 +29,8 @@ const columnHelper = createColumnHelper<Site>();
 // Columns are defined once at module scope so their identity is stable across
 // renders (cell renderers read only `row.original` + module helpers, never closure
 // state). The narrow four-column set (name/year/class/mass) fits the drawer without
-// a horizontal scroll; fall / recoverability / strewn field / source are expressed
-// as filter chips instead of columns. Nullish year/mass sort to the end.
+// a horizontal scroll; fall / recoverability / strewn field are expressed as filter
+// chips instead of columns. Nullish year/mass sort to the end.
 const columns = [
   columnHelper.accessor("name", { header: "Name", cell: (info) => info.getValue() }),
   columnHelper.accessor((row) => row.year ?? undefined, {
@@ -51,8 +57,8 @@ const columns = [
  * The left drawer: a full-height sort-and-find table over every meteorite site —
  * the NASA landings and the Meteoritical Bulletin observed falls merged into one
  * list (deduped by name; see `mergeSites`). Search narrows by name; the filter
- * chips subset by source, recoverability, a mapped strewn field, observed-fall, and
- * which data each record carries; column headers sort. Picking a row flies the
+ * chips subset by recoverability, a mapped strewn field, and observed-fall; column
+ * headers sort. Picking a row flies the
  * camera in — the same path a disc click on the globe takes, using each site's
  * `tileId` so dual-source falls fly into their richer metbull cone. The filter
  * state lives in `siteFiltersAtom`, which the globe marker layers also read, so the
@@ -61,15 +67,15 @@ const columns = [
 export function SiteTable() {
   const landings = useAtomValue(landingsAtom);
   const metbullSites = useAtomValue(metbullSitesAtom);
+  const flyScene = useAtomValue(flySceneAtom);
   const setFlyScene = useSetAtom(flySceneAtom);
   const [filters, setFilters] = useAtom(siteFiltersAtom);
+  const activeSiteName = activeTableSiteName(flyScene);
   const [sorting, setSorting] = useState<SortingState>([{ id: "name", desc: false }]);
 
   // Every site, NASA + metbull, merged once and deduped by name.
   const sites = useMemo(() => mergeSites(landings, metbullSites), [landings, metbullSites]);
 
-  const nasaCount = useMemo(() => sites.filter((site) => site.sources.nasa).length, [sites]);
-  const metbullCount = useMemo(() => sites.filter((site) => site.sources.metbull).length, [sites]);
   const strewnfieldCount = useMemo(
     () => sites.filter((site) => site.has_strewnfield).length,
     [sites],
@@ -98,14 +104,11 @@ export function SiteTable() {
   const setFlag = (key: keyof SiteFilters, value: boolean) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
   };
-  const setSource = (key: keyof SiteFilters["sources"], value: boolean) => {
-    setFilters((prev) => ({ ...prev, sources: { ...prev.sources, [key]: value } }));
-  };
 
   return (
     <div className="panel">
       <header className="panel__head">
-        <h1 className="panel__title">Paradigm</h1>
+        <h1 className="panel__title">Deep Scatter</h1>
         <p className="panel__subtitle">Find a meteorite site · sort, filter, fly in</p>
       </header>
 
@@ -121,22 +124,6 @@ export function SiteTable() {
       />
 
       <div className="sites__filters">
-        <FilterChip
-          label="NASA"
-          checked={filters.sources.nasa}
-          onChange={(value) => {
-            setSource("nasa", value);
-          }}
-          badge={<CountBadge className="panel__count--landings" count={nasaCount} />}
-        />
-        <FilterChip
-          label="Met Bull"
-          checked={filters.sources.metbull}
-          onChange={(value) => {
-            setSource("metbull", value);
-          }}
-          badge={<CountBadge className="panel__count--metbull" count={metbullCount} />}
-        />
         <FilterChip
           label="Has strewnfield"
           checked={filters.hasStrewnfield}
@@ -157,27 +144,6 @@ export function SiteTable() {
           checked={filters.observedFall}
           onChange={(value) => {
             setFlag("observedFall", value);
-          }}
-        />
-        <FilterChip
-          label="Has mass"
-          checked={filters.hasMass}
-          onChange={(value) => {
-            setFlag("hasMass", value);
-          }}
-        />
-        <FilterChip
-          label="Has year"
-          checked={filters.hasYear}
-          onChange={(value) => {
-            setFlag("hasYear", value);
-          }}
-        />
-        <FilterChip
-          label="Has class"
-          checked={filters.hasClass}
-          onChange={(value) => {
-            setFlag("hasClass", value);
           }}
         />
       </div>
@@ -207,6 +173,7 @@ export function SiteTable() {
               <SiteRow
                 key={row.id}
                 row={row}
+                selected={activeSiteName !== null && row.original.name === activeSiteName}
                 onPick={() => {
                   const site = row.original;
                   flyToSite({ lat: site.lat, lng: site.lng }, setFlyScene, site.tileId, site.name);
@@ -237,11 +204,26 @@ export function SiteTable() {
 
 const SORT_GLYPH: Record<string, string> = { asc: "▲", desc: "▼", none: "" };
 
+/** Site name to highlight in the table while a fly scene is active. */
+function activeTableSiteName(scene: FlyScene | null): string | null {
+  if (!scene) return null;
+  return scene.next?.siteName ?? scene.siteName ?? null;
+}
+
 /** One clickable site row; flies the camera in on click (or Enter/Space). */
-function SiteRow({ row, onPick }: { row: Row<Site>; onPick: () => void }) {
+function SiteRow({
+  row,
+  selected,
+  onPick,
+}: {
+  row: Row<Site>;
+  selected: boolean;
+  onPick: () => void;
+}) {
   return (
     <tr
-      className="panel__site"
+      className={`panel__site${selected ? " panel__site--selected" : ""}`}
+      aria-selected={selected}
       role="button"
       tabIndex={0}
       onClick={onPick}
@@ -261,7 +243,7 @@ function SiteRow({ row, onPick }: { row: Row<Site>; onPick: () => void }) {
   );
 }
 
-/** A labelled checkbox used for the source + data-availability filter chips. */
+/** A labelled checkbox used for the attribute filter chips. */
 function FilterChip({
   label,
   checked,

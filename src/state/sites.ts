@@ -21,13 +21,10 @@ const DEFAULT_MASS_G = 1000;
 /** Which dataset(s) a site came from. A fall can be in both. */
 export type SiteSources = { nasa: boolean; metbull: boolean };
 
-const NASA_ONLY: SiteSources = { nasa: true, metbull: false };
-const METBULL_ONLY: SiteSources = { nasa: false, metbull: true };
-
 /**
  * One merged meteorite fall as the UI shows it. Carries the union of the NASA and
- * metbull fields plus `sources` (for the source filter) and `tileId` — the id used
- * to tag terrain tiles and fetch the cone wedge when the site is flown into.
+ * metbull fields plus `sources` (provenance) and `tileId` — the id used to tag
+ * terrain tiles and fetch the cone wedge when the site is flown into.
  */
 export type Site = {
   key: string;
@@ -47,23 +44,14 @@ export type Site = {
 /** The active search + filter state, shared (via `siteFiltersAtom`) by table and globe. */
 export type SiteFilters = {
   query: string;
-  // Source chips. None selected means "all sources" (no source narrowing).
-  sources: SiteSources;
   recoverable: boolean;
-  hasMass: boolean;
-  hasYear: boolean;
-  hasClass: boolean;
   observedFall: boolean;
   hasStrewnfield: boolean;
 };
 
 export const NO_SITE_FILTERS: SiteFilters = {
   query: "",
-  sources: { nasa: false, metbull: false },
   recoverable: false,
-  hasMass: false,
-  hasYear: false,
-  hasClass: false,
   observedFall: false,
   hasStrewnfield: false,
 };
@@ -89,27 +77,15 @@ type FilterFields = {
   recclass: string | null;
   observedFall: boolean;
   hasStrewnfield: boolean;
-  sources: SiteSources;
 };
 
 /**
- * The one filter predicate. Source chips are an OR over the selected datasets (none
- * selected = all); every other chip is an AND that requires the named datum, and
+ * The one filter predicate. Every chip is an AND that requires the named datum, and
  * the search query matches the name. Sharing this keeps the table and the globe
  * layers showing the identical subset.
  */
 function matchesFilters(fields: FilterFields, filters: SiteFilters): boolean {
-  const sel = filters.sources;
-  if (
-    (sel.nasa || sel.metbull) &&
-    !((sel.nasa && fields.sources.nasa) || (sel.metbull && fields.sources.metbull))
-  ) {
-    return false;
-  }
   if (filters.recoverable && !isRecoverable(fields.mass)) return false;
-  if (filters.hasMass && fields.mass == null) return false;
-  if (filters.hasYear && fields.year == null) return false;
-  if (filters.hasClass && fields.recclass == null) return false;
   if (filters.observedFall && !fields.observedFall) return false;
   if (filters.hasStrewnfield && !fields.hasStrewnfield) return false;
   const needle = filters.query.trim().toLowerCase();
@@ -126,7 +102,6 @@ export function landingMatches(landing: Landing, filters: SiteFilters): boolean 
       recclass: landing.recclass,
       observedFall: landing.fall === "Fell",
       hasStrewnfield: landing.has_strewnfield,
-      sources: NASA_ONLY,
     },
     filters,
   );
@@ -143,7 +118,6 @@ export function metbullMatches(site: MetbullSite, filters: SiteFilters): boolean
       recclass: null,
       observedFall: true,
       hasStrewnfield: false,
-      sources: METBULL_ONLY,
     },
     filters,
   );
@@ -159,7 +133,6 @@ export function siteMatches(site: Site, filters: SiteFilters): boolean {
       recclass: site.recclass,
       observedFall: site.fall === "Fell",
       hasStrewnfield: site.has_strewnfield,
-      sources: site.sources,
     },
     filters,
   );
