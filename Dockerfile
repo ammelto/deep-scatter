@@ -35,7 +35,7 @@ COPY server.ts ./
 COPY src/server ./src/server
 EXPOSE 3000
 # Document the debug entrypoint so it is never accidentally firewalled off.
-LABEL org.paradigm.debug-route="/debug_ingest"
+LABEL org.deep-scatter.debug-route="/debug_ingest"
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
   CMD bun -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["bun", "server.ts"]

@@ -1,6 +1,6 @@
 # Deploying to Railway
 
-Paradigm deploys as **two app services from this one repo**, one process each,
+Deep Scatter deploys as **two app services from this one repo**, one process each,
 plus **two managed data services** (Postgres + MinIO) backing the tile cache:
 
 | Service    | Root Dir   | Dockerfile           | Exposure | Listens on         |
@@ -38,7 +38,7 @@ repo) plus the two data services.
 - **MinIO:** Railway → **New → Template → MinIO** (S3-compatible). Keep it private.
   Set `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD`, note its private host
   (`${{MinIO.RAILWAY_PRIVATE_DOMAIN}}:9000`), and create a bucket (e.g.
-  `paradigm-tiles`) via its console — or let `service` create it on boot
+  `deep-scatter-tiles`) via its console — or let `service` create it on boot
   (`ensure_bucket` runs at startup).
 
 ### 2. `service` (backend)
@@ -53,7 +53,7 @@ repo) plus the two data services.
   - `S3_ENDPOINT_URL=http://${{MinIO.RAILWAY_PRIVATE_DOMAIN}}:9000`,
     `S3_ACCESS_KEY=${{MinIO.MINIO_ROOT_USER}}`,
     `S3_SECRET_KEY=${{MinIO.MINIO_ROOT_PASSWORD}}`,
-    `S3_BUCKET=paradigm-tiles`, `S3_REGION=us-east-1` — the tile object store.
+    `S3_BUCKET=deep-scatter-tiles`, `S3_REGION=us-east-1` — the tile object store.
   - `STADIA_KEY=<your Stadia Maps API key>` — used server-side to fetch terrain
     tiles before caching them. Read at runtime, never shipped to the browser.
     Locally it lives in `.env` (see `.env.example`).

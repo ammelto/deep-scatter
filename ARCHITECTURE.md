@@ -1,12 +1,12 @@
 # Architecture
 
-This document records the key architectural decisions behind Paradigm — most
+This document records the key architectural decisions behind Deep Scatter — most
 notably the entity-component-system (ECS) at its core — and the reasoning behind
 them, so the trade-offs are explicit rather than rediscovered later.
 
 ## The ECS
 
-Paradigm uses a **traditional, data-oriented ECS**:
+Deep Scatter uses a **traditional, data-oriented ECS**:
 
 - **An entity is just an id** (`type Entity = number`). It has no shape of its
   own — see `src/ecs/core/entity.ts`.
@@ -89,7 +89,7 @@ We chose to **hand-roll the ECS** rather than adopt a library. The rationale:
 **This does not scale.** Our stores are `Map`-backed (array-of-structures) with
 linear-ish query intersection — fine for a scene of a few entities, but it
 forgoes the cache-friendly SoA layout, archetype indexing, and query caching
-that make real ECS engines fast. If Paradigm grows to thousands of entities or
+that make real ECS engines fast. If Deep Scatter grows to thousands of entities or
 becomes performance-sensitive, **the right move is to pull in a library** —
 most likely **Koota**, given the existing pmndrs stack, or **bitECS** if the
 workload becomes numeric and throughput-bound. The current module boundaries

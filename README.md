@@ -1,4 +1,4 @@
-# Paradigm
+# Deep Scatter
 
 A 3D Earth visualizer built on a React Three Fiber scene, with a
 [miniplex](https://github.com/hmans/miniplex) entity-component-system driving the
