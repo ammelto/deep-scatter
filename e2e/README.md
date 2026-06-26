@@ -1,6 +1,6 @@
-# `e2e/` — Paradigm testing suite
+# `e2e/` — Deep Scatter testing suite
 
-The bones of paradigm's testing strategy, modeled on the journey-oriented oracle
+The bones of Deep Scatter's testing strategy, modeled on the journey-oriented oracle
 suite (`the-drug-app/oracle`) and adapted to a browser web app. Tests are organized
 around **user journeys** — what a person does and what the app should do back — not
 around implementation directories.

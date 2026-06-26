@@ -61,31 +61,14 @@ export class GlobePage {
     return panelExclusionRect(panelBox, canvasBox, scaleX, scaleY);
   }
 
-  /** The NASA landings count badge — present once landings have loaded (on the
-   * "NASA" source chip). */
-  get landingsCount(): Locator {
-    return this.page.locator(".panel__count--landings");
+  /** The merged site total in the table footer — present once sites have loaded. */
+  get siteTotalCount(): Locator {
+    return this.page.locator(".panel__list-meta .panel__count");
   }
 
   /** The "Has strewnfield" filter checkbox. */
   get strewnfieldFilter(): Locator {
     return this.page.getByRole("checkbox", { name: "Has strewnfield" });
-  }
-
-  /** The "NASA" source filter chip — narrows the table + globe to NASA landings. */
-  get nasaFilter(): Locator {
-    return this.page.getByRole("checkbox", { name: "NASA" });
-  }
-
-  /** The "Met Bull" source filter chip — narrows the table + globe to metbull falls. */
-  get metbullFilter(): Locator {
-    return this.page.getByRole("checkbox", { name: "Met Bull" });
-  }
-
-  /** The metbull count badge — present once the metbull sites have loaded (on the
-   * "Met Bull" source chip, independent of the filter state). */
-  get metbullCount(): Locator {
-    return this.page.locator(".panel__count--metbull");
   }
 
   /** The impact-site search box at the top of the panel. */
@@ -199,8 +182,9 @@ export class GlobePage {
    * Wait for a satellite-tile round-trip (browser → Bun proxy → FastAPI → Stadia → back)
    * to succeed — the end-to-end signal that the street/POI basemap actually reached the
    * view. Optionally require a minimum web-mercator zoom `z` (the path is
-   * `/api/tiles/{style}/{z}/{x}/{y}.png`), so a caller can insist on *street-level* tiles
-   * rather than the coarse globe ones. Needs `STADIA_KEY` on the service.
+   * `/api/tiles/{style}/{z}/{x}/{y}.png`), so a caller can insist on tiles deep enough for
+   * the current camera altitude rather than the coarse globe ones. Needs `STADIA_KEY` on
+   * the service.
    */
   async waitForTile(minZoom = 0): Promise<void> {
     const response = await this.page.waitForResponse(

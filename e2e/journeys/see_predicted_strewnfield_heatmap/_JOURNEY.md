@@ -6,7 +6,7 @@
 
 ## User story & persona
 
-As a **meteorite hunter** exploring Paradigm, when I click an impact site I want to see a
+As a **meteorite hunter** exploring Deep Scatter, when I click an impact site I want to see a
 heatmap of where fragments are most likely to have fallen — the probability over ground
 areas that the trained field-predictor produces — so I know where to search. For a site
 with too little recovered mass to be worth hunting, I instead see a clear warning rather
@@ -27,9 +27,10 @@ than a misleading heatmap.
 
 ## Test entry points
 
-| Spec                                           | Proves                                                                                                                                                                                                                                                                                                                              |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `click_site_shows_strewnfield_heatmap.spec.ts` | Picking a recoverable site (across several examples) drives the full chain — pick → scene → `/api/site-geometry` → FastAPI → inference Space → back → UI — and returns a valid, peaked fall-probability heatmap; the properties panel names the site, the recovery warning stays hidden, and the canvas re-renders around the site. |
+| Spec                                                   | Proves                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `click_site_shows_strewnfield_heatmap.spec.ts`         | Picking a recoverable site (across several examples) drives the full chain — pick → scene → `/api/site-geometry` → FastAPI → inference Space → back → UI — and returns a valid, peaked fall-probability heatmap; the properties panel names the site, the recovery warning stays hidden, and the canvas re-renders around the site. |
+| `loading_overlay_animates_while_predicting.spec.ts`    | The overlay doubles as its own loading indicator: while the field hasn't settled (with the basemap-patch tiles held back so it can't), the predicting overlay's procedural "heat blob" shader keeps animating in the field view — the live canvas keeps changing once the camera has settled — instead of freezing partway through the load. |
 
 ## Fixtures & goldens owned by this journey
 

@@ -6,7 +6,7 @@
 
 ## User story & persona
 
-As a **meteorite hunter** exploring Paradigm, most NASA landings are single recovered
+As a **meteorite hunter** exploring Deep Scatter, most NASA landings are single recovered
 stones, but a handful are documented _strewn fields_ — falls that scattered fragments
 over a mapped area, joined onto the NASA data from the Meteoritical Bulletin scrape
 snapshot. I can flip the "Has strewnfield" filter to drop everything but those mapped

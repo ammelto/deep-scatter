@@ -103,9 +103,9 @@ const SPACE_MAX_CHANNEL_SUM = 60;
 
 /**
  * Fraction of sampled pixels that are dark "space" background. This is a
- * viewpoint-independent gauge of how zoomed-out the camera is: high when the whole globe
- * sits in a field of space (the globe view), ≈0 at a deep surface view that fills the
- * frame. The switch-sites journey uses it to tell a reset *through the globe* (a
+ * viewpoint-independent gauge of how zoomed-out the camera is: highest when the whole
+ * globe sits in a field of space, lower at the oblique entry-cone view (which still
+ * shows sky around the framed cone). The switch-sites journey uses it to tell a reset *through the globe* (a
  * background spike between two deep views) apart from a straight cut from one site to the
  * next (no spike).
  */

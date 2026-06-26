@@ -6,7 +6,7 @@
 
 ## User story & persona
 
-As a **visitor** opening Paradigm, I land on a full-screen 3D globe with a control
+As a **visitor** opening Deep Scatter, I land on a full-screen 3D globe with a control
 panel, and the app loads NASA meteorite-landing data and offers to plot it on the
 globe — so I can explore where meteorites have fallen.
 

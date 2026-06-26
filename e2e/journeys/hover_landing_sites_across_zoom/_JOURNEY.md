@@ -5,7 +5,7 @@
 
 ## User story & persona
 
-As a **visitor** exploring Paradigm, I move the cursor over meteorite-landing
+As a **visitor** exploring Deep Scatter, I move the cursor over meteorite-landing
 discs to read which site I'm pointing at, and I click a site to fly in close — at
 every zoom level from orbit down to the surface. The site indicator should mark
 the spot under my cursor: pointing somewhere should only ever select a landing I

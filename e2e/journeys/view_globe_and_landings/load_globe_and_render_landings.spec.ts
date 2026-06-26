@@ -19,7 +19,7 @@ test.describe("View the globe and meteorite landings", () => {
     await globe.goto();
 
     // UI overlay mounted.
-    await expect(globe.title).toHaveText("Paradigm");
+    await expect(globe.title).toHaveText("Deep Scatter");
 
     // R3F scene mounted.
     await expect(globe.canvas).toBeVisible();
@@ -28,8 +28,8 @@ test.describe("View the globe and meteorite landings", () => {
     const count = await landingsCountPromise;
     expect(count).toBeGreaterThan(0);
 
-    // The count surfaces in the UI next to the Landings toggle.
-    await expect(globe.landingsCount).toBeVisible({ timeout: scaleTimeout(15_000) });
+    // The merged site total surfaces in the table footer.
+    await expect(globe.siteTotalCount).toBeVisible({ timeout: scaleTimeout(15_000) });
   });
 
   test("the landings API returns objects in the expected shape", async ({ request }) => {

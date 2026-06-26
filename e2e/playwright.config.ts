@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Playwright config for paradigm's end-to-end journeys.
+ * Playwright config for Deep Scatter's end-to-end journeys.
  *
  * Live target — the "live-parity" idea, adapted from oracle to a web app: we do
  * NOT test a mocked or dev-only build. We drive the **local docker prod stack**,

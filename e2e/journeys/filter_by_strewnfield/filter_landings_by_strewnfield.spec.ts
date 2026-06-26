@@ -23,7 +23,7 @@ test.describe("Filter landings by strewn field", () => {
 
     // The strewnfield subset is a small fraction of all landings — proof the
     // join surfaced data without swallowing the whole dataset.
-    const total = badgeCount(await interaction.globe.landingsCount.textContent());
+    const total = badgeCount(await interaction.globe.siteTotalCount.textContent());
     await expect(interaction.globe.strewnfieldCount).toBeVisible({
       timeout: scaleTimeout(15_000),
     });

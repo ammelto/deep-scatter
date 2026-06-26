@@ -2,15 +2,16 @@
 
 > The `_JOURNEY.md` is the human-readable contract for this module. Every journey
 > folder owns one. Keep specs named from the user's perspective
-> (`reselecting_a_site_resets_through_the_globe.spec.ts`), not the test phase.
+> (`reselecting_a_nearby_site_skips_the_globe_reset.spec.ts`), not the test phase.
 
 ## User story & persona
 
-As a **meteorite hunter** exploring Paradigm, when I'm flown into one impact site and then
-click a different site, I expect the camera to zoom back out to the globe — resetting the
-fly-in — and then zoom into the newly selected site. I don't want it to cut straight across
-between two surface views: the pull-back to the globe re-orients me before the next dive in,
-so switching sites feels like a deliberate new approach rather than a disorienting jump.
+As a **meteorite hunter** exploring Deep Scatter, when I'm flown into one impact site and then
+click a different site, I expect the camera to re-orient before diving into the new site. If the
+new site is **nearby**, the camera should only pull back as far as the separation warrants — not
+all the way out to the whole globe. If it's **far away**, I still want the full globe reset so I can
+re-orient before the next dive. I don't want a disorienting straight cut between two surface views
+either way.
 
 ## Journey flow
 
@@ -20,24 +21,25 @@ so switching sites feels like a deliberate new approach rather than a disorienti
    site's surface (the entry-cone view) and settles there.
 3. While still flown in, the hunter picks a **different** site (its row in the search list,
    the same path as clicking its disc).
-4. The scene runs its exit pull-back first: the camera rises all the way back out to the
-   whole globe (the fly-in is reset), and only then re-enters — diving into the newly picked
-   site's scene.
-5. The properties panel now names the new site, and the camera is settled in a deep view of
-   it.
+4. **Nearby reselect** (e.g. Park Forest → Hamlet, ~90 km): the camera glides straight
+   into the new site's cone view — no exit pull-back at all.
+5. **Far reselect** (e.g. any visible site → Sikhote-Alin): the scene still runs its full exit
+   pull-back to the globe first, then re-enters at the newly picked site.
+6. The properties panel names the new site, and the camera is settled in a deep view of it.
 
 ## Test entry points
 
 | Spec                                                  | Proves                                                                                                                                                                                                                                                                                                                                                          |
 | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `reselecting_a_site_resets_through_the_globe.spec.ts` | Flying into one site then picking another mid-scene drives the camera **out to the globe and back in**, not straight across: a dark-space (background) spike appears between the two deep surface views (the camera passes through the whole-globe view), then the camera re-enters a deep view of the new site and the properties panel names the picked site. |
+| `reselecting_a_site_resets_through_the_globe.spec.ts` | **Far** reselect while flown in still drives the camera out to the globe and back in (background spike between cone views, new site in the panel). **Nearby** reselect (Park Forest → Hamlet) skips the full globe reset while still changing the view and naming the new site. |
 
 ## Fixtures & goldens owned by this journey
 
 - None. The camera is a WebGL surface Playwright can't select through, so the reset is read
   from canvas pixels: `utils/screenshotPixels.backgroundFraction` measures the fraction of
   near-black "space" pixels (the scene clears to `#05060f`), a viewpoint-independent gauge
-  of how zoomed-out the camera is — high at the globe, ≈0 at a deep surface view. The driver
+  of how zoomed-out the camera is — highest at the globe, lower at the oblique entry-cone
+  view (which still shows sky around the framed cone). The driver
   (`drivers/landingInteractionPage.reselectSiteTrackingZoomOut`) polls the live canvas
   through the switch and reports the peak background fraction it sees.
 
@@ -51,6 +53,7 @@ so switching sites feels like a deliberate new approach rather than a disorienti
 ## Related invariants (not user scenarios)
 
 - None. This is inherently a rendered-camera property with no in-process equivalent; the
-  state machine that drives it (`flyScene.next` → exit → re-enter) lives in
-  `src/scene/flyTo.ts` and `src/ecs/systems/cameraFlySystem.ts` and only manifests as the
-  user-visible camera motion this journey asserts.
+  state machine that drives it (`flyScene.next` → proportional exit → re-enter) lives in
+  `src/scene/camera/flyTo.ts`, `src/scene/camera/siteTransition.ts`, and
+  `src/ecs/systems/cameraFlySystem.ts` and only manifests as the user-visible camera motion
+  this journey asserts.

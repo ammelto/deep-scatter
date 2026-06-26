@@ -8,10 +8,10 @@ import type { DecodedImage } from "./screenshotPixels";
  * tools like axe. So to check that the heatmap overlay doesn't crush the basemap's
  * legibility in the field (heatmap) view, we apply the WCAG contrast *standard* directly
  * to the canvas: linearise sRGB, compute relative luminance, and take the contrast ratio
- * between the scene's dark and light extremes. The field view rides the *light* high-contrast
- * basemap (light base, dark streets/labels, a translucent warm overlay), so a readable map
- * keeps a healthy ratio; an overlay cranked too opaque flattens the scene toward a single
- * colour and the ratio collapses toward 1:1.
+ * between the scene's dark and light extremes. The field view rides the dark Stadia basemap
+ * with a translucent warm overlay, so a readable map keeps a healthy ratio; an overlay
+ * cranked too opaque flattens the scene toward a single colour and the ratio collapses
+ * toward 1:1.
  */
 
 /** Linearise one 0–255 sRGB channel to the 0–1 light-linear value WCAG luminance uses. */
@@ -35,7 +35,7 @@ export function contrastRatio(l1: number, l2: number): number {
 export type MapLegibility = {
   /** WCAG contrast ratio between the region's near-darkest (p5) and near-lightest (p95). */
   contrastRatio: number;
-  /** Fraction of sampled pixels that stay light — the light basemap showing through the overlay. */
+  /** Fraction of sampled pixels above the light threshold (legacy; light-basemap journeys). */
   lightFraction: number;
   /** How many pixels were sampled (sanity: a non-trivial region was measured). */
   sampled: number;

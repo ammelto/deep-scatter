@@ -7,18 +7,16 @@ import { scaleTimeout } from "../../utils/timeouts";
 // so the field view has a real heatmap to look over.
 const SITE = "Allende";
 
-// The field view comes in to ~street level; require a tile at least this deep so we know
-// the street/POI basemap — not just coarse globe tiles — reached the view.
-const STREET_TILE_ZOOM = 12;
+// Must match `FIELD_TILE_ZOOM` in src/scene/camera/fieldFraming.ts — the legibility floor: the
+// minimum slippy zoom the top-down field view reaches (its actual settle zoom is computed from
+// the framed field and is usually deeper). `waitForTile` is a `>=` check, so this is a floor.
+const FIELD_TILE_ZOOM = 8;
 
-// The field view uses the light, high-contrast basemap (dark streets/labels on a light base).
-// The direct, monotone test of "is the overlay translucent enough to read the map" is how
-// much of the basemap still reads as *light* — i.e. the warm overlay hasn't painted/saturated
-// it over: an overlay cranked toward opaque would darken/saturate the scene and collapse this.
-// Conservative floor; tighten against a real-stack capture once measured.
-const MIN_LIGHT_FRACTION = 0.5;
-// And the scene must still carry real luminance variation (streets + faint heatmap), not a
-// single flat wash — a blank/uniform crop tends toward a 1:1 ratio (measured ~1.9).
+// The field view uses the dark Stadia basemap under the warm overlay. The direct test of
+// "is the overlay translucent enough to read the map" is the WCAG contrast ratio between
+// the scene's dark and light extremes: a readable map keeps real variation (streets/labels
+// + faint heatmap), while an overlay cranked toward opaque collapses toward a flat wash.
+// Conservative floor; tune against a real-stack capture once measured.
 const MIN_CONTRAST_RATIO = 1.4;
 
 /**
@@ -44,24 +42,22 @@ test.describe("Read the map under the heatmap", () => {
     await interaction.openSceneWithTiles();
 
     // Fly into the site (cone step + heatmap ready), then advance to the top-down field
-    // view, which zooms to street level and streams in the dark street/POI basemap.
+    // view, which frames the full predicted field and streams in the dark basemap tiles.
     await interaction.flyToSiteByName(SITE);
-    const streetTile = interaction.globe.waitForTile(STREET_TILE_ZOOM);
+    const fieldTile = interaction.globe.waitForTile(FIELD_TILE_ZOOM);
     await interaction.advanceToField();
 
-    // The street/POI basemap actually reached the view (full-stack tile round-trip)…
-    await streetTile;
+    // The basemap actually reached the view (full-stack tile round-trip)…
+    await fieldTile;
     // …and we're looking over the predicted heatmap (the mode under test).
     await expect(interaction.globe.heatmapStatus).toHaveText(/heatmap shown/i, {
       timeout: scaleTimeout(15_000),
     });
 
-    // The map stays readable under the overlay: most of the light basemap still shows through
-    // (the overlay is translucent, not painted over), while the scene keeps real luminance
-    // variation (dark streets/labels + heatmap), not a flat wash.
+    // The map stays readable under the overlay: the scene keeps real luminance variation
+    // (dark basemap features + heatmap), not a single flat wash.
     const legibility = mapLegibility(await interaction.captureScene());
     expect(legibility.sampled).toBeGreaterThan(0);
-    expect(legibility.lightFraction).toBeGreaterThan(MIN_LIGHT_FRACTION);
     expect(legibility.contrastRatio).toBeGreaterThan(MIN_CONTRAST_RATIO);
   });
 });

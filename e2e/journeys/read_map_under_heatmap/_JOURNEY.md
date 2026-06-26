@@ -16,17 +16,17 @@ that the basemap stays legible in the field (heatmap) view.
 1. Visitor opens the app with satellite tiles **on** (the real basemap; needs `STADIA_KEY`).
 2. Visitor flies into an observed fall (e.g. Allende) — Step 1 frames the cone, and the
    predicted heatmap loads.
-3. Visitor presses Next → the camera rises to the top-down **field** view and zooms in to
-   street level; the dark street/POI basemap streams in (browser → Bun proxy → FastAPI →
-   Stadia → back).
-4. The heatmap is painted over the streets at low opacity, so the visitor can still read the
+3. Visitor presses Next → the camera rises to the top-down **field** view, frames the full
+   predicted strewn field with a viewport margin, and the dark street/POI basemap streams in
+   (browser → Bun proxy → FastAPI → Stadia → back).
+4. The heatmap is painted over the map at low opacity, so the visitor can still read the
    road network and labels under the predicted fall probability.
 
 ## Test entry points
 
-| Spec                                         | Proves                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `streets_stay_legible_under_heatmap.spec.ts` | In the live field view, street-level basemap tiles reach the canvas (full-stack tile round-trip) while the heatmap is shown, and a WCAG-luminance profile of the composited map confirms the overlay is translucent enough to read the map: most of the (dark) basemap still shows through and the scene keeps real luminance variation, not a flat wash. An overlay cranked toward opaque collapses both and fails. |
+| Spec                                         | Proves                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `streets_stay_legible_under_heatmap.spec.ts` | In the live field view, regional basemap tiles reach the canvas (full-stack tile round-trip) while the heatmap is shown, and a WCAG-luminance profile of the composited map confirms the overlay is translucent enough to read the map: the scene keeps real luminance variation (dark basemap + heatmap), not a flat wash. An overlay cranked toward opaque collapses both and fails. |
 
 ## Fixtures & goldens owned by this journey
 
@@ -38,8 +38,8 @@ that the basemap stays legible in the field (heatmap) view.
 
 ## Sad paths (to add later)
 
-- Overlay opacity regressed too high → the contrast ratio / dark-fraction drops below
-  threshold and this fails (the regression guard this journey exists for).
+- Overlay opacity regressed too high → the contrast ratio drops below threshold and this
+  fails (the regression guard this journey exists for).
 - Tiles unavailable (no `STADIA_KEY`, or Stadia 5xx) → currently skipped; could assert a
   graceful no-basemap fallback instead.
 
