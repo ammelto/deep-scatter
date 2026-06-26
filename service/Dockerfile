@@ -22,4 +22,4 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
 # how the frontend reaches us). Do NOT also bind 0.0.0.0 — the dual-stack `[::]`
 # socket already owns the IPv4 space, so a second bind dies with EADDRINUSE. (uvicorn
 # couldn't do this: it forces v6-only, hence the switch to Hypercorn.)
-CMD ["sh", "-c", "uv run hypercorn app.main:app --bind [::]:${PORT}"]
+CMD ["sh", "-c", "uv run --no-sync hypercorn app.main:app --bind [::]:${PORT}"]

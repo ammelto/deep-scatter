@@ -51,8 +51,8 @@ export type SiteFilters = {
 
 export const NO_SITE_FILTERS: SiteFilters = {
   query: "",
-  recoverable: false,
-  observedFall: false,
+  recoverable: true,
+  observedFall: true,
   hasStrewnfield: false,
 };
 
