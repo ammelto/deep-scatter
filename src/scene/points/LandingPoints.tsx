@@ -3,16 +3,17 @@ import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useAtomValue, useSetAtom } from "jotai";
-import { flySceneAtom, hoveredLandingAtom, landingsAtom, siteFiltersAtom } from "../state/atoms";
-import type { Landing } from "../api/landings";
-import { landingMatches } from "../state/sites";
-import { flyToLanding } from "./flyTo";
+import { flySceneAtom, hoveredLandingAtom, landingsAtom, siteFiltersAtom } from "../../state/atoms";
+import type { Landing } from "../../api/landings";
+import { landingMatches } from "../../state/sites";
+import { flyToLanding } from "../camera/flyTo";
 import { pickInstance } from "./pickInstance";
 
 // Sit the discs a hair above the surface so they lie *on* the map without
 // z-fighting the tile/globe mesh (polygonOffset on the material does the rest).
-// In globe units 1.0 ≈ the globe radius, so this is a few km — flush to the ground.
-const MARKER_ALTITUDE = 0.0005;
+// Altitude is in globe-radius units; keep this tiny so markers read as painted
+// on the tiles, not hovering above them.
+const MARKER_ALTITUDE = 0.0001;
 
 // Disc radius vs. zoom. The markers are flat circles painted on the surface, so a
 // fixed world size that reads from orbit (tens of km across) would swallow the
@@ -30,7 +31,7 @@ const SIZE_REF_DISTANCE = 350; // camera distance at the initial view (see Scene
 const MAX_DISC_RADIUS = 3.3;
 // Smallest the marker may shrink to, as an *on-screen* size in CSS px. The disc scales
 // with altitude so it's a pinpoint on the ground; flooring its *world* size instead
-// balloons it when the camera sits right above the surface (the street-level field view),
+// balloons it when the camera sits right above the surface (the top-down field view),
 // painting a fat disc over the heatmap it's meant to sit on. We floor the *screen* size
 // like the pick radius does, converting it to a world scale at the current viewing
 // distance each frame, so the marker stays a true pinpoint up close yet never vanishes.

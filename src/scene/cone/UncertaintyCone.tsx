@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
 import { useAtomValue } from "jotai";
-import { flySceneAtom, siteGeometryAtom } from "../state/atoms";
+import { flySceneAtom, siteGeometryAtom } from "../../state/atoms";
 import {
   CONE_HEIGHT as H,
   CONE_THETA0_DEG,
@@ -103,6 +103,7 @@ export function UncertaintyCone({ globe }: { globe: ThreeGlobe }) {
   }, [scene, globe]);
 
   if (!transform || bundle) return null;
+  if (scene?.phase === "field") return null;
 
   return (
     <group position={transform.position} quaternion={transform.quaternion} renderOrder={2}>

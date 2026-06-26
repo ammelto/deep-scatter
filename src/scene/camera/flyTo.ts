@@ -1,13 +1,13 @@
-import type { FlyScene } from "../state/atoms";
-import { flySceneAtom } from "../state/atoms";
-import { store } from "../state/store";
-import type { Landing } from "../api/landings";
-import { setActiveTileSite } from "./tileSources";
-
-/** Two points are the same site when their coordinates coincide (no jump to make). */
-function sameTarget(a: { lat: number; lng: number }, b: { lat: number; lng: number }): boolean {
-  return Math.abs(a.lat - b.lat) < 1e-9 && Math.abs(a.lng - b.lng) < 1e-9;
-}
+import type { FlyScene } from "../../state/atoms";
+import { flySceneAtom } from "../../state/atoms";
+import { store } from "../../state/store";
+import type { Landing } from "../../api/landings";
+import { setActiveTileSite } from "../basemap/tileSources";
+import {
+  DIRECT_SWITCH_ARC_UNITS,
+  sameTarget,
+  surfaceArcUnits,
+} from "./siteTransition";
 
 /**
  * Start the scripted camera scene at Step 1 (frame the cone) on any geographic point.
@@ -17,11 +17,9 @@ function sameTarget(a: { lat: number; lng: number }, b: { lat: number; lng: numb
  * links cached tiles to the site; pass null when there's no id to attribute.
  * `cameraFlySystem` clears the tag on exit.
  *
- * Picking a *different* site while already flown in doesn't cut straight across: the
- * scene first runs its exit pull-back out to the globe — resetting the fly-in — and
- * `cameraFlySystem` re-enters at the new site once that settles (it reads the `next`
- * we stash here). The old site's tile tag is kept until then so tiles aren't
- * retargeted mid-pull-back; `cameraFlySystem` swaps it on re-entry.
+ * Picking a *different* site while already flown in glides straight there when the
+ * sites are nearby; otherwise the scene runs a pull-back proportional to their
+ * separation (far sites still reset through the globe) before re-entering.
  */
 export function flyToSite(
   target: { lat: number; lng: number },
@@ -31,6 +29,11 @@ export function flyToSite(
 ): void {
   const current = store.get(flySceneAtom);
   if (current && current.phase !== "exit" && !sameTarget(current.target, target)) {
+    if (surfaceArcUnits(current.target, target) < DIRECT_SWITCH_ARC_UNITS) {
+      setActiveTileSite(tileSiteId);
+      setFlyScene({ target, phase: "cone", siteName });
+      return;
+    }
     setFlyScene({ ...current, phase: "exit", next: { target, tileSiteId, siteName } });
     return;
   }

@@ -2,11 +2,11 @@ import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
 import { useAtomValue, useSetAtom } from "jotai";
-import { flySceneAtom, frameSphereAtom, siteGeometryAtom } from "../state/atoms";
-import { frameSphereFromPoints, pointsFromGeometry } from "./frameSphere";
-import type { SiteGeometry } from "../api/siteGeometry";
+import { flySceneAtom, frameSphereAtom, siteGeometryAtom } from "../../state/atoms";
+import { frameSphereFromPoints } from "../camera/frameSphere";
+import type { SiteGeometry } from "../../api/siteGeometry";
 import { CONE_HEIGHT, CONE_THETA_MIN_DEG, coneRimRadius } from "./coneModel";
-import { azimuthDir, enuToLocal, METERS_TO_UNITS, tangentFrame } from "./enuFrame";
+import { azimuthDir, enuToLocal, METERS_TO_UNITS, tangentFrame } from "../camera/enuFrame";
 import { trajectoryWedge } from "./trajectoryWedge";
 import { trajectoryArcs } from "./trajectoryArcs";
 import { WedgeAnnotations } from "./WedgeAnnotations";
@@ -102,10 +102,6 @@ const FOOTPRINT_SEGMENTS = 96;
 const VOLUME_OPACITY = 0.12;
 const EDGE_OPACITY = 0.55;
 const FOOTPRINT_OPACITY = 0.7;
-// In Step 2 the camera rises to a birds-eye over the predicted heatmap, which
-// becomes the focus; the cone fades almost out of the way so it doesn't fight the
-// field for attention while still hinting at the geometry behind the prediction.
-const FIELD_DIM = 0.12;
 
 // Apex→far-rim slant length: reaches the widest (θ_min), lowest rim of the prior cone,
 // so the directional wedge reads at the same scale as the generic cone it replaces.
@@ -144,9 +140,6 @@ export function SiteConeWedge({ globe }: { globe: ThreeGlobe }) {
   // isn't rebuilt on every unrelated render.
   const spec = useMemo(() => (bundle ? wedgeSpecFor(bundle) : null), [bundle]);
 
-  // Fade the wedge right back once Step 2 frames the heatmap (the focus shifts there).
-  const dim = scene?.phase === "field" ? FIELD_DIM : 1;
-
   const built = useMemo(() => {
     if (!bundle || !spec) return null;
     const frame = tangentFrame(globe, bundle.origin.lat, bundle.origin.lng);
@@ -170,19 +163,16 @@ export function SiteConeWedge({ globe }: { globe: ThreeGlobe }) {
     // Gravity-curved entry trajectories fanning out into space, sampling the wedge's
     // azimuth × elevation spread — drawn for every site's wedge, NASA or metbull.
     const arcs = trajectoryArcs(frame, apex, spec.centerDirDeg, spec.azimuthSpreadDeg, CONE_COLOR);
-    // Framing uses the mean-elevation slant (θ₀), not the θ_min worst case the drawn
-    // wedge shares with the generic prior cone — keeps the camera close enough that the
-    // cone view fills the frame instead of leaving most pixels as dark sky/terrain.
-    const frameSlant = Math.hypot(coneRimRadius(spec.thetaDeg), CONE_HEIGHT);
+    // Framing matches the drawn wedge extent (θ_min rim) so the entry-cone camera can
+    // pull back and fit the whole shape in view.
     const frameWedge = trajectoryWedge(
       frame,
       apex,
       spec.centerDirDeg,
       spec.azimuthSpreadDeg,
-      frameSlant,
+      WEDGE_RADIUS,
     );
     const framePoints = [apex, ...frameWedge.outer];
-    if (footprint) framePoints.push(...pointsFromGeometry(footprint));
     const frameSphere = frameSphereFromPoints(framePoints);
     frameWedge.volume.dispose();
     frameWedge.edges.dispose();
@@ -211,10 +201,9 @@ export function SiteConeWedge({ globe }: { globe: ThreeGlobe }) {
   }, [built, setFrameSphere]);
 
   if (!built || !spec) return null;
-
-  // The arcs + measurement labels belong to the cone-inspection view; once Step 2 rises
-  // to frame the heatmap (the cone fades back) they'd clutter the field, so they stand down.
-  const showDetail = dim === 1;
+  // Step 2 is top-down over the heatmap — hide the entry cone entirely so the field and
+  // basemap are unobstructed.
+  if (scene?.phase === "field") return null;
 
   return (
     <group>
@@ -224,7 +213,7 @@ export function SiteConeWedge({ globe }: { globe: ThreeGlobe }) {
         <meshBasicMaterial
           color={CONE_COLOR}
           transparent
-          opacity={VOLUME_OPACITY * dim}
+          opacity={VOLUME_OPACITY}
           side={THREE.DoubleSide}
           depthWrite={false}
           toneMapped={false}
@@ -234,7 +223,7 @@ export function SiteConeWedge({ globe }: { globe: ThreeGlobe }) {
         <lineBasicMaterial
           color={CONE_COLOR}
           transparent
-          opacity={EDGE_OPACITY * dim}
+          opacity={EDGE_OPACITY}
           toneMapped={false}
         />
       </lineSegments>
@@ -246,32 +235,28 @@ export function SiteConeWedge({ globe }: { globe: ThreeGlobe }) {
           <lineBasicMaterial
             color={FOOTPRINT_COLOR}
             transparent
-            opacity={FOOTPRINT_OPACITY * dim}
+            opacity={FOOTPRINT_OPACITY}
             toneMapped={false}
           />
         </lineLoop>
       )}
 
-      {showDetail && (
-        <>
-          {/* Plausible incoming trajectories arcing out into space. */}
-          {built.arcs.map((arc, index) => (
-            <primitive key={index} object={arc} />
-          ))}
+      {/* Plausible incoming trajectories arcing out into space. */}
+      {built.arcs.map((arc, index) => (
+        <primitive key={index} object={arc} />
+      ))}
 
-          {/* The azimuth / half-width / elevation measurements (and, for a metbull field,
-              the scatter axis + alignment check), each with a billboarded label. */}
-          <WedgeAnnotations
-            frame={built.frame}
-            apex={built.apex}
-            centerDirDeg={spec.centerDirDeg}
-            azHalfDeg={spec.azimuthSpreadDeg}
-            thetaDeg={spec.thetaDeg}
-            axisBearingDeg={spec.axisBearingDeg}
-            radius={WEDGE_RADIUS}
-          />
-        </>
-      )}
+      {/* The azimuth / half-width / elevation measurements (and, for a metbull field,
+          the scatter axis + alignment check), each with a billboarded label. */}
+      <WedgeAnnotations
+        frame={built.frame}
+        apex={built.apex}
+        centerDirDeg={spec.centerDirDeg}
+        azHalfDeg={spec.azimuthSpreadDeg}
+        thetaDeg={spec.thetaDeg}
+        axisBearingDeg={spec.axisBearingDeg}
+        radius={WEDGE_RADIUS}
+      />
     </group>
   );
 }

@@ -3,14 +3,14 @@ import * as THREE from "three";
 import type ThreeGlobe from "three-globe";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useAtomValue, useSetAtom } from "jotai";
-import { flySceneAtom, metbullSitesAtom, siteFiltersAtom } from "../state/atoms";
-import { metbullMatches } from "../state/sites";
-import { flyToSite } from "./flyTo";
+import { flySceneAtom, metbullSitesAtom, siteFiltersAtom } from "../../state/atoms";
+import { metbullMatches } from "../../state/sites";
+import { flyToSite } from "../camera/flyTo";
 import { pickInstance } from "./pickInstance";
 
 // Geometry/scaling constants mirror LandingPoints so the two layers sit flush on
 // the surface and shrink together with zoom; see that file for the rationale.
-const MARKER_ALTITUDE = 0.0005;
+const MARKER_ALTITUDE = 0.000000001;
 const GLOBE_RADIUS = 100;
 const DISC_BASE_RADIUS = 1.1;
 const SIZE_REF_DISTANCE = 350;
