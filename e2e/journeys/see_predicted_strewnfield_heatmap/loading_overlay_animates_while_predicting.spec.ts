@@ -38,9 +38,7 @@ function syntheticHeatmap(): HeatmapResponse {
     for (let col = 0; col < HEATMAP_GRID; col++) {
       const eastM = (col - half) * HEATMAP_CELL_M;
       const northM = (row - half) * HEATMAP_CELL_M;
-      const prob = Math.exp(
-        -(eastM * eastM + northM * northM) / (2 * PEAK_SIGMA_M * PEAK_SIGMA_M),
-      );
+      const prob = Math.exp(-(eastM * eastM + northM * northM) / (2 * PEAK_SIGMA_M * PEAK_SIGMA_M));
       if (prob < 0.05) continue; // keep it sparse, like the real field
       const cell: HeatmapCell = [eastM, northM, prob];
       cells.push(cell);

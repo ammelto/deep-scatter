@@ -208,7 +208,10 @@ export function cameraFlySystem(dt: number): void {
         1,
         surfaceArcUnits(scene.target, scene.next.target) / FULL_EXIT_ARC_UNITS,
       );
-      pivotNormal.copy(normal).lerp(midNormal, separationT * separationT * (3 - 2 * separationT)).normalize();
+      pivotNormal
+        .copy(normal)
+        .lerp(midNormal, separationT * separationT * (3 - 2 * separationT))
+        .normalize();
       const exitDist = exitDistanceForSiteSwitch(scene.target, scene.next.target, EXIT_DISTANCE);
       dest.copy(center).addScaledVector(pivotNormal, exitDist);
       destTarget.copy(center).addScaledVector(pivotNormal, GLOBE_RADIUS);

@@ -125,26 +125,29 @@ export function SiteTable() {
 
       <div className="sites__filters">
         <FilterChip
-          label="Has strewnfield"
-          checked={filters.hasStrewnfield}
-          onChange={(value) => {
-            setFlag("hasStrewnfield", value);
-          }}
-          badge={<CountBadge className="panel__count--strewnfield" count={strewnfieldCount} />}
-        />
-        <FilterChip
-          label="Recoverable"
+          label="recoverable"
+          tooltip="At least 1 kg total mass — enough to be worth hunting."
           checked={filters.recoverable}
           onChange={(value) => {
             setFlag("recoverable", value);
           }}
         />
         <FilterChip
-          label="Observed fall"
+          label="observed"
+          tooltip="Witnessed falls (fall type “Fell”), not finds."
           checked={filters.observedFall}
           onChange={(value) => {
             setFlag("observedFall", value);
           }}
+        />
+        <FilterChip
+          label="known strewnfields"
+          tooltip="Mapped strewn fields from recovered fragments in the Meteoritical Bulletin."
+          checked={filters.hasStrewnfield}
+          onChange={(value) => {
+            setFlag("hasStrewnfield", value);
+          }}
+          badge={<CountBadge className="panel__count--strewnfield" count={strewnfieldCount} />}
         />
       </div>
 
@@ -246,17 +249,19 @@ function SiteRow({
 /** A labelled checkbox used for the attribute filter chips. */
 function FilterChip({
   label,
+  tooltip,
   checked,
   onChange,
   badge,
 }: {
   label: string;
+  tooltip: string;
   checked: boolean;
   onChange: (value: boolean) => void;
   badge?: React.ReactNode;
 }) {
   return (
-    <label className="sites__chip">
+    <label className="sites__chip" title={tooltip}>
       <input
         type="checkbox"
         checked={checked}

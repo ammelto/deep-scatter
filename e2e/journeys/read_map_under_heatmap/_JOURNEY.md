@@ -24,8 +24,8 @@ that the basemap stays legible in the field (heatmap) view.
 
 ## Test entry points
 
-| Spec                                         | Proves                                                                                                                                                                                                                                                                                                                                                                      |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec                                         | Proves                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `streets_stay_legible_under_heatmap.spec.ts` | In the live field view, regional basemap tiles reach the canvas (full-stack tile round-trip) while the heatmap is shown, and a WCAG-luminance profile of the composited map confirms the overlay is translucent enough to read the map: the scene keeps real luminance variation (dark basemap + heatmap), not a flat wash. An overlay cranked toward opaque collapses both and fails. |
 
 ## Fixtures & goldens owned by this journey
@@ -40,8 +40,8 @@ that the basemap stays legible in the field (heatmap) view.
 
 - Overlay opacity regressed too high → the contrast ratio drops below threshold and this
   fails (the regression guard this journey exists for).
-- Tiles unavailable (no `STADIA_KEY`, or Stadia 5xx) → currently skipped; could assert a
-  graceful no-basemap fallback instead.
+- Tiles unavailable (no `STADIA_KEY`, or Stadia 5xx) → tile wait or legibility assertion
+  fails; could assert a graceful no-basemap fallback instead.
 
 ## Related invariants (not user scenarios)
 

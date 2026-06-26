@@ -48,9 +48,7 @@ test.describe("Switch between flown-in sites", () => {
     });
   });
 
-  test("reselecting a nearby site while flown in skips the full globe reset", async ({
-    page,
-  }) => {
+  test("reselecting a nearby site while flown in skips the full globe reset", async ({ page }) => {
     const interaction = new LandingInteractionPage(page);
     await interaction.openStableScene();
 

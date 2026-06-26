@@ -3,11 +3,7 @@ import { flySceneAtom } from "../../state/atoms";
 import { store } from "../../state/store";
 import type { Landing } from "../../api/landings";
 import { setActiveTileSite } from "../basemap/tileSources";
-import {
-  DIRECT_SWITCH_ARC_UNITS,
-  sameTarget,
-  surfaceArcUnits,
-} from "./siteTransition";
+import { DIRECT_SWITCH_ARC_UNITS, sameTarget, surfaceArcUnits } from "./siteTransition";
 
 /**
  * Start the scripted camera scene at Step 1 (frame the cone) on any geographic point.

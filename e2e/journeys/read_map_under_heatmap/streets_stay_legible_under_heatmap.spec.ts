@@ -30,12 +30,11 @@ const MIN_CONTRAST_RATIO = 1.4;
  * contrast check applies the **WCAG 2.x contrast standard directly to the rendered map**
  * (`utils/a11yContrast`): linearise sRGB → relative luminance → dark↔light contrast ratio.
  *
- * Needs `STADIA_KEY` on the service for the dark street basemap; skipped without it (the
- * default secret-free suite stays green).
+ * Needs `STADIA_KEY` on the service for the dark street basemap (set in `.env`; docker
+ * compose forwards it to the `service` container).
  */
 test.describe("Read the map under the heatmap", () => {
   test.describe.configure({ timeout: scaleTimeout(240_000) });
-  test.skip(!process.env.STADIA_KEY, "needs STADIA_KEY for the street/POI basemap tiles");
 
   test("streets stay legible beneath the predicted-field overlay", async ({ page }) => {
     const interaction = new LandingInteractionPage(page);

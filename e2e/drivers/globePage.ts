@@ -66,9 +66,9 @@ export class GlobePage {
     return this.page.locator(".panel__list-meta .panel__count");
   }
 
-  /** The "Has strewnfield" filter checkbox. */
+  /** The "known strewnfields" filter checkbox. */
   get strewnfieldFilter(): Locator {
-    return this.page.getByRole("checkbox", { name: "Has strewnfield" });
+    return this.page.getByRole("checkbox", { name: "known strewnfields" });
   }
 
   /** The impact-site search box at the top of the panel. */

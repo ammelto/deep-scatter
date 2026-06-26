@@ -10,7 +10,7 @@ function badgeCount(text: string | null): number {
 }
 
 /**
- * Journey for `filter_by_strewnfield`. The "Has strewnfield" filter restricts the
+ * Journey for `filter_by_strewnfield`. The "known strewnfields" filter restricts the
  * landings layer to the handful of falls that have a mapped strewn field (joined
  * onto the NASA data from the Meteoritical Bulletin scrape snapshot). Runs against
  * the live docker prod stack, so a non-zero strewnfield count here proves the
