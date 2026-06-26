@@ -16,8 +16,9 @@ const HOST = process.env.HOST ?? "0.0.0.0";
 const DIST_DIR = join(import.meta.dir, "dist");
 
 // Backend origin for the `/api` proxy. On Railway this is the backend's private
-// address, e.g. http://service.railway.internal:8000; in compose, http://service:8000.
-const SERVICE_URL = process.env.SERVICE_URL?.replace(/\/$/, "");
+// address, e.g. http://deepscatter-service.railway.internal:8000; in compose,
+// http://service:8000. Must include the scheme (http://).
+const BACKEND_URL = process.env.DEEP_SCATTER_BACKEND_URL?.replace(/\/$/, "");
 
 const json = (data: unknown, status = 200) =>
   Response.json(data, {
@@ -59,8 +60,8 @@ async function handleDebugIngest(req: Request): Promise<Response> {
  * production counterpart to the Vite dev proxy, so dev and prod route identically.
  */
 async function proxyApi(req: Request, url: URL): Promise<Response> {
-  if (!SERVICE_URL) {
-    return json({ error: "SERVICE_URL is not configured" }, 502);
+  if (!BACKEND_URL) {
+    return json({ error: "DEEP_SCATTER_BACKEND_URL is not configured" }, 502);
   }
 
   const headers = new Headers(req.headers);
@@ -68,7 +69,7 @@ async function proxyApi(req: Request, url: URL): Promise<Response> {
 
   const hasBody = req.method !== "GET" && req.method !== "HEAD";
   try {
-    const upstream = await fetch(`${SERVICE_URL}${url.pathname}${url.search}`, {
+    const upstream = await fetch(`${BACKEND_URL}${url.pathname}${url.search}`, {
       method: req.method,
       headers,
       body: hasBody ? await req.arrayBuffer() : undefined,
