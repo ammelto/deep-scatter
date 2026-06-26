@@ -70,9 +70,10 @@ repo) plus the two data services.
 - **Networking → Generate Domain** (this is the public URL). Railway injects `PORT`;
   `server.ts` already binds `0.0.0.0:$PORT`.
 - **Variables:**
-  - `SERVICE_URL=http://${{service.RAILWAY_PRIVATE_DOMAIN}}:8000`
+  - `DEEP_SCATTER_BACKEND_URL=http://${{service.RAILWAY_PRIVATE_DOMAIN}}:8000`
     — a [reference variable](https://docs.railway.com/guides/variables#reference-variables)
-    that resolves to the backend's private host. Match the port to `service`'s `PORT`.
+    that resolves to the backend's private host (e.g.
+    `http://deepscatter-service.railway.internal:8000`). Match the port to `service`'s `PORT`.
 
 That's it. Pushes to the connected branch build and deploy each service
 independently; they scale independently.
@@ -94,8 +95,8 @@ curl -I https://<web-domain>/api/tiles/terrain/10/512/512.png   # 200, image/png
 The first tile request populates Postgres + MinIO; repeat it and confirm it no
 longer shows up as a Stadia fetch in the `service` logs.
 
-A `502 {"error":"SERVICE_URL is not configured"}` means `web` is missing
-`SERVICE_URL`; `upstream service unreachable` means it can't reach `service`
+A `502 {"error":"DEEP_SCATTER_BACKEND_URL is not configured"}` means `web` is missing
+`DEEP_SCATTER_BACKEND_URL`; `upstream service unreachable` means it can't reach `service`
 (check `service` is deployed, `PORT=8000`, and the reference variable resolved).
 
 ## Local parity

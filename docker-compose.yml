@@ -135,8 +135,9 @@ services:
       - /app/node_modules
     environment:
       NODE_ENV: development
-      # Vite dev-proxy target for /api (see vite.config.ts).
-      DEEP_SCATTER_SERVICE: http://service:8000
+      # Vite dev-proxy target for /api (see vite.config.ts). Inside the compose
+      # network the backend is reachable at http://service:8000 (not localhost).
+      DEEP_SCATTER_BACKEND_URL: http://service:8000
     depends_on:
       service:
         condition: service_healthy
@@ -153,8 +154,9 @@ services:
       NODE_ENV: production
       PORT: "3000"
       HOST: "0.0.0.0"
-      # Bun /api reverse-proxy target (see server.ts).
-      SERVICE_URL: http://service:8000
+      # Bun /api reverse-proxy target (see server.ts). Inside the compose network
+      # the backend is reachable at http://service:8000 (not localhost).
+      DEEP_SCATTER_BACKEND_URL: http://service:8000
     depends_on:
       service:
         condition: service_healthy
