@@ -1,0 +1,326 @@
+{
+  "_note": "Held-out strewn-field test sites derived from recovered stones (mass-weighted centroid + summed mass). Seed for synthetic.export_wedges; regenerate with `python -m synthetic.export_strewnfield_sites`.",
+  "_source": "service/app/data/strewnfields.json via synthetic.export_strewnfield_sites",
+  "sites": [
+    {
+      "name": "Agen",
+      "lat": 44.423205472077136,
+      "lng": 0.4950643161912414,
+      "year": null,
+      "fall_date": null,
+      "mass": 22401.0,
+      "id": null,
+      "n_stones": 4
+    },
+    {
+      "name": "Aire-sur-la-Lys",
+      "lat": 50.609167,
+      "lng": 2.486389,
+      "year": null,
+      "fall_date": null,
+      "mass": 6800.0,
+      "id": null,
+      "n_stones": 2
+    },
+    {
+      "name": "Alais",
+      "lat": 44.04157366666667,
+      "lng": 4.206203333333334,
+      "year": null,
+      "fall_date": null,
+      "mass": 6000.0,
+      "id": null,
+      "n_stones": 2
+    },
+    {
+      "name": "Aletai",
+      "lat": 45.18443057989052,
+      "lng": 91.16251274587485,
+      "year": null,
+      "fall_date": null,
+      "mass": 465074.0,
+      "id": null,
+      "n_stones": 6
+    },
+    {
+      "name": "Almahata Sitta",
+      "lat": 20.7214639689062,
+      "lng": 32.43785389267329,
+      "year": null,
+      "fall_date": null,
+      "mass": 9744.59300000001,
+      "id": null,
+      "n_stones": 677
+    },
+    {
+      "name": "Angers",
+      "lat": 47.474409028798405,
+      "lng": -0.5613530287984112,
+      "year": null,
+      "fall_date": null,
+      "mass": 1007.0,
+      "id": null,
+      "n_stones": 2
+    },
+    {
+      "name": "Ausson",
+      "lat": 43.0890275,
+      "lng": 0.6077779999999999,
+      "year": null,
+      "fall_date": null,
+      "mass": 80000.0,
+      "id": null,
+      "n_stones": 2
+    },
+    {
+      "name": "Beni M'hira",
+      "lat": 32.78989598690304,
+      "lng": 10.870682186435783,
+      "year": null,
+      "fall_date": null,
+      "mass": 13071.739999999994,
+      "id": null,
+      "n_stones": 201
+    },
+    {
+      "name": "Black Silver Mine",
+      "lat": 33.29512069127958,
+      "lng": -113.29676216958809,
+      "year": null,
+      "fall_date": null,
+      "mass": 456.4,
+      "id": null,
+      "n_stones": 9
+    },
+    {
+      "name": "Campo del Cielo",
+      "lat": -27.549188564637276,
+      "lng": -61.63405690426236,
+      "year": null,
+      "fall_date": null,
+      "mass": 1314007.21,
+      "id": null,
+      "n_stones": 7
+    },
+    {
+      "name": "Cape York",
+      "lat": 76.16256776880189,
+      "lng": -64.97725490664571,
+      "year": null,
+      "fall_date": null,
+      "mass": 409804.4,
+      "id": null,
+      "n_stones": 8
+    },
+    {
+      "name": "Charsonville",
+      "lat": 47.90819449999999,
+      "lng": 1.6031945,
+      "year": null,
+      "fall_date": null,
+      "mass": null,
+      "id": null,
+      "n_stones": 4
+    },
+    {
+      "name": "Chelyabinsk",
+      "lat": 54.95127794762487,
+      "lng": 60.381463124054704,
+      "year": null,
+      "fall_date": null,
+      "mass": 667849.2000000001,
+      "id": null,
+      "n_stones": 309
+    },
+    {
+      "name": "Dhofar 2115",
+      "lat": 19.418845937427953,
+      "lng": 54.08029873251584,
+      "year": null,
+      "fall_date": null,
+      "mass": 167423.0,
+      "id": null,
+      "n_stones": 8
+    },
+    {
+      "name": "Draveil",
+      "lat": 48.67500916489989,
+      "lng": 2.3714148286873447,
+      "year": null,
+      "fall_date": null,
+      "mass": 7641.0,
+      "id": null,
+      "n_stones": 6
+    },
+    {
+      "name": "Junction City",
+      "lat": 32.63440445401886,
+      "lng": -84.40987494909778,
+      "year": null,
+      "fall_date": null,
+      "mass": 1950.8,
+      "id": null,
+      "n_stones": 24
+    },
+    {
+      "name": "Ko\u0161ice",
+      "lat": 48.76066815570696,
+      "lng": 21.17008728150829,
+      "year": null,
+      "fall_date": null,
+      "mass": 4313.23,
+      "id": null,
+      "n_stones": 78
+    },
+    {
+      "name": "Ksar El Goraane",
+      "lat": 32.18747209459459,
+      "lng": -3.696865761261261,
+      "year": null,
+      "fall_date": null,
+      "mass": 222.0,
+      "id": null,
+      "n_stones": 3
+    },
+    {
+      "name": "McDonough",
+      "lat": 33.392202094286894,
+      "lng": -84.20054295010004,
+      "year": null,
+      "fall_date": null,
+      "mass": 3899.7999999999984,
+      "id": null,
+      "n_stones": 129
+    },
+    {
+      "name": "Moss",
+      "lat": 59.43748998236247,
+      "lng": 10.698125484872632,
+      "year": null,
+      "fall_date": null,
+      "mass": 3764.7,
+      "id": null,
+      "n_stones": 5
+    },
+    {
+      "name": "Motopi Pan",
+      "lat": -21.23427824055527,
+      "lng": 23.22645745241533,
+      "year": null,
+      "fall_date": null,
+      "mass": 214.67000000000002,
+      "id": null,
+      "n_stones": 24
+    },
+    {
+      "name": "Mundrabilla",
+      "lat": -30.766723943968664,
+      "lng": 127.74983976160107,
+      "year": null,
+      "fall_date": null,
+      "mass": 1640701.5,
+      "id": null,
+      "n_stones": 12
+    },
+    {
+      "name": "Novo Mesto",
+      "lat": 45.815987824701196,
+      "lng": 15.116112239043826,
+      "year": null,
+      "fall_date": null,
+      "mass": 251.0,
+      "id": null,
+      "n_stones": 2
+    },
+    {
+      "name": "Puerto L\u00e1pice",
+      "lat": 39.35860457935154,
+      "lng": -3.529580123933449,
+      "year": null,
+      "fall_date": null,
+      "mass": 468.79999999999984,
+      "id": null,
+      "n_stones": 67
+    },
+    {
+      "name": "Ramlat Fasad 517",
+      "lat": 18.964449633259566,
+      "lng": 53.466126111181374,
+      "year": null,
+      "fall_date": null,
+      "mass": 94.89,
+      "id": null,
+      "n_stones": 5
+    },
+    {
+      "name": "Ramlat Fasad 601",
+      "lat": 19.26353046737507,
+      "lng": 53.93006619294945,
+      "year": null,
+      "fall_date": null,
+      "mass": 16534.9,
+      "id": null,
+      "n_stones": 39
+    },
+    {
+      "name": "Saint-Pierre-le-Viger",
+      "lat": 49.80515705041247,
+      "lng": 0.8412239986251145,
+      "year": null,
+      "fall_date": null,
+      "mass": 872.8,
+      "id": null,
+      "n_stones": 14
+    },
+    {
+      "name": "Sutter's Mill",
+      "lat": 38.80811864471164,
+      "lng": -120.93990307512234,
+      "year": null,
+      "fall_date": null,
+      "mass": 939.8,
+      "id": null,
+      "n_stones": 77
+    },
+    {
+      "name": "Toulouse",
+      "lat": 43.81472721993127,
+      "lng": 1.1632721305841924,
+      "year": null,
+      "fall_date": null,
+      "mass": 2910.0,
+      "id": null,
+      "n_stones": 10
+    },
+    {
+      "name": "Twannberg",
+      "lat": 47.1268895375969,
+      "lng": 7.14794732033419,
+      "year": null,
+      "fall_date": null,
+      "mass": 152341.74999999997,
+      "id": null,
+      "n_stones": 2090
+    },
+    {
+      "name": "Villalbeto de la Pe\u00f1a",
+      "lat": 42.83997535050232,
+      "lng": -4.63186901396829,
+      "year": null,
+      "fall_date": null,
+      "mass": 5405.099999999999,
+      "id": null,
+      "n_stones": 37
+    },
+    {
+      "name": "Wadsworth",
+      "lat": 40.98362508702576,
+      "lng": -81.77239396822473,
+      "year": null,
+      "fall_date": null,
+      "mass": 1381.8899999999994,
+      "id": null,
+      "n_stones": 51
+    }
+  ]
+}

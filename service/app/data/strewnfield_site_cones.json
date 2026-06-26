@@ -1,0 +1,653 @@
+{
+  "_note": "Per-NASA-site best-guess entry cones (training.md \u00a71) \u2014 the service projection of model/data/trajectories/nasa_site_cones.parquet. Served at /api/site-geometry/{name} for sites without a metbull sample field. Regenerate with `python -m synthetic.export_wedges`.",
+  "_source": "model/synthetic.export_wedges",
+  "_footprint_fit": {
+    "log10_a": 2.7393750378794794,
+    "b": 0.06269890227535153,
+    "rep_min_m": 668.7294109902365,
+    "rep_max_m": 1409.7212771310653,
+    "_note": "rep_radius_m = 10**log10_a * mass_g**b, clamped to [rep_min_m, rep_max_m]"
+  },
+  "sites": {
+    "Agen": {
+      "name": "Agen",
+      "origin": { "lat": 44.423205472077136, "lng": 0.4950643161912414 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [8.266374588012695, -1.2540283203125],
+      "cone": {
+        "center_dir_deg": 98.62613198908872,
+        "azimuth_spread_deg": 30.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2441.601153245275,
+        "footprint_semi_minor_m": 454.2021785071678,
+        "footprint_aspect": 4.713855862406231,
+        "wind_speed_ms": 8.360953047200292,
+        "mass_total_g": 22401.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Aire-sur-la-Lys": {
+      "name": "Aire-sur-la-Lys",
+      "origin": { "lat": 50.609167, "lng": 2.486389 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [10.25429630279541, -0.4759065508842468],
+      "cone": {
+        "center_dir_deg": 92.65721643688958,
+        "azimuth_spread_deg": 55.152264676514086,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2112.085282094321,
+        "footprint_semi_minor_m": 378.04507688831086,
+        "footprint_aspect": 5.48614845905591,
+        "wind_speed_ms": 10.265333882085773,
+        "mass_total_g": 6800.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Alais": {
+      "name": "Alais",
+      "origin": { "lat": 44.04157366666667, "lng": 4.206203333333334 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [7.588386535644531, -1.5566836595535278],
+      "cone": {
+        "center_dir_deg": 101.59283873919789,
+        "azimuth_spread_deg": 32.07589766216665,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2094.435983335626,
+        "footprint_semi_minor_m": 402.5330106473881,
+        "footprint_aspect": 4.930377715011746,
+        "wind_speed_ms": 7.7464104093620145,
+        "mass_total_g": 6000.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Aletai": {
+      "name": "Aletai",
+      "origin": { "lat": 45.18443057989052, "lng": 91.16251274587485 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [12.570318222045898, -1.1533372402191162],
+      "cone": {
+        "center_dir_deg": 95.24225854885825,
+        "azimuth_spread_deg": 30.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2927.0352513747366,
+        "footprint_semi_minor_m": 620.5635739433592,
+        "footprint_aspect": 4.390961999887619,
+        "wind_speed_ms": 12.623117166261881,
+        "mass_total_g": 465074.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Almahata Sitta": {
+      "name": "Almahata Sitta",
+      "origin": { "lat": 20.7214639689062, "lng": 32.43785389267329 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [2.110365152359009, 0.9403500556945801],
+      "cone": {
+        "center_dir_deg": 65.98289639130735,
+        "azimuth_spread_deg": 180.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2212.2098093239592,
+        "footprint_semi_minor_m": 351.4240772413741,
+        "footprint_aspect": 5.850425350185049,
+        "wind_speed_ms": 2.3103894268144627,
+        "mass_total_g": 9744.59300000001,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Angers": {
+      "name": "Angers",
+      "origin": { "lat": 47.474409028798405, "lng": -0.5613530287984112 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [8.266374588012695, -1.2540283203125],
+      "cone": {
+        "center_dir_deg": 98.62613198908872,
+        "azimuth_spread_deg": 30.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2054.4979617287145,
+        "footprint_semi_minor_m": 332.4124315114676,
+        "footprint_aspect": 6.286253497558356,
+        "wind_speed_ms": 8.360953047200292,
+        "mass_total_g": 1007.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Ausson": {
+      "name": "Ausson",
+      "origin": { "lat": 43.0890275, "lng": 0.6077779999999999 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [8.266374588012695, -1.2540283203125],
+      "cone": {
+        "center_dir_deg": 98.62613198908872,
+        "azimuth_spread_deg": 30.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2584.6731376144953,
+        "footprint_semi_minor_m": 625.596601642706,
+        "footprint_aspect": 4.342108285410195,
+        "wind_speed_ms": 8.360953047200292,
+        "mass_total_g": 80000.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Beni M'hira": {
+      "name": "Beni M'hira",
+      "origin": { "lat": 32.78989598690304, "lng": 10.870682186435783 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [8.039532661437988, -1.1710988283157349],
+      "cone": {
+        "center_dir_deg": 98.28784249046205,
+        "azimuth_spread_deg": 36.06701308158034,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 1833.5028550641318,
+        "footprint_semi_minor_m": 336.5269912520463,
+        "footprint_aspect": 5.860594365993613,
+        "wind_speed_ms": 8.124380461303536,
+        "mass_total_g": 13071.739999999994,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Black Silver Mine": {
+      "name": "Black Silver Mine",
+      "origin": { "lat": 33.29512069127958, "lng": -113.2967621695881 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [6.163479328155518, -0.05456330627202988],
+      "cone": {
+        "center_dir_deg": 90.50720791538967,
+        "azimuth_spread_deg": 110.8310856179536,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 1669.5967590399441,
+        "footprint_semi_minor_m": 330.2893343047948,
+        "footprint_aspect": 4.260552369118967,
+        "wind_speed_ms": 6.163720839151602,
+        "mass_total_g": 456.4,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Campo del Cielo": {
+      "name": "Campo del Cielo",
+      "origin": { "lat": -27.54918856463728, "lng": -61.63405690426236 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [11.534379959106445, -0.2467062622308731],
+      "cone": {
+        "center_dir_deg": 91.22529973177879,
+        "azimuth_spread_deg": 30.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2640.6112279879094,
+        "footprint_semi_minor_m": 646.2703931861093,
+        "footprint_aspect": 3.8152844213796913,
+        "wind_speed_ms": 11.537018029840308,
+        "mass_total_g": 1314007.21,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Cape York": {
+      "name": "Cape York",
+      "origin": { "lat": 76.16256776880189, "lng": -64.97725490664571 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [5.836913108825684, 0.6615411639213562],
+      "cone": {
+        "center_dir_deg": 83.53383195929608,
+        "azimuth_spread_deg": 127.97408319935606,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2918.401829962918,
+        "footprint_semi_minor_m": 522.4565333874896,
+        "footprint_aspect": 4.400631411524429,
+        "wind_speed_ms": 5.87428219883447,
+        "mass_total_g": 409804.4,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Charsonville": {
+      "name": "Charsonville",
+      "origin": { "lat": 47.90819449999999, "lng": 1.6031945 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [10.25429630279541, -0.4759065508842468],
+      "cone": {
+        "center_dir_deg": 92.65721643688958,
+        "azimuth_spread_deg": 55.152264676514086,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2222.9734053977318,
+        "footprint_semi_minor_m": 532.4373460792924,
+        "footprint_aspect": 5.121353948137532,
+        "wind_speed_ms": 10.265333882085773,
+        "mass_total_g": 1000.0,
+        "mass_source": "default",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Chelyabinsk": {
+      "name": "Chelyabinsk",
+      "origin": { "lat": 54.95127794762487, "lng": 60.381463124054704 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [11.880252838134766, -1.8174525499343872],
+      "cone": {
+        "center_dir_deg": 98.69773050272876,
+        "azimuth_spread_deg": 74.01496465658147,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2713.996458101297,
+        "footprint_semi_minor_m": 621.9133800736956,
+        "footprint_aspect": 4.248116553637596,
+        "wind_speed_ms": 12.018466677129497,
+        "mass_total_g": 667849.2000000001,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Dhofar 2115": {
+      "name": "Dhofar 2115",
+      "origin": { "lat": 19.418845937427953, "lng": 54.08029873251584 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [-0.4142991304397583, 0.07669802755117416],
+      "cone": {
+        "center_dir_deg": 280.48826343407796,
+        "azimuth_spread_deg": 180.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2562.704130566779,
+        "footprint_semi_minor_m": 560.8445315449973,
+        "footprint_aspect": 5.199858817871542,
+        "wind_speed_ms": 0.4213387673990853,
+        "mass_total_g": 167423.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Draveil": {
+      "name": "Draveil",
+      "origin": { "lat": 48.6750091648999, "lng": 2.3714148286873447 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [10.25429630279541, -0.4759065508842468],
+      "cone": {
+        "center_dir_deg": 92.65721643688958,
+        "azimuth_spread_deg": 55.152264676514086,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2331.661824265108,
+        "footprint_semi_minor_m": 471.9955878461544,
+        "footprint_aspect": 4.186757172580965,
+        "wind_speed_ms": 10.265333882085773,
+        "mass_total_g": 7641.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Junction City": {
+      "name": "Junction City",
+      "origin": { "lat": 32.63440445401886, "lng": -84.40987494909778 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [11.955780982971191, 1.0309242010116577],
+      "cone": {
+        "center_dir_deg": 85.07168451536398,
+        "azimuth_spread_deg": 86.72194201761235,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2425.9889889694073,
+        "footprint_semi_minor_m": 448.1292886095356,
+        "footprint_aspect": 6.045809933725814,
+        "wind_speed_ms": 12.000145983320666,
+        "mass_total_g": 1950.8,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Ko\u0161ice": {
+      "name": "Ko\u0161ice",
+      "origin": { "lat": 48.76066815570696, "lng": 21.17008728150829 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [8.78936767578125, -1.4838253259658813],
+      "cone": {
+        "center_dir_deg": 99.58234962553452,
+        "azimuth_spread_deg": 77.0673023753536,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2334.277907308713,
+        "footprint_semi_minor_m": 368.9772434966523,
+        "footprint_aspect": 5.162911625164835,
+        "wind_speed_ms": 8.91373780958617,
+        "mass_total_g": 4313.23,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Ksar El Goraane": {
+      "name": "Ksar El Goraane",
+      "origin": { "lat": 32.18747209459459, "lng": -3.696865761261261 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [6.479233264923096, 0.3877544701099396],
+      "cone": {
+        "center_dir_deg": 86.57517680732856,
+        "azimuth_spread_deg": 107.50627527081497,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 1738.6903661299868,
+        "footprint_semi_minor_m": 398.7862615714951,
+        "footprint_aspect": 4.5972559927216405,
+        "wind_speed_ms": 6.490825620086881,
+        "mass_total_g": 222.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "McDonough": {
+      "name": "McDonough",
+      "origin": { "lat": 33.392202094286894, "lng": -84.20054295010004 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [11.955780982971191, 1.0309242010116577],
+      "cone": {
+        "center_dir_deg": 85.07168451536398,
+        "azimuth_spread_deg": 86.72194201761235,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 1873.1737722865266,
+        "footprint_semi_minor_m": 378.20940598254447,
+        "footprint_aspect": 6.307174141743737,
+        "wind_speed_ms": 12.000145983320666,
+        "mass_total_g": 3899.7999999999984,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Moss": {
+      "name": "Moss",
+      "origin": { "lat": 59.437489982362465, "lng": 10.698125484872632 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [12.736371040344238, -0.5050956606864929],
+      "cone": {
+        "center_dir_deg": 92.27103091092383,
+        "azimuth_spread_deg": 75.22197699781299,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2131.757013227786,
+        "footprint_semi_minor_m": 399.5912003216122,
+        "footprint_aspect": 5.438545110493603,
+        "wind_speed_ms": 12.746382581099773,
+        "mass_total_g": 3764.7,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Motopi Pan": {
+      "name": "Motopi Pan",
+      "origin": { "lat": -21.23427824055527, "lng": 23.22645745241533 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [-1.2021138668060303, -0.39631080627441406],
+      "cone": {
+        "center_dir_deg": 251.75373571182217,
+        "azimuth_spread_deg": 180.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 1366.1311622559265,
+        "footprint_semi_minor_m": 327.64165480269673,
+        "footprint_aspect": 4.255510728474057,
+        "wind_speed_ms": 1.2657566922348158,
+        "mass_total_g": 214.67000000000002,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Mundrabilla": {
+      "name": "Mundrabilla",
+      "origin": { "lat": -30.766723943968664, "lng": 127.74983976160107 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [9.625134468078613, 0.7804407477378845],
+      "cone": {
+        "center_dir_deg": 85.36439204158172,
+        "azimuth_spread_deg": 30.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 3087.8441684836253,
+        "footprint_semi_minor_m": 643.592736796679,
+        "footprint_aspect": 3.9488833483409578,
+        "wind_speed_ms": 9.656723113423343,
+        "mass_total_g": 1640701.5,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Novo Mesto": {
+      "name": "Novo Mesto",
+      "origin": { "lat": 45.815987824701196, "lng": 15.116112239043826 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [6.854368686676025, -1.1922236680984497],
+      "cone": {
+        "center_dir_deg": 99.8671014543696,
+        "azimuth_spread_deg": 75.9316431521613,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 1603.5209511302892,
+        "footprint_semi_minor_m": 345.6022682937532,
+        "footprint_aspect": 4.520924272729047,
+        "wind_speed_ms": 6.957281607615071,
+        "mass_total_g": 251.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Puerto L\u00e1pice": {
+      "name": "Puerto L\u00e1pice",
+      "origin": { "lat": 39.35860457935154, "lng": -3.529580123933449 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [6.945432186126709, -0.8869957327842712],
+      "cone": {
+        "center_dir_deg": 97.27780385336985,
+        "azimuth_spread_deg": 33.32534799339746,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 1714.2052302750658,
+        "footprint_semi_minor_m": 475.4276921687917,
+        "footprint_aspect": 3.836296707756672,
+        "wind_speed_ms": 7.001841877824887,
+        "mass_total_g": 468.79999999999984,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Ramlat Fasad 517": {
+      "name": "Ramlat Fasad 517",
+      "origin": { "lat": 18.964449633259566, "lng": 53.46612611118138 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [-0.4142991304397583, 0.07669802755117416],
+      "cone": {
+        "center_dir_deg": 280.48826343407796,
+        "azimuth_spread_deg": 180.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 1243.1798357287275,
+        "footprint_semi_minor_m": 359.72191011384075,
+        "footprint_aspect": 3.311704448087916,
+        "wind_speed_ms": 0.4213387673990853,
+        "mass_total_g": 94.89,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Ramlat Fasad 601": {
+      "name": "Ramlat Fasad 601",
+      "origin": { "lat": 19.26353046737507, "lng": 53.93006619294945 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [-0.4142991304397583, 0.07669802755117416],
+      "cone": {
+        "center_dir_deg": 280.48826343407796,
+        "azimuth_spread_deg": 180.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2211.5065565774466,
+        "footprint_semi_minor_m": 401.78384632376526,
+        "footprint_aspect": 5.2119787454029565,
+        "wind_speed_ms": 0.4213387673990853,
+        "mass_total_g": 16534.9,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Saint-Pierre-le-Viger": {
+      "name": "Saint-Pierre-le-Viger",
+      "origin": { "lat": 49.80515705041247, "lng": 0.8412239986251145 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [10.25429630279541, -0.4759065508842468],
+      "cone": {
+        "center_dir_deg": 92.65721643688958,
+        "azimuth_spread_deg": 55.152264676514086,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2188.025953025166,
+        "footprint_semi_minor_m": 389.91817018258337,
+        "footprint_aspect": 5.334879961128529,
+        "wind_speed_ms": 10.265333882085773,
+        "mass_total_g": 872.8,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Sutter's Mill": {
+      "name": "Sutter's Mill",
+      "origin": { "lat": 38.80811864471164, "lng": -120.93990307512234 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [6.146848678588867, -1.7081276178359985],
+      "cone": {
+        "center_dir_deg": 105.52990563564842,
+        "azimuth_spread_deg": 71.3038462653213,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2109.481992765768,
+        "footprint_semi_minor_m": 417.53895286522805,
+        "footprint_aspect": 5.187260214775633,
+        "wind_speed_ms": 6.379768697710269,
+        "mass_total_g": 939.8,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Toulouse": {
+      "name": "Toulouse",
+      "origin": { "lat": 43.81472721993127, "lng": 1.1632721305841924 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [8.266374588012695, -1.2540283203125],
+      "cone": {
+        "center_dir_deg": 98.62613198908872,
+        "azimuth_spread_deg": 30.0,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 1915.7542901273703,
+        "footprint_semi_minor_m": 362.17719171073196,
+        "footprint_aspect": 5.577993629343839,
+        "wind_speed_ms": 8.360953047200292,
+        "mass_total_g": 2910.0,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Twannberg": {
+      "name": "Twannberg",
+      "origin": { "lat": 47.1268895375969, "lng": 7.14794732033419 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [7.588386535644531, -1.5566836595535278],
+      "cone": {
+        "center_dir_deg": 101.59283873919789,
+        "azimuth_spread_deg": 32.07589766216665,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2193.4354032953447,
+        "footprint_semi_minor_m": 477.6134902277836,
+        "footprint_aspect": 5.632604243685238,
+        "wind_speed_ms": 7.7464104093620145,
+        "mass_total_g": 152341.74999999997,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Villalbeto de la Pe\u00f1a": {
+      "name": "Villalbeto de la Pe\u00f1a",
+      "origin": { "lat": 42.83997535050232, "lng": -4.63186901396829 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [8.654962539672852, -1.1922932863235474],
+      "cone": {
+        "center_dir_deg": 97.84360323286653,
+        "azimuth_spread_deg": 30.910755964167894,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 1939.2462240500904,
+        "footprint_semi_minor_m": 337.20499520014033,
+        "footprint_aspect": 5.166257052997842,
+        "wind_speed_ms": 8.736700741341238,
+        "mass_total_g": 5405.099999999999,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    },
+    "Wadsworth": {
+      "name": "Wadsworth",
+      "origin": { "lat": 40.98362508702576, "lng": -81.77239396822473 },
+      "atmo_tier": "clim_annual",
+      "wind_enu_ms": [13.906832695007324, 0.6200591921806335],
+      "cone": {
+        "center_dir_deg": 87.4470635029062,
+        "azimuth_spread_deg": 48.12879278352315,
+        "theta0_deg": 45.0,
+        "theta_min_deg": 20.0,
+        "theta_max_deg": 70.0,
+        "footprint_semi_major_m": 2045.201718956121,
+        "footprint_semi_minor_m": 449.18000849609007,
+        "footprint_aspect": 5.66113256466265,
+        "wind_speed_ms": 13.920649015356014,
+        "mass_total_g": 1381.8899999999994,
+        "mass_source": "reported",
+        "confidence_tier": "prior_azimuth"
+      }
+    }
+  }
+}

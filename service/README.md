@@ -1,4 +1,4 @@
-# Paradigm Service
+# Deep Scatter Service
 
 Python middleware that fetches NASA's [Meteorite Landings](https://data.nasa.gov/dataset/meteorite-landings)
 dataset and serves globe-ready landing locations to the frontend.
@@ -49,7 +49,7 @@ uv run uvicorn app.main:app --reload --port 8000
 ```
 
 The cache is warmed at startup, so the first request is fast. The parsed
-snapshot is held in memory for `PARADIGM_CACHE_TTL_SECONDS` (default 6h);
+snapshot is held in memory for `DEEP_SCATTER_CACHE_TTL_SECONDS` (default 6h);
 the dataset is effectively static.
 
 ### Tests
@@ -61,20 +61,20 @@ uv run pytest
 ### Docker
 
 ```bash
-docker build -t paradigm-service .
-docker run -p 8000:8000 paradigm-service
+docker build -t deep-scatter-service .
+docker run -p 8000:8000 deep-scatter-service
 ```
 
 ## Configuration
 
-Environment variables (prefix `PARADIGM_`):
+Environment variables (prefix `DEEP_SCATTER_`):
 
-| Variable                         | Default                 | Notes                                    |
-| -------------------------------- | ----------------------- | ---------------------------------------- |
-| `PARADIGM_NASA_DATASET_URL`      | NASA legacy JSON export | Source dataset (Socrata-shaped JSON).    |
-| `PARADIGM_CACHE_TTL_SECONDS`     | `21600`                 | How long a fetched snapshot stays fresh. |
-| `PARADIGM_FETCH_TIMEOUT_SECONDS` | `60`                    | Upstream fetch budget (~12 MB payload).  |
-| `PARADIGM_CORS_ORIGINS`          | localhost 5173/3000     | Allowed browser origins (JSON list).     |
+| Variable                             | Default                 | Notes                                    |
+| ------------------------------------ | ----------------------- | ---------------------------------------- |
+| `DEEP_SCATTER_NASA_DATASET_URL`      | NASA legacy JSON export | Source dataset (Socrata-shaped JSON).    |
+| `DEEP_SCATTER_CACHE_TTL_SECONDS`     | `21600`                 | How long a fetched snapshot stays fresh. |
+| `DEEP_SCATTER_FETCH_TIMEOUT_SECONDS` | `60`                    | Upstream fetch budget (~12 MB payload).  |
+| `DEEP_SCATTER_CORS_ORIGINS`          | localhost 5173/3000     | Allowed browser origins (JSON list).     |
 
 ## How it parses
 

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Playwright config for paradigm's end-to-end journeys.
+ * Playwright config for Deep Scatter's end-to-end journeys.
  *
  * Live target — the "live-parity" idea, adapted from oracle to a web app: we do
  * NOT test a mocked or dev-only build. We drive the **local docker prod stack**,
@@ -15,7 +15,7 @@ import { defineConfig, devices } from "@playwright/test";
  * Targeting a deployed origin instead: set E2E_BASE_URL (e.g. a Railway preview).
  * That suppresses the local `webServer` so we test the remote as-is.
  *
- * Stadia caveat: terrain-tile journeys need STADIA_KEY in the environment; the
+ * Stadia caveat: dark-basemap tile journeys need STADIA_KEY in the environment; the
  * landings/globe journeys do not, so the default suite is green without secrets.
  */
 
@@ -43,7 +43,18 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        launchOptions: {
+          args: [
+            "--headless=new",
+            "--use-angle=metal",
+            "--ignore-gpu-blocklist",
+            "--enable-gpu",
+            "--enable-zero-copy",
+          ],
+        },
+      },
     },
     // Future: a dedicated `deployed` project pinned to a Railway preview URL.
     // For now any external target is reached by setting E2E_BASE_URL, which the

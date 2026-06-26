@@ -39,5 +39,11 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
+# model (synthetic generator)
+era5_cache/
+model/out/
+model/synthetic/_generated/
+model/training/_generated/
+
 # claude
 .claude/settings.local.json

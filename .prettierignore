@@ -6,7 +6,9 @@ playwright-report
 test-results
 bun.lock
 service/uv.lock
+model
 e2e/invariants/py
+e2e/invariants/model
 e2e/fixtures/*.golden.json
 _sample_data
 .claude

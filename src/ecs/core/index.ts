@@ -1,5 +1,5 @@
 /**
- * The ECS runtime engine — the generic machinery that powers Paradigm's ECS,
+ * The ECS runtime engine — the generic machinery that powers Deep Scatter's ECS,
  * with no knowledge of any particular component, system, or entity. The actual
  * application content lives one level up in ../components, ../entities, and
  * ../systems and pulls the engine in from here.

@@ -1,1 +1,1 @@
-"""Paradigm service: NASA meteorite landing middleware for the globe frontend."""
+"""Deep Scatter service: NASA meteorite landing middleware for the globe frontend."""

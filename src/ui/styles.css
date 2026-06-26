@@ -1,0 +1,446 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05060f;
+}
+
+#root {
+  position: relative;
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  max-width: 92vw;
+  height: 100vh;
+  padding: 18px 18px 14px;
+  background: rgba(9, 12, 26, 0.82);
+  border-right: 1px solid rgba(120, 150, 220, 0.22);
+  backdrop-filter: blur(12px);
+  color: #e6ecff;
+  user-select: none;
+}
+
+.panel__head {
+  flex: 0 0 auto;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+.panel__subtitle {
+  margin: 2px 0 12px;
+  font-size: 11px;
+  opacity: 0.55;
+  letter-spacing: 0.02em;
+}
+
+.panel__search {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(120, 150, 220, 0.3);
+  background: rgba(5, 8, 20, 0.6);
+  color: #e6ecff;
+  font-size: 13px;
+}
+
+.panel__search::placeholder {
+  color: rgba(230, 236, 255, 0.4);
+}
+
+.panel__search:focus {
+  outline: none;
+  border-color: rgba(255, 159, 69, 0.6);
+}
+
+/* Data-availability filter chips. */
+.sites__filters {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.sites__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 150, 220, 0.28);
+  background: rgba(5, 8, 20, 0.4);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sites__chip:has(input:checked) {
+  border-color: rgba(255, 159, 69, 0.6);
+  background: rgba(255, 159, 69, 0.14);
+}
+
+.sites__chip input {
+  margin: 0;
+}
+
+/* The scrollable table fills the remaining height below the filters. Only the
+   vertical axis scrolls: the four narrow columns (name/year/class/mass) fit the
+   drawer width, so there is never a horizontal overflow to scroll. */
+.sites__table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(120, 150, 220, 0.16);
+}
+
+.sites__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.sites__table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgba(13, 18, 36, 0.96);
+}
+
+.sites__th {
+  padding: 7px 8px;
+  text-align: left;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+  white-space: nowrap;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(120, 150, 220, 0.2);
+}
+
+.sites__th:hover {
+  opacity: 1;
+}
+
+.sites__sort {
+  margin-left: 4px;
+  font-size: 9px;
+  color: #ff9f45;
+}
+
+.panel__site {
+  cursor: pointer;
+}
+
+.panel__site:hover {
+  background: rgba(255, 159, 69, 0.14);
+}
+
+.panel__site:focus-visible {
+  outline: none;
+  background: rgba(255, 159, 69, 0.2);
+}
+
+.panel__site--selected {
+  background: rgba(255, 159, 69, 0.12);
+  box-shadow: inset 3px 0 0 #ff9f45;
+}
+
+.panel__site--selected:hover {
+  background: rgba(255, 159, 69, 0.2);
+}
+
+.panel__site--selected:focus-visible {
+  background: rgba(255, 159, 69, 0.24);
+}
+
+.sites__td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(120, 150, 220, 0.08);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.sites__td:first-child {
+  font-weight: 500;
+}
+
+.panel__list-meta {
+  flex: 0 0 auto;
+  margin: 8px 0 4px;
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+.panel__count {
+  opacity: 0.5;
+}
+
+/* Tie the metbull count to its amber marker colour (see MetbullPoints). */
+.panel__count--metbull {
+  color: #ffb340;
+  opacity: 0.75;
+}
+
+.panel__attribution {
+  margin: 6px 0 0;
+  font-size: 10px;
+  opacity: 0.4;
+  letter-spacing: 0.01em;
+}
+
+.props {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 244px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(12, 16, 32, 0.72);
+  border: 1px solid rgba(255, 159, 69, 0.28);
+  backdrop-filter: blur(10px);
+  color: #e6ecff;
+  user-select: none;
+}
+
+.props__title {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+}
+
+.props__coords {
+  margin: 2px 0 12px;
+  font-size: 11px;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.props__lead {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffc98a;
+  letter-spacing: 0.02em;
+}
+
+.props__section {
+  margin: 0 0 12px;
+}
+
+.props__label {
+  margin: 0 0 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.5;
+}
+
+.props__rows {
+  margin: 0;
+}
+
+.props__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.props__row dt {
+  opacity: 0.7;
+}
+
+.props__row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.props__formula {
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 159, 69, 0.1);
+  border: 1px solid rgba(255, 159, 69, 0.25);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  color: #ffe9d6;
+  text-align: center;
+}
+
+.props__note {
+  margin: 10px 0 0;
+  font-size: 10px;
+  opacity: 0.45;
+  line-height: 1.4;
+}
+
+.props__warning {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 196, 0, 0.1);
+  border: 1px solid rgba(255, 196, 0, 0.3);
+  font-size: 11px;
+  line-height: 1.45;
+  color: #ffdf9e;
+}
+
+.props__heatmap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 11px;
+  color: #ff9f6b;
+}
+
+.props__heatmap--ready {
+  color: #ffc98a;
+}
+
+.props__heatmap--error {
+  color: #9aa0a6;
+}
+
+.props__spinner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 159, 107, 0.3);
+  border-top-color: #ff9f6b;
+  animation: props-spin 0.8s linear infinite;
+}
+
+@keyframes props-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.props__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.props__close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: -2px -4px 0 0;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 150, 220, 0.35);
+  background: rgba(12, 16, 32, 0.6);
+  color: #e6ecff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.props__close:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Site-level view toggle: a two-segment control flipping the scripted camera
+   between the entry-cone and strewn-field views. */
+.props__views {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(120, 150, 220, 0.1);
+  border: 1px solid rgba(120, 150, 220, 0.18);
+}
+
+.props__view {
+  flex: 1;
+  padding: 5px 0;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e6ecff;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.props__view:disabled {
+  cursor: default;
+}
+
+.props__view--active {
+  background: rgba(255, 159, 69, 0.18);
+  border-color: rgba(255, 159, 69, 0.5);
+  color: #ffe9d6;
+  opacity: 1;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 20;
+  /* Offset from the cursor; pointer-events off so it never eats the hover. */
+  transform: translate(12px, -50%);
+  pointer-events: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(12, 16, 32, 0.85);
+  border: 1px solid rgba(255, 159, 69, 0.45);
+  backdrop-filter: blur(6px);
+  color: #ffe9d6;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+}
+
+.tooltip__name {
+  font-weight: 600;
+}
+
+.tooltip__meta {
+  opacity: 0.6;
+  font-size: 11px;
+}

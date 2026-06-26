@@ -13,8 +13,8 @@ import pytest_asyncio
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.pool import StaticPool
 
-import app.tables  # noqa: F401 - register models on Base.metadata
-from app.db import Base
+import app.store.tables  # noqa: F401 - register models on Base.metadata
+from app.store.db import Base
 
 
 class FakeStorage:

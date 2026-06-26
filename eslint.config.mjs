@@ -33,7 +33,9 @@ export default [
       "playwright-report/**",
       "test-results/**",
       "service/**", // Python — linted by ruff
+      "model/**", // Python — linted by ruff
       "e2e/invariants/py/**", // Python
+      "e2e/invariants/model/**", // Python
       "_sample_data/**",
       ".claude/**",
     ],

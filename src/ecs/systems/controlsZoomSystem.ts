@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { world } from "../core";
 import { globe, viewer } from "../components";
+import { store } from "../../state/store";
+import { flySceneAtom } from "../../state/atoms";
 
 // three-globe renders at a radius of 100 world units (see Globe.tsx).
 const GLOBE_RADIUS = 100;
@@ -18,6 +20,13 @@ const _center = new THREE.Vector3();
  * full-speed drag sweeps across a huge ground distance, which feels frantic when
  * zoomed into a landing. Tying the speed to altitude gives fine control up close
  * and the normal feel when zoomed out.
+ *
+ * Exception: while a scripted scene is active (`flySceneAtom`), the orbit pivot is
+ * the impact site / uncertainty wedge, not the globe centre, so `cameraFlySystem`
+ * lets the user orbit *that*. There the drag→angle mapping is distance-independent
+ * — a small nearby object — so the altitude throttle (which would floor the speed,
+ * since the camera sits at the surface) is wrong and freezes the orbit. We restore
+ * full speed during a scene so the wedge can be circled freely.
  */
 export function controlsZoomSystem(): void {
   const globeMatch = world.first(globe);
@@ -28,6 +37,19 @@ export function controlsZoomSystem(): void {
   const [, viewerData] = viewerMatch;
   const { camera, controls } = viewerData;
   if (!controls) return;
+
+  // Pan is only meaningful when orbiting a local target (the wedge) during a
+  // scene; in the globe view dragging orbits the planet and a pan would slide it
+  // off-centre, so it stays off there. Enabling it in-scene makes the controls
+  // feel the same up close as they do zoomed out: orbit + zoom + pan throughout.
+  const inScene = store.get(flySceneAtom) !== null;
+  controls.enablePan = inScene;
+
+  // Orbiting the wedge in a scene: full speed, no globe-altitude throttle.
+  if (inScene) {
+    controls.rotateSpeed = 1;
+    return;
+  }
 
   const dist = camera.position.distanceTo(globeData.object.getWorldPosition(_center));
   const altitude = dist - GLOBE_RADIUS;

@@ -1,0 +1,7 @@
+# Staged at publish time by stage.sh from elsewhere in the repo — never committed
+# here (single source of truth lives under model/). The checkpoint is not staged at
+# all; it is pulled from the HF model repo at runtime.
+/training/
+/synthetic/
+/data/
+/field_predictor.pt

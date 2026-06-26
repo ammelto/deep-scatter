@@ -7,11 +7,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import db, tiles
-from .config import settings
-from .nasa import repository
-from .routes import router
-from .storage import get_storage
+from app.config import settings
+from app.routes import router
+from app.sources import tiles
+from app.sources.nasa import repository
+from app.store import db
+from app.store.storage import get_storage
 
 
 @asynccontextmanager
@@ -37,7 +38,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Paradigm Service",
+    title="Deep Scatter Service",
     summary="NASA meteorite landing middleware for the globe frontend.",
     version="0.1.0",
     lifespan=lifespan,

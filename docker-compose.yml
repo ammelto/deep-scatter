@@ -36,14 +36,17 @@ services:
       UVICORN_HOST: "0.0.0.0"
       # Tile cache: Postgres metadata + MinIO/S3 objects. Mirrors the prod env vars
       # the service reads (see config.py). Creds match the postgres/minio services.
-      DATABASE_URL: postgresql://paradigm:paradigm@postgres:5432/paradigm
+      DATABASE_URL: postgresql://deepscatter:deepscatter@postgres:5432/deepscatter
       S3_ENDPOINT_URL: http://minio:9000
-      S3_ACCESS_KEY: paradigm
-      S3_SECRET_KEY: paradigmsecret
-      S3_BUCKET: paradigm-tiles
+      S3_ACCESS_KEY: deepscatter
+      S3_SECRET_KEY: deepscattersecret
+      S3_BUCKET: deep-scatter-tiles
       S3_REGION: us-east-1
       # Real secret — supplied from the environment (.env / shell), never committed.
       STADIA_KEY: ${STADIA_KEY:-}
+      # Strewn-field inference engine (HF Gradio Space). Supplied from the environment,
+      # like STADIA_KEY; unset → the site-geometry route just omits the predicted heatmap.
+      DEEP_SCATTER_INFERENCE_URL: ${DEEP_SCATTER_INFERENCE_URL:-}
     # Override the image's 30s-interval healthcheck (kept for prod) with a fast
     # probe: Docker fires the FIRST check only after one full interval, so a 30s
     # interval makes `dev`/`web` block ~30s on `service_healthy` with no output —
@@ -73,16 +76,16 @@ services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_USER: paradigm
-      POSTGRES_PASSWORD: paradigm
-      POSTGRES_DB: paradigm
+      POSTGRES_USER: deepscatter
+      POSTGRES_PASSWORD: deepscatter
+      POSTGRES_DB: deepscatter
     # Not published to the host (avoids clashing with a local Postgres on 5432);
     # `service` reaches it over the compose network. Add a `ports` mapping to a
     # free host port if you want to inspect it directly.
     volumes:
-      - paradigm_pgdata:/var/lib/postgresql/data
+      - deep_scatter_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U paradigm -d paradigm"]
+      test: ["CMD-SHELL", "pg_isready -U deepscatter -d deepscatter"]
       interval: 2s
       timeout: 3s
       retries: 15
@@ -94,13 +97,13 @@ services:
     image: minio/minio
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: paradigm
-      MINIO_ROOT_PASSWORD: paradigmsecret
+      MINIO_ROOT_USER: deepscatter
+      MINIO_ROOT_PASSWORD: deepscattersecret
     ports:
       - "9000:9000" # S3 API
       - "9001:9001" # web console
     volumes:
-      - paradigm_minio:/data
+      - deep_scatter_minio:/data
     restart: unless-stopped
 
   # One-shot: wait for MinIO to accept connections, then create the bucket. Gating
@@ -113,10 +116,10 @@ services:
         condition: service_started
     entrypoint: >
       /bin/sh -c "
-      until mc alias set local http://minio:9000 paradigm paradigmsecret; do
+      until mc alias set local http://minio:9000 deepscatter deepscattersecret; do
         echo 'waiting for minio...'; sleep 1;
       done;
-      mc mb --ignore-existing local/paradigm-tiles;
+      mc mb --ignore-existing local/deep-scatter-tiles;
       "
 
   dev:
@@ -133,7 +136,7 @@ services:
     environment:
       NODE_ENV: development
       # Vite dev-proxy target for /api (see vite.config.ts).
-      PARADIGM_SERVICE: http://service:8000
+      DEEP_SCATTER_SERVICE: http://service:8000
     depends_on:
       service:
         condition: service_healthy
@@ -159,5 +162,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  paradigm_pgdata:
-  paradigm_minio:
+  deep_scatter_pgdata:
+  deep_scatter_minio:

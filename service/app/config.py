@@ -1,4 +1,4 @@
-"""Runtime configuration, sourced from the environment (prefix ``PARADIGM_``)."""
+"""Runtime configuration, sourced from the environment (prefix ``DEEP_SCATTER_``)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_prefix="PARADIGM_", env_file=".env", extra="ignore"
+        env_prefix="DEEP_SCATTER_", env_file=".env", extra="ignore"
     )
 
     # The NASA "Meteorite Landings" dataset, exported in the classic Socrata
@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     ]
 
     # --- Tile cache: Postgres metadata + S3 object storage -----------------
-    # These are read WITHOUT the PARADIGM_ prefix (via validation_alias) because
+    # These are read WITHOUT the DEEP_SCATTER_ prefix (via validation_alias) because
     # Railway/MinIO inject them under their conventional plain names. The cache is
     # optional: when DATABASE_URL is unset the tile route falls back to proxying
     # Stadia directly (see tiles.py), so the app still runs without the infra.
@@ -46,18 +46,33 @@ class Settings(BaseSettings):
     # S3-compatible object storage (Railway-hosted MinIO in prod, the MinIO
     # container in dev). Endpoint is the bucket service's URL; keys authenticate.
     s3_endpoint_url: str | None = Field(default=None, validation_alias="S3_ENDPOINT_URL")
-    s3_bucket: str = Field(default="paradigm-tiles", validation_alias="S3_BUCKET")
+    s3_bucket: str = Field(default="deep-scatter-tiles", validation_alias="S3_BUCKET")
     s3_access_key: str | None = Field(default=None, validation_alias="S3_ACCESS_KEY")
     s3_secret_key: str | None = Field(default=None, validation_alias="S3_SECRET_KEY")
     s3_region: str = Field(default="us-east-1", validation_alias="S3_REGION")
 
-    # Stadia Maps terrain tiles. The key moved here from the frontend so it stays
-    # server-side and the service can fetch tiles to populate the cache.
+    # Stadia Maps street/POI basemap. The key moved here from the frontend so it stays
+    # server-side and the service can fetch tiles to populate the cache. A single "Alidade Smooth
+    # Dark" style (served 1x) backs every view — cone fly-in and top-down field alike
+    # (see tileSources.ts).
     stadia_key: str | None = Field(default=None, validation_alias="STADIA_KEY")
-    stadia_terrain_url: str = "https://tiles.stadiamaps.com/tiles/stamen_terrain"
+    stadia_tile_url_dark: str = "https://tiles.stadiamaps.com/tiles/alidade_smooth_dark"
 
     # Cache-Control returned with cached tiles, so the browser/CDN holds them too.
     tile_cache_control: str = "public, max-age=86400"
+
+    # --- Strewn-field inference engine (Hugging Face Space) ----------------
+    # Inference (the torch field-predictor) is hosted off the service as a Gradio
+    # Space; the site-geometry route calls it for a predicted heatmap. A Space id
+    # ("user/strewnfield-inference") or full URL. Unset → the route simply omits the
+    # heatmap (the service stays fully functional without it).
+    inference_url: str | None = None
+
+    # Per-request budget for the Space call. The Space cold-starts when idle, so the
+    # first call after a nap can be slow; this is generous because the heatmap is fetched
+    # on its own endpoint (it never blocks the scene), and bounded so a dead Space can't
+    # hang a worker forever.
+    inference_timeout_seconds: float = 90.0
 
 
 settings = Settings()

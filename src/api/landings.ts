@@ -5,6 +5,18 @@
  * override the origin with `VITE_SERVICE_URL` when not using the proxy.
  */
 
+/** One stone of a strewn field: where a fragment fell and how heavy it was. */
+export type StrewnfieldStone = {
+  lat: number;
+  lng: number;
+  mass: number | null;
+};
+
+/** The mapped footprint of a fall — its recovered stones. */
+export type Strewnfield = {
+  stones: StrewnfieldStone[];
+};
+
 /** One meteorite landing, mirroring the service's `Landing` model. */
 export type Landing = {
   id: string;
@@ -15,6 +27,10 @@ export type Landing = {
   recclass: string | null;
   fall: string | null;
   year: number | null;
+  // Strewnfield geometry from the Meteoritical Bulletin scrape; present for only
+  // a handful of falls. `has_strewnfield` is the cheap key the UI filter uses.
+  has_strewnfield: boolean;
+  strewnfield: Strewnfield | null;
 };
 
 type LandingsResponse = {

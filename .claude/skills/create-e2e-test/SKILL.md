@@ -69,7 +69,7 @@ Author it under `e2e/journeys/<journey>/<user_action>.spec.ts`:
 const globe = new GlobePage(page)
 const landingsCountPromise = globe.waitForLandings() // start listening before navigation
 await globe.goto()
-await expect(globe.title).toHaveText("Paradigm")
+await expect(globe.title).toHaveText("Deep Scatter")
 await expect(globe.canvas).toBeVisible()
 expect(await landingsCountPromise).toBeGreaterThan(0)
 await expect(globe.landingsCount).toBeVisible({ timeout: scaleTimeout(15_000) })
@@ -95,7 +95,7 @@ Semantic examples that are **invariant** tests:
 | Does the terrain-tile cache pipeline behave (cache + tiles)?          | `invariants/py/test_cache.py`, `test_tiles.py`     |
 
 Author it as a plain pytest that imports the unit under test directly (e.g.
-`from app.nasa import parse_landings`) and asserts against a small fixture in the real
+`from app.sources.nasa import parse_landings`) and asserts against a small fixture in the real
 upstream shape. State in the journey's `_JOURNEY.md` under "Related invariants" which journey
 property it protects.
 

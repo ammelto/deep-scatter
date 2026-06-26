@@ -1,6 +1,6 @@
-# `e2e/` — Paradigm testing suite
+# `e2e/` — Deep Scatter testing suite
 
-The bones of paradigm's testing strategy, modeled on the journey-oriented oracle
+The bones of Deep Scatter's testing strategy, modeled on the journey-oriented oracle
 suite (`the-drug-app/oracle`) and adapted to a browser web app. Tests are organized
 around **user journeys** — what a person does and what the app should do back — not
 around implementation directories.
@@ -63,7 +63,7 @@ bunx playwright install --with-deps chromium
 
 ## Notes
 
-- **Stadia secret:** terrain-tile journeys need `STADIA_KEY` in the environment; the
+- **Stadia secret:** dark-basemap tile journeys need `STADIA_KEY` in the environment; the
   landings/globe journeys do not, so the default suite is green without secrets.
 - **Timeouts:** set `E2E_TIMEOUT_SCALE=1.5` (or higher) to inflate waits on a cold
   docker build or slow upstream NASA fetch without editing specs (`utils/timeouts.ts`).
