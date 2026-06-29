@@ -84,6 +84,13 @@ export type PendingSite = {
 export const flySceneAtom = atom<FlyScene | null>(null);
 
 /**
+ * Whether the mobile bottom sheet is expanded to its full-screen `list` detent, so it covers
+ * the whole viewport. Published by `MobileDrawer`; read by the fixed `ExitButton` so it hides
+ * itself when the sheet would otherwise overlap it. Always `false` on desktop (no drawer).
+ */
+export const drawerCoversScreenAtom = atom(false);
+
+/**
  * Whether the active scene's camera has finished easing into its current phase and handed
  * control back to the user (orbit/zoom/pan) — published every frame by `cameraFlySystem`.
  * `false` while a phase tweens (the initial cone dive, a view toggle, the exit pull-back) and

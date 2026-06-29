@@ -3,7 +3,7 @@ import { store } from "../state/store";
 import { Scene } from "../scene/Scene";
 import { SiteTable } from "./SiteTable";
 import { LandingTooltip } from "./LandingTooltip";
-import { PropertiesPanel } from "./PropertiesPanel";
+import { PropertiesPanel, ExitButton } from "./PropertiesPanel";
 import { MobileDrawer } from "./MobileDrawer";
 import { useIsMobile } from "./useIsMobile";
 import { useLandings } from "../api/useLandings";
@@ -28,7 +28,10 @@ function DeepScatter() {
       <Scene />
       <LandingTooltip />
       {isMobile ? (
-        <MobileDrawer />
+        <>
+          <ExitButton />
+          <MobileDrawer />
+        </>
       ) : (
         <>
           <SiteTable />

@@ -1,5 +1,6 @@
 import { useAtom, useAtomValue } from "jotai";
 import {
+  drawerCoversScreenAtom,
   flySceneAtom,
   sceneTilesLoadingAtom,
   siteGeometryAtom,
@@ -14,6 +15,7 @@ import {
   CONE_THETA_MIN_DEG,
   coneRimRadiusKm,
 } from "../scene/cone/coneModel";
+import { useIsMobile } from "./useIsMobile";
 
 /** The two camera views the panel toggles between (exit isn't a view). */
 const VIEWS: { phase: Exclude<FlyPhase, "exit">; label: string }[] = [
@@ -42,13 +44,13 @@ const VIEWS: { phase: Exclude<FlyPhase, "exit">; label: string }[] = [
 export function PropertiesPanel() {
   const [scene, setScene] = useAtom(flySceneAtom);
   const bundle = useAtomValue(siteGeometryAtom);
+  const isMobile = useIsMobile();
 
   if (!scene) return null;
 
   const title = scene.siteName ?? "Impact site";
   const { lat, lng } = scene.target;
-  const { phase } = scene;
-  const exiting = phase === "exit";
+  const exiting = scene.phase === "exit";
 
   return (
     <div className="props" data-testid="properties-panel">
@@ -59,17 +61,20 @@ export function PropertiesPanel() {
             {fmtLat(lat)} · {fmtLng(lng)}
           </p>
         </div>
-        <button
-          type="button"
-          className="props__close"
-          aria-label="Exit scene"
-          disabled={exiting}
-          onClick={() => {
-            setScene({ ...scene, phase: "exit" });
-          }}
-        >
-          ×
-        </button>
+        {/* On mobile the fixed upper-left ExitButton handles exit; on desktop it lives here. */}
+        {!isMobile && (
+          <button
+            type="button"
+            className="props__close"
+            aria-label="Exit scene"
+            disabled={exiting}
+            onClick={() => {
+              setScene({ ...scene, phase: "exit" });
+            }}
+          >
+            ×
+          </button>
+        )}
       </div>
 
       <ViewToggle />
@@ -124,6 +129,34 @@ export function ViewToggle() {
         );
       })}
     </div>
+  );
+}
+
+/**
+ * The scene's exit control: a fixed square button in the screen's upper-left that flies the
+ * camera back out to the globe (`flySceneAtom.phase = "exit"`). Lives at the app root rather
+ * than inside the panel so it stays reachable in every layout — including the mobile drawer's
+ * minimized detent, where the panel isn't shown. Renders nothing when no scene is active.
+ */
+export function ExitButton() {
+  const [scene, setScene] = useAtom(flySceneAtom);
+  const drawerCoversScreen = useAtomValue(drawerCoversScreenAtom);
+  // Hidden while the mobile sheet is expanded full-screen, where it would overlap the list.
+  if (!scene || drawerCoversScreen) return null;
+
+  const exiting = scene.phase === "exit";
+  return (
+    <button
+      type="button"
+      className="exit-button"
+      aria-label="Exit scene"
+      disabled={exiting}
+      onClick={() => {
+        setScene({ ...scene, phase: "exit" });
+      }}
+    >
+      ×
+    </button>
   );
 }
 

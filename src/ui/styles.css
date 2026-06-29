@@ -47,6 +47,19 @@ body,
   flex: 0 0 auto;
 }
 
+.panel__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.panel__logo {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+}
+
 .panel__title {
   margin: 0;
   font-size: 18px;
@@ -54,7 +67,7 @@ body,
 }
 
 .panel__subtitle {
-  margin: 2px 0 12px;
+  margin: 2px 0 0;
   font-size: 11px;
   opacity: 0.55;
   letter-spacing: 0.02em;
@@ -65,7 +78,7 @@ body,
   width: 100%;
   margin: 0 0 10px;
   padding: 8px 11px;
-  border-radius: 8px;
+  border-radius: 3px;
   border: 1px solid rgba(120, 150, 220, 0.3);
   background: rgba(5, 8, 20, 0.6);
   color: #e6ecff;
@@ -91,11 +104,13 @@ body,
 }
 
 .sites__chip {
+  flex: 1 1 auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 9px;
-  border-radius: 999px;
+  white-space: nowrap;
+  border-radius: 3px;
   border: 1px solid rgba(120, 150, 220, 0.28);
   background: rgba(5, 8, 20, 0.4);
   font-size: 12px;
@@ -119,14 +134,30 @@ body,
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  border-radius: 8px;
+  border-radius: 3px;
   border: 1px solid rgba(120, 150, 220, 0.16);
 }
 
 .sites__table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 12px;
+}
+
+/* Fixed column widths so every row lands on the same grid: Name takes the
+   remaining space, the other three are pinned. With table-layout: fixed these
+   widths hold regardless of cell content (long values ellipsis via .sites__td). */
+.sites__col--year {
+  width: 56px;
+}
+
+.sites__col--class {
+  width: 92px;
+}
+
+.sites__col--mass {
+  width: 80px;
 }
 
 .sites__table thead {
@@ -197,6 +228,14 @@ body,
   font-weight: 500;
 }
 
+/* Mass is the last column: right-align it and use tabular figures so the numbers
+   stack by magnitude (decimals line up) for a clean justified edge. */
+.sites__th:last-child,
+.sites__td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .panel__list-meta {
   flex: 0 0 auto;
   margin: 8px 0 4px;
@@ -230,7 +269,7 @@ body,
   max-height: calc(100vh - 32px);
   overflow-y: auto;
   padding: 16px 18px;
-  border-radius: 12px;
+  border-radius: 3px;
   background: rgba(12, 16, 32, 0.72);
   border: 1px solid rgba(255, 159, 69, 0.28);
   backdrop-filter: blur(10px);
@@ -275,9 +314,12 @@ body,
   margin: 0;
 }
 
+/* Two-column grid: the term flexes on the left, the value is a fixed right-aligned
+   column flush to the panel edge. A grid (vs. space-between) keeps every value's
+   right edge on the same line and stops a long term from shoving the value. */
 .props__row {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 12px;
   font-size: 12px;
   line-height: 1.6;
@@ -285,10 +327,16 @@ body,
 
 .props__row dt {
   opacity: 0.7;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .props__row dd {
   margin: 0;
+  text-align: right;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
 }
@@ -296,7 +344,7 @@ body,
 .props__formula {
   margin: 0 0 12px;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: 3px;
   background: rgba(255, 159, 69, 0.1);
   border: 1px solid rgba(255, 159, 69, 0.25);
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
@@ -315,7 +363,7 @@ body,
 .props__warning {
   margin: 0 0 12px;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: 3px;
   background: rgba(255, 196, 0, 0.1);
   border: 1px solid rgba(255, 196, 0, 0.3);
   font-size: 11px;
@@ -367,7 +415,7 @@ body,
   width: 24px;
   height: 24px;
   margin: -2px -4px 0 0;
-  border-radius: 50%;
+  border-radius: 3px;
   border: 1px solid rgba(120, 150, 220, 0.35);
   background: rgba(12, 16, 32, 0.6);
   color: #e6ecff;
@@ -381,6 +429,30 @@ body,
   cursor: default;
 }
 
+/* Mobile scene exit control: a fixed square button pinned to the screen's upper-left, above
+   the drawer/tooltip. On desktop the × lives in the panel header (.props__close) instead. */
+.exit-button {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 30;
+  width: 36px;
+  height: 36px;
+  border-radius: 3px;
+  border: 1px solid rgba(120, 150, 220, 0.35);
+  background: rgba(12, 16, 32, 0.72);
+  backdrop-filter: blur(10px);
+  color: #e6ecff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.exit-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 /* Site-level view toggle: a two-segment control flipping the scripted camera
    between the entry-cone and strewn-field views. */
 .props__views {
@@ -388,7 +460,7 @@ body,
   gap: 4px;
   margin: 0 0 14px;
   padding: 3px;
-  border-radius: 9px;
+  border-radius: 3px;
   background: rgba(120, 150, 220, 0.1);
   border: 1px solid rgba(120, 150, 220, 0.18);
 }
@@ -396,7 +468,7 @@ body,
 .props__view {
   flex: 1;
   padding: 5px 0;
-  border-radius: 6px;
+  border-radius: 2px;
   border: 1px solid transparent;
   background: transparent;
   color: #e6ecff;
@@ -439,7 +511,7 @@ body,
   flex-direction: column;
   background: rgba(9, 12, 26, 0.92);
   border-top: 1px solid rgba(120, 150, 220, 0.22);
-  border-radius: 16px 16px 0 0;
+  border-radius: 3px 3px 0 0;
   backdrop-filter: blur(12px);
   box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.45);
   color: #e6ecff;
@@ -457,6 +529,12 @@ body,
 /* Full-screen list detent: square off the rounded top. */
 .mdrawer--list {
   border-radius: 0;
+}
+
+/* The full detent's panel wrapper. The sheet is sized to fit this content (no inner
+   scroll), and touch-action:none lets a drag anywhere on it move the sheet. */
+.mdrawer__full {
+  touch-action: none;
 }
 
 /* The minimized bar shown when a site is focused: just its name + the camera-view
@@ -496,7 +574,7 @@ body,
 .mdrawer__grip-bar {
   width: 40px;
   height: 5px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgba(230, 236, 255, 0.32);
 }
 
@@ -510,9 +588,9 @@ body,
 /* The peek prompt shown when no site is focused: tap or swipe up for the list. */
 .mdrawer__peek {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
   width: 100%;
   padding: 0 18px;
   border: none;
@@ -521,6 +599,19 @@ body,
   text-align: left;
   cursor: pointer;
   touch-action: none;
+}
+
+.mdrawer__peek-logo {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+}
+
+.mdrawer__peek-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .mdrawer__peek-title {
@@ -577,7 +668,7 @@ body,
   transform: translate(12px, -50%);
   pointer-events: none;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: 3px;
   background: rgba(12, 16, 32, 0.85);
   border: 1px solid rgba(255, 159, 69, 0.45);
   backdrop-filter: blur(6px);

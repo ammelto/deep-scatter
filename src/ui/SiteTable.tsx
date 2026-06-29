@@ -120,8 +120,19 @@ export function SiteTable({ onPick }: { onPick?: () => void } = {}) {
   return (
     <div className="panel">
       <header className="panel__head">
-        <h1 className="panel__title">Deep Scatter</h1>
-        <p className="panel__subtitle">Find a meteorite site · sort, filter, fly in</p>
+        <div className="panel__brand">
+          <img
+            className="panel__logo"
+            src="/brand/logo-light.png"
+            alt="Deep Scatter logo"
+            width={36}
+            height={36}
+          />
+          <div>
+            <h1 className="panel__title">Deep Scatter</h1>
+            <p className="panel__subtitle">Find a meteorite site · sort, filter, fly in</p>
+          </div>
+        </div>
       </header>
 
       <input
@@ -165,6 +176,12 @@ export function SiteTable({ onPick }: { onPick?: () => void } = {}) {
 
       <div className="sites__table-wrap">
         <table className="sites__table">
+          <colgroup>
+            <col className="sites__col--name" />
+            <col className="sites__col--year" />
+            <col className="sites__col--class" />
+            <col className="sites__col--mass" />
+          </colgroup>
           <thead>
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
