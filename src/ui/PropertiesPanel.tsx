@@ -72,26 +72,7 @@ export function PropertiesPanel() {
         </button>
       </div>
 
-      <div className="props__views" role="group" aria-label="Camera view">
-        {VIEWS.map((view) => {
-          const active = phase === view.phase;
-          return (
-            <button
-              key={view.phase}
-              type="button"
-              data-testid={`view-toggle-${view.phase}`}
-              className={"props__view" + (active ? " props__view--active" : "")}
-              aria-pressed={active}
-              disabled={exiting || active}
-              onClick={() => {
-                setScene({ ...scene, phase: view.phase });
-              }}
-            >
-              {view.label}
-            </button>
-          );
-        })}
-      </div>
+      <ViewToggle />
 
       {bundle?.recoverable === false && (
         <p className="props__warning" data-testid="recoverability-warning">
@@ -106,6 +87,42 @@ export function PropertiesPanel() {
         <PriorConeMath />
       )}
       <HeatmapStatus />
+    </div>
+  );
+}
+
+/**
+ * The scene's camera-view switcher (cone ⇄ field), setting `flySceneAtom.phase`. Shared by
+ * the desktop `PropertiesPanel` and the mobile drawer's minimized bar, so both flip the
+ * scripted camera the same way. Renders nothing when no scene is active.
+ */
+export function ViewToggle() {
+  const [scene, setScene] = useAtom(flySceneAtom);
+  if (!scene) return null;
+
+  const { phase } = scene;
+  const exiting = phase === "exit";
+
+  return (
+    <div className="props__views" role="group" aria-label="Camera view">
+      {VIEWS.map((view) => {
+        const active = phase === view.phase;
+        return (
+          <button
+            key={view.phase}
+            type="button"
+            data-testid={`view-toggle-${view.phase}`}
+            className={"props__view" + (active ? " props__view--active" : "")}
+            aria-pressed={active}
+            disabled={exiting || active}
+            onClick={() => {
+              setScene({ ...scene, phase: view.phase });
+            }}
+          >
+            {view.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

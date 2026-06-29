@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
   createColumnHelper,
@@ -63,8 +63,12 @@ const columns = [
  * `tileId` so dual-source falls fly into their richer metbull cone. The filter
  * state lives in `siteFiltersAtom`, which the globe marker layers also read, so the
  * table and the markers always show the same subset.
+ *
+ * `onPick` fires after a row selection starts its fly-in — the mobile bottom sheet
+ * (`MobileDrawer`) uses it to collapse the full-screen list back to the compact data
+ * sheet. The desktop layout renders the table without it.
  */
-export function SiteTable() {
+export function SiteTable({ onPick }: { onPick?: () => void } = {}) {
   const landings = useAtomValue(landingsAtom);
   const metbullSites = useAtomValue(metbullSitesAtom);
   const flyScene = useAtomValue(flySceneAtom);
@@ -72,6 +76,14 @@ export function SiteTable() {
   const [filters, setFilters] = useAtom(siteFiltersAtom);
   const activeSiteName = activeTableSiteName(flyScene);
   const [sorting, setSorting] = useState<SortingState>([{ id: "name", desc: false }]);
+  const selectedRowRef = useRef<HTMLTableRowElement | null>(null);
+
+  // Land on the focused site's row when the list (re)opens or the selection changes — so
+  // swiping the mobile drawer up to the list returns the user to "their place in the list".
+  useEffect(() => {
+    if (activeSiteName === null) return;
+    selectedRowRef.current?.scrollIntoView({ block: "center" });
+  }, [activeSiteName]);
 
   // Every site, NASA + metbull, merged once and deduped by name.
   const sites = useMemo(() => mergeSites(landings, metbullSites), [landings, metbullSites]);
@@ -177,9 +189,11 @@ export function SiteTable() {
                 key={row.id}
                 row={row}
                 selected={activeSiteName !== null && row.original.name === activeSiteName}
+                selectedRef={selectedRowRef}
                 onPick={() => {
                   const site = row.original;
                   flyToSite({ lat: site.lat, lng: site.lng }, setFlyScene, site.tileId, site.name);
+                  onPick?.();
                 }}
               />
             ))}
@@ -217,14 +231,17 @@ function activeTableSiteName(scene: FlyScene | null): string | null {
 function SiteRow({
   row,
   selected,
+  selectedRef,
   onPick,
 }: {
   row: Row<Site>;
   selected: boolean;
+  selectedRef: React.Ref<HTMLTableRowElement>;
   onPick: () => void;
 }) {
   return (
     <tr
+      ref={selected ? selectedRef : undefined}
       className={`panel__site${selected ? " panel__site--selected" : ""}`}
       aria-selected={selected}
       role="button"

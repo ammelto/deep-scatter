@@ -417,6 +417,159 @@ body,
   opacity: 1;
 }
 
+/* ----------------------------------------------------------------------------
+   Mobile bottom sheet (MobileDrawer)
+
+   Renders only below the 768px breakpoint (see useIsMobile), replacing the
+   desktop left list drawer + right properties panel with one swipe-driven sheet.
+   It reuses SiteTable (.panel) and PropertiesPanel (.props) unchanged, so the
+   rules here mostly undo their fixed desktop positioning and let the sheet body
+   own the scroll. Three height variants, tweened on swipe/tap:
+     --peek:     nothing focused, just the open-list prompt
+     --sheet:    a site is focused, compact impact data
+     --expanded: the searchable list takes over the screen
+---------------------------------------------------------------------------- */
+.mdrawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: rgba(9, 12, 26, 0.92);
+  border-top: 1px solid rgba(120, 150, 220, 0.22);
+  border-radius: 16px 16px 0 0;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.45);
+  color: #e6ecff;
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: height 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Height is driven inline (in px) so a drag can track the finger 1:1 and snap to a
+   detent; the class transition animates the snap. While dragging, kill the transition
+   so the sheet follows the touch with no lag. */
+.mdrawer--dragging {
+  transition: none;
+}
+
+/* Full-screen list detent: square off the rounded top. */
+.mdrawer--list {
+  border-radius: 0;
+}
+
+/* The minimized bar shown when a site is focused: just its name + the camera-view
+   toggle. touch-action:none lets a drag here move the sheet instead of scrolling. */
+.mdrawer__mini {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 18px 16px;
+  touch-action: none;
+}
+
+.mdrawer__mini-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Swipe/tap target. touch-action:none so a vertical drag drives the sheet
+   instead of scrolling the body underneath. */
+.mdrawer__grip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 0 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.mdrawer__grip-bar {
+  width: 40px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(230, 236, 255, 0.32);
+}
+
+.mdrawer__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* The peek prompt shown when no site is focused: tap or swipe up for the list. */
+.mdrawer__peek {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 0 18px;
+  border: none;
+  background: transparent;
+  color: #e6ecff;
+  text-align: left;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.mdrawer__peek-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.mdrawer__peek-hint {
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+/* Reset the reused panels out of their fixed desktop frames; the sheet body
+   provides the chrome and the scroll. */
+.mdrawer .panel {
+  position: static;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding: 0 16px 16px;
+  border-right: none;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+/* 16px keeps iOS Safari from auto-zooming the viewport when the field focuses. */
+.mdrawer .panel__search {
+  font-size: 16px;
+}
+
+/* Roomier rows on touch: taller cells (~44px tap target) and a readable body size. */
+.mdrawer .sites__td {
+  padding: 12px 8px;
+  font-size: 15px;
+}
+
+.mdrawer .props {
+  position: static;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0 16px 16px;
+  border: none;
+  background: transparent;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
 .tooltip {
   position: fixed;
   z-index: 20;
