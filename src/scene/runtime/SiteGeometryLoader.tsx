@@ -27,6 +27,7 @@ export function SiteGeometryLoader() {
     const controller = new AbortController();
     fetchSiteGeometry(siteName, controller.signal)
       .then((g) => {
+        if (controller.signal.aborted) return;
         setGeometry(g);
       })
       .catch((err: unknown) => {
