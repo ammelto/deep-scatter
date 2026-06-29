@@ -1,0 +1,707 @@
+\documentclass[11pt]{article}
+
+% ============================================================================
+%  Deep Scatter — a white paper on the mathematics of the strewn-field model
+% ============================================================================
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\atan}{\operatorname{atan2}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vP}{\mathbf{P}}
+\newcommand{\vp}{\mathbf{p}}
+\newcommand{\vr}{\mathbf{r}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\vw}{\mathbf{w}}
+\newcommand{\vb}{\mathbf{b}}
+\newcommand{\vg}{\mathbf{g}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vX}{\mathbf{X}}
+\newcommand{\vd}{\hat{\mathbf{d}}}
+\newcommand{\vt}{\hat{\mathbf{t}}}
+
+\title{\textbf{Deep Scatter}\\[2pt]
+\large The Mathematics of a Learned Meteorite Strewn-Field Predictor}
+\author{Deep Scatter}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Deep Scatter predicts, for any meteorite impact site, the ground probability map of
+where fragments of the fall could be recovered --- the \emph{strewn field}. The map we
+want is a single fixed function of the site's \emph{cone of uncertainty}: the average
+fragment footprint over every trajectory the cone admits. Computing that average by
+brute-force simulation at query time is expensive, so we instead train a small neural
+network to emit it in one forward pass. This paper sets out the complete mathematics:
+the geometry of the cone of uncertainty (\S\ref{sec:cone}); a \emph{forward} physics
+generator that synthesises labelled strewn fields from sampled trajectories
+(\S\ref{sec:synthesis}); the data sources that anchor the priors and sharpen the rare
+well-observed events (\S\ref{sec:data}); the amortised maximum-likelihood training that
+turns the slow averaging operator into a fast network (\S\ref{sec:training}); and the
+network architecture and deployment (\S\ref{sec:arch}). Throughout, the code is
+bookkeeping for the equations below.
+\end{abstract}
+
+\tableofcontents
+
+% ============================================================================
+\section{Overview}
+\label{sec:overview}
+% ============================================================================
+
+A meteorite that breaks up during dark flight does not land at a point. Drag, gravity,
+and wind sort its fragments by mass and smear them into an elongated \emph{strewn field}
+oriented along the ground track of the entry. Given everything we know --- or assume ---
+about an event, that knowledge is summarised by a \emph{cone of uncertainty} $c$: the
+prior over admissible incoming trajectories. The object of interest is the probability
+field
+
+\[
+P(\vx \mid c) \;=\; \E_{\tau \sim \pi(\tau \mid c)}\!\big[\rho_\tau(\vx)\big],
+\qquad P(\vx\mid c)\ge 0,\quad \int P(\vx\mid c)\,d\vx = 1,
+\]
+
+the cone-averaged, mass-weighted landing density, where $\rho_\tau$ is the normalised
+footprint of a single trajectory $\tau$. Two pipelines meet at this object:
+
+\begin{description}[leftmargin=1.4em]
+  \item[Forward (data synthesis, \S\ref{sec:synthesis}).] Sample a trajectory from the
+  cone, push Pareto-distributed fragments through dark-flight physics, scatter them on the
+  globe, then bias and corrupt the recovery. This manufactures labelled
+  $(X, y)$ samples whose label distribution matches deployment by construction.
+  \item[Amortised inverse / averaging (training, \S\ref{sec:training}).] Teach a network
+  $f_\varphi$ to output $P(\cdot\mid c)$ directly, so a new cone yields its full field in a
+  single forward pass rather than a fresh Monte-Carlo simulation.
+\end{description}
+
+The remainder of the paper develops each block. We work throughout in a local
+East--North--Up (ENU) frame anchored at the impact site, with SI units (metres, m/s,
+radians, kilograms) unless noted.
+
+% ============================================================================
+\section{The cone of uncertainty}
+\label{sec:cone}
+% ============================================================================
+
+\subsection{The cone as a bundle of trajectories}
+
+Anchor the cone at the impact site (apex at the ENU origin). It is the map
+
+\[
+\vP(s,\alpha,\theta)=s\,\vp_s(\alpha,\theta),\qquad
+\vp_s=\big(d\sin\alpha,\; d\cos\alpha,\; H\big),\quad d = H\cot\theta,
+\]
+
+over $s\in[0,1]$, azimuth $\alpha\in[0,2\pi)$, and entry angle
+$\theta\in[\theta_{\min},\theta_{\max}]$. The Jacobian columns cleanly separate
+\emph{trajectory} from \emph{uncertainty}:
+
+\[
+\frac{\partial\vP}{\partial s}=\vp_s
+\quad(\text{the velocity ray --- a single trajectory}),\qquad
+\frac{\partial\vP}{\partial\alpha}=s\,(d\cos\alpha,-d\sin\alpha,0),\qquad
+\frac{\partial\vP}{\partial\theta}=-\frac{sH}{\sin^2\theta}\,(\sin\alpha,\cos\alpha,0).
+\]
+
+Fixing $(\alpha,\theta)$ and sliding $s$ traces one valid trajectory; the remaining two
+columns span the uncertainty tangent plane, orthogonal to the ray in the informative
+direction:
+$\langle\partial_s\vP,\partial_\alpha\vP\rangle=0$ and
+$\langle\partial_\alpha\vP,\partial_\theta\vP\rangle=0$
+(both verified numerically). Generating data is therefore exactly sampling coordinate
+curves of the cone, weighted by the prior measure $f(\alpha,\theta)=f_\alpha\,f_\theta$.
+
+\subsection{Prior and posterior cones}
+
+A cone is the prior $\pi(\tau\mid c)$ over trajectories, parameterised by a centre
+direction, an azimuth spread $\sigma_\alpha$, an entry-angle centre/spread
+$(\theta_0,\sigma_\theta)$, an entry speed $v$, a burst altitude $H_b$, a horizontal
+wind $\vw$, and a fragment mass law. Two regimes set the spread:
+
+\begin{description}[leftmargin=1.4em]
+  \item[Prior cone (everyday case).] No observed trajectory exists. The azimuth is
+  near-uniform ($\sigma_\alpha$ up to $180^\circ$); the field that the predictor returns
+  is correspondingly broad and diffuse --- an honest ``we know little here.''
+  \item[Posterior cone (well-observed case, \S\ref{sec:data:cneos}).] A fireball record
+  collapses $\sigma_\alpha$ from $\pi$ to a propagated measurement uncertainty (often a
+  few degrees), and a reanalysis atmosphere replaces the sampled one. Here the cone is as
+  tight as the physics allows.
+\end{description}
+
+\subsection{The canonical frame and pose}
+\label{sec:cone:pose}
+
+Both the training target and the network prediction are built in a \emph{canonical
+frame}: centred at the impact point and rotated so the cone's centre direction points
+along $+N$. In this frame the centre azimuth is $0$ and the impact site is the origin, so
+neither appears as a learned input. The real-world placement --- rotate by the azimuth
+$\alpha_0$, translate to the site --- is a fixed, weightless transform applied only at
+inference (\S\ref{sec:arch:pose}). Removing pose from the learning problem is precisely
+why a small network suffices: it never spends capacity on placement, only on shape.
+
+% ============================================================================
+\section{Synthesising strewn fields: the forward generator}
+\label{sec:synthesis}
+% ============================================================================
+
+The generator maps a sampled trajectory to a labelled strewn field. Because labels are
+drawn from the same priors the renderer assumes, the synthetic label distribution matches
+deployment, and an analytic PCA estimator on the same fields becomes the baseline the
+learned model must beat.
+
+\subsection{Sampling a trajectory (the label)}
+\label{sec:synth:traj}
+
+For each synthetic field draw the ground truth from the cone prior plus nuisances:
+
+\[
+\alpha\sim\mathrm{U}(0,2\pi),\quad
+\theta\sim\mathrm{TruncNormal}(\theta_0,\sigma_\theta;[\theta_{\min},\theta_{\max}]),\quad
+v\sim\mathrm{U}(12,20)\,\text{km/s},\quad
+H_b\sim\mathrm{U}(15,35)\,\text{km}.
+\]
+
+The incoming unit vector and its (down-range, down) \emph{travel} direction are
+
+\[
+\vd=(\cos\theta\sin\alpha,\; \cos\theta\cos\alpha,\; \sin\theta),
+\qquad \vt=-\vd .
+\]
+
+The burst point and launch velocity in ENU are
+
+\[
+\vb=\big(d_b\sin\alpha,\; d_b\cos\alpha,\; H_b\big),\quad d_b=H_b\cot\theta,
+\qquad \vv_0=v\,\vt .
+\]
+
+\paragraph{Apex = idealised impact point.} With no drag, wind, or gravity the straight
+ray from $\vb$ along $\vv_0$ meets the ground exactly at the origin, since
+$\vb + (L/v)\vv_0=\bm 0$ with $L=H_b/\sin\theta$. Drag, gravity, and wind perturb each
+fragment off this point, so the field disperses around and up-range of the apex --- the
+natural label anchor.
+
+\subsection{Fragment population}
+\label{sec:synth:pop}
+
+\paragraph{Count.} $n$ is drawn discrete log-uniform (range order $5$--$500$;
+the predictor's cones use $30$--$200$).
+
+\paragraph{Masses --- bounded Pareto.} The fragmentation power law
+$N(>m)\propto m^{-s}$ on $[m_{\min},m_{\max}]$ with slope $s\approx0.5$--$0.9$ has density
+and inverse-CDF sampler
+
+\[
+f_M(m)=\frac{s\,m^{-s-1}}{m_{\min}^{-s}-m_{\max}^{-s}},
+\qquad
+m=\Big(m_{\min}^{-s}-U\big(m_{\min}^{-s}-m_{\max}^{-s}\big)\Big)^{-1/s},\quad U\sim\mathrm{U}(0,1).
+\]
+
+\paragraph{Ballistic coefficient.} Assign a bulk density $\rho_m$ ($\approx3400$\,kg/m$^3$
+stony, $\approx7800$ iron) and drag coefficient $C_d$. For a sphere
+$m=\tfrac43\pi r^3\rho_m$, $A=\pi r^2$, hence
+
+\[
+\beta=\frac{m}{C_d A}
+=\frac{1}{C_d}\Big(\tfrac{4\rho_m}{3}\Big)^{2/3}\Big(\tfrac{m}{\pi}\Big)^{1/3}
+\;\propto\; \rho_m^{2/3}\,m^{1/3}.
+\]
+
+The ballistic coefficient $\beta$ is the \emph{only} channel through which mass affects
+the landing point. Each fragment additionally receives a small isotropic ejection
+velocity, $\vv_0 \mathrel{+}= \mathcal N(0,\sigma_{\text{ej}}^2 I)$, modelling the spread
+imparted at break-up.
+
+\subsection{Forward dark flight}
+\label{sec:synth:darkflight}
+
+Each fragment integrates from $(\vb,\vv_0)$ to ground $h=0$ under quadratic drag in an
+exponential atmosphere with wind $\vw(h)$:
+
+\[
+\dot\vr=\vv,\qquad
+\dot\vv=-\frac{\rho_{\text{air}}(h)}{2\beta}\,\lVert\vv-\vw\rVert\,(\vv-\vw)+\vg,
+\qquad
+\rho_{\text{air}}(h)=\rho_0\,e^{-h/H_s},
+\]
+
+with $\rho_0\approx1.225$\,kg/m$^3$, scale height $H_s\approx7.6$\,km, and
+$\vg=(0,0,-g)$. Writing the drag with $1/\beta$ makes explicit that two fragments
+differing only in mass differ only through $\beta$. The system is integrated with an
+adaptive RK4 scheme; the terminal horizontal position $\vx_i=(E_i,N_i)$ at $h=0$ is
+fragment $i$'s landing point.
+
+\subsection{Closed-form surrogate: why the field is sorted and elongated}
+\label{sec:synth:surrogate}
+
+Replace quadratic drag with linear drag and constant density (relaxation time
+$\tau\propto\beta$). The dark-flight ODE then solves in closed form:
+
+\[
+\vv(t)=\vv_\infty+(\vv_0-\vv_\infty)e^{-t/\tau},\quad
+\vv_\infty=\vw-g\tau\,\hat{\bm z},
+\qquad
+\vr(t)=\vb+\vv_\infty t+\tau(\vv_0-\vv_\infty)\big(1-e^{-t/\tau}\big),
+\]
+
+with fall time $t_f$ from $r_z(t_f)=0$. Two monotonicity results (both verified
+numerically) produce the strewn field's signature shape.
+
+\begin{lemma}[Mass sorting $\to$ elongation along $\alpha$]
+Horizontal progress toward the apex is monotone increasing in $\tau$ (hence in $\beta$,
+hence in $m$). As $\tau\to\infty$ the motion is ballistic and lands at the apex (maximum
+down-range); as $\tau\to0$ horizontal motion is frozen and the fragment lands at the
+burst footprint $\vb_h$ (maximum up-range). Large fragments land down-range, small ones
+up-range, and the field stretches into an ellipse whose major axis is the ground track of
+$\alpha$.
+\end{lemma}
+
+\begin{lemma}[Wind $\to$ cross-range width]
+The wind displacement is $\vw\,t_f$ with fall time $t_f$ decreasing in $\tau$, so small
+fragments drift farther (the small-$\tau$ cross-wind drift is $\sim$100$\times$ the
+large-$\tau$ drift). Wind sets the field's width and can bow it crosswind.
+\end{lemma}
+
+The forward model thus manufactures exactly the structure an inverse estimator reads
+back: a mass-sorted ellipse oriented along $\alpha$. Forward and inverse are consistent by
+construction.
+
+\subsection{Placement on the globe}
+\label{sec:synth:placement}
+
+Convert each landing from ENU to geodetic about the impact-site coordinate
+$(\phi_1,\lambda_1)$ with the destination formula, horizontal distance
+$r_i=\lVert\vx_i\rVert$ and bearing $\atan(E_i,N_i)$. The raw field is
+$\{(\phi_i,\lambda_i,m_i)\}$, or for ML the local set $\{(E_i,N_i,m_i)\}$.
+
+\subsection{Recovery operator (the ML-critical step)}
+\label{sec:synth:recovery}
+
+Real fields are a \emph{biased, incomplete} sample: heavy stones are found preferentially,
+search concentrates near the expected fall line, and terrain hides pieces. Model retention
+per fragment as a logistic gate
+
+\[
+p_{\text{keep}}(m,\vx)=\sigma\!\big(a\ln m \;-\; b\,\dist(\vx,\text{corridor})\;+\;c\,T(\vx)\big),
+\qquad \sigma(z)=\frac{1}{1+e^{-z}},
+\]
+
+with $T$ a terrain/visibility field. Keep fragment $i$ with probability $p_{\text{keep}}$,
+then corrupt observations: coordinate jitter
+$\vx_i \mathrel{+}= \mathcal N(0,\Sigma_{\text{pos}})$, mass noise
+$\ln m_i \mathrel{+}= \mathcal N(0,\sigma_m^2)$, and random mass dropouts. Training on
+complete fields and deploying on sparse, biased ones is the dominant failure mode, so this
+operator is the most important realism knob.
+
+\subsection{Validity filter}
+\label{sec:synth:validity}
+
+Per field, recompute the principal eigenvalues $\lambda_1\ge\lambda_2$ of the spatial
+covariance and the mass--along-axis covariance $\operatorname{cov}(m,t)$. A field is
+``resolvable'' when
+
+\[
+\frac{\lambda_1}{\lambda_2}\ge\eta\ (\eta\approx3),\qquad
+n'\ge n_{\min},\qquad |\operatorname{cov}(m,t)|\ge\epsilon .
+\]
+
+Fields failing these are \emph{not} discarded; they are routed to an explicit
+``ambiguous'' bucket with a wide-spread label, because they teach the model \emph{when to
+be uncertain}. Silently dropping them would bias the model toward overconfidence.
+
+\subsection{Pipeline summary}
+The prior-driven and data-conditioned paths share one forward core, differing only in
+whether $(\alpha,\theta)$ and the atmosphere are sampled or measured:
+
+\[
+\underbrace{(\alpha,\theta,v,H_b)}_{\text{cone prior / measured}}
+\to
+\underbrace{\{m_i\},\beta_i}_{\text{Pareto population}}
+\to
+\underbrace{\text{dark-flight RK4}}_{\rho,\vw:\ e^{-h/H_s}\,/\,\text{ERA5}}
+\to
+\underbrace{\text{ENU}\to\text{geodetic}}_{\text{placement}}
+\to
+\underbrace{p_{\text{keep}},\text{noise}}_{\text{recovery}}
+\to
+\underbrace{\text{validity}}_{\text{bucketing}}
+\to (X,y).
+\]
+
+% ============================================================================
+\section{Data sources}
+\label{sec:data}
+% ============================================================================
+
+Four datasets anchor the model: a broad catalogue of fall locations and masses, a
+fall-observation seed for atmospheric conditioning, a fireball record for the rare tight
+cones, and a global reanalysis atmosphere.
+
+\begin{description}[leftmargin=1.4em]
+  \item[NASA Meteorite Landings.] The catalogue of recorded meteorites with name,
+  coordinates, mass, and fall/found class
+  (\texttt{data.nasa.gov} legacy \texttt{Meteorite\_Landings.json}). Almost every record
+  is a \emph{Found} meteorite with no observed trajectory; for these the predictor
+  synthesises a maximum-uncertainty cone from the reported total mass
+  (\S\ref{sec:arch:infer}). The service consumes this catalogue directly as the queryable
+  site list.
+  \item[Meteoritical Bulletin (observed falls).] The synthetic generator seeds its
+  conditioned-atmosphere sample sites from observed falls in the Meteoritical Bulletin
+  (\texttt{metbull\_sites.json}); the source record DOMs are archived offline so the seed
+  set can be re-derived without re-scraping. These are the sites for which a richer Tier-2
+  sample field is precomputed.
+  \item[CNEOS fireball (bolide) catalogue.] The CNEOS table gives, at peak brightness, the
+  event location and ECEF velocity components. This is the measurement that turns a prior
+  cone into a tight posterior cone (\S\ref{sec:data:cneos}).
+  \item[ERA5 reanalysis.] The Copernicus/ECMWF ERA5 reanalysis
+  (\texttt{reanalysis-era5-complete}; $\approx0.25^\circ$, $137$ model levels, hourly,
+  $1940$--present), plus the $10$-member ERA5 EDA ensemble ($\approx0.5^\circ$, 3-hourly)
+  for the atmospheric error budget. ERA5 supplies the \emph{measured} wind and density
+  profiles that drive dark flight in the conditioned path. A monthly-means climatology
+  (\texttt{reanalysis-era5-pressure-levels-monthly-means}) provides an offline fallback
+  atmosphere when a live download is unavailable.
+\end{description}
+
+\paragraph{Held-out test set.} The roughly three dozen documented real strewn fields are
+treated as the model's held-out test set; those sites are \emph{excluded} from the
+synthetic training distribution so that evaluation is never contaminated by training data.
+
+\subsection{Data-conditioned (posterior) cones}
+\label{sec:data:cneos}
+
+For events carrying both a CNEOS fireball record and ERA5 coverage, the cone becomes a
+\emph{measured posterior}: the entry direction is observed and the atmosphere is known.
+
+\paragraph{Fireball velocity $\to$ entry direction, with covariance.} Rotate the CNEOS
+peak-brightness velocity to ENU at the event coordinate (an ECEF$\to$ENU rotation). The
+entry direction and its sensitivity to velocity error are
+
+\[
+\alpha=\atan(v_E,v_N)+\pi,\qquad
+\theta=\arcsin\frac{-v_U}{\lVert\vv\rVert},\qquad
+h=\sqrt{v_E^2+v_N^2},
+\]
+\[
+\frac{\partial\alpha}{\partial v_E}=\frac{v_N}{h^2},\quad
+\frac{\partial\alpha}{\partial v_N}=\frac{-v_E}{h^2},\quad
+\frac{\partial\alpha}{\partial v_U}=0;\qquad
+\frac{\partial\theta}{\partial v_E}=\frac{v_U v_E}{\lVert\vv\rVert^2 h},\quad
+\frac{\partial\theta}{\partial v_N}=\frac{v_U v_N}{\lVert\vv\rVert^2 h},\quad
+\frac{\partial\theta}{\partial v_U}=\frac{-h}{\lVert\vv\rVert^2}.
+\]
+
+With $J=\partial(\alpha,\theta)/\partial\vv$ those two rows, the entry-direction
+covariance propagates linearly (Jacobian verified against finite differences):
+
+\[
+\boxed{\;\Sigma_{\alpha\theta}=J\,\Sigma_v\,J^\top\;}
+\qquad
+\sigma_\alpha=\sqrt{(\Sigma_{\alpha\theta})_{11}},\quad
+\sigma_\theta=\sqrt{(\Sigma_{\alpha\theta})_{22}}.
+\]
+
+\paragraph{ERA5 $\to$ wind and density.} Interpolating ERA5 to the event time and place
+gives per level $\ell$ the wind $(u_\ell,v_\ell)$, temperature $T_\ell$, pressure $p_\ell$,
+specific humidity $q_\ell$, and geopotential $\Phi_\ell$. Geometric height and density
+follow from
+
+\[
+h_\ell=\frac{R_e\,(\Phi_\ell/g_0)}{R_e-(\Phi_\ell/g_0)},\quad g_0=9.80665,
+\qquad
+T_{v,\ell}=T_\ell(1+0.6077\,q_\ell),\quad
+\rho_\ell=\frac{p_\ell}{R_d\,T_{v,\ell}},\quad R_d=287.05 .
+\]
+
+These measured profiles replace $\rho_0 e^{-h/H_s}$ and the sampled wind in the
+\S\ref{sec:synth:darkflight} ODE, removing the largest modelling error since wind drift
+dominates small-fragment dispersion.
+
+\paragraph{The posterior cone.} Sampling the joint input uncertainty (fireball state
+$\sim\mathcal N(\vX_F,\Sigma_F)$ and the ERA5 EDA ensemble) and recomputing
+$(\alpha_k,\theta_k)$ for each draw, circular statistics on $\{\alpha_k\}$ give a mean
+direction and resultant length $\bar R$, hence a von Mises concentration
+
+\[
+\hat\kappa\approx\frac{\bar R\,(2-\bar R^2)}{1-\bar R^2},
+\qquad
+\Delta=z\,\sigma_{\text{circ}},\quad \sigma_{\text{circ}}\approx 1/\sqrt{\hat\kappa}.
+\]
+
+The tuple $(\hat\alpha,\hat\kappa,\bar\theta,\sigma_\theta)$ \emph{is} the tight
+(Tier-1) cone. A worked budget: isotropic $3\%$ per-component velocity error at
+$\lVert\vv\rVert\approx19$\,km/s yields $\sigma_\alpha\approx2.5^\circ$,
+$\sigma_\theta\approx1.7^\circ$ --- a $2\sigma$ wedge $\Delta\approx5^\circ$ versus the
+$180^\circ$ prior. The entry direction is sharpened almost entirely by the fireball; the
+field \emph{width} is sharpened by ERA5.
+
+\subsection{Calibration to real fields}
+\label{sec:data:calib}
+
+The free physics parameters $(C_d,\text{ wind scale},s,m_{\min},m_{\max},
+\sigma_{\text{ej}})$ are fit so that synthetic summary statistics --- the major:minor
+aspect ratio (commonly $3{:}1$ to $10{:}1$) and the mass-vs-downrange slope --- overlap
+documented strewn fields (e.g.\ Park Forest, Sutter's Mill, Buzzard Coulee, Ko\v{s}ice).
+Raising the per-fragment ejection spread brought the synthetic aspect ratio down into the
+documented $3$--$10{:}1$ band (median $\approx5.8$).
+
+% ============================================================================
+\section{Training the field predictor}
+\label{sec:training}
+% ============================================================================
+
+The forward generator gives us samples; training turns the slow averaging operator
+$c \mapsto \E_{\tau\sim\pi(\tau\mid c)}[\rho_\tau]$ into a fast network.
+
+\subsection{The map we want, and what the network outputs}
+
+Fix a cone $c$. The target is the cone-averaged field $P(\cdot\mid c)$ of
+\S\ref{sec:overview} --- a single fixed function once the cone is fixed, but an infinite
+average we do not want to recompute. The network $f$ with weights $\varphi$ reads the cone
+and returns a probability grid,
+
+\[
+\hat p=f_\varphi(c)=\softmax(z),\qquad z=\text{logits on a }48\times48\text{ grid},
+\]
+
+so $\hat p_{ij}\ge0$ and $\sum_{ij}\hat p_{ij}=1$. The goal is simply
+$\hat p\approx P(\cdot\mid c)$ for every cone $c$.
+
+\subsection{The Monte-Carlo target}
+\label{sec:train:target}
+
+We cannot average infinitely many trajectories, but we can sample $N$ of them
+(\S\ref{sec:synthesis}), drop each one's fragments into grid cells, and normalise:
+
+\[
+p^\ast_{ij}=\frac{1}{N}\sum_{k=1}^N\big(\text{footprint of }\tau_k\text{ in cell }ij\big),
+\qquad \tau_k\sim\pi(\tau\mid c).
+\]
+
+This is built in the canonical frame (\S\ref{sec:cone:pose}). The target deliberately
+\emph{skips} the recovery (\S\ref{sec:synth:recovery}) and validity
+(\S\ref{sec:synth:validity}) operators: those model observation bias, which is not part of
+the true field $P$. So $p^\ast$ is the pre-recovery, mass-weighted landing density --- and
+crucially it is \emph{unbiased}, $\E[p^\ast]=P(\cdot\mid c)$.
+
+\subsection{The loss: match two distributions}
+
+Both $p^\ast$ and $\hat p$ are distributions over the same grid, so compare them with
+cross-entropy (equivalently KL):
+
+\[
+\mathcal L(c)=H(p^\ast,\hat p)=-\sum_{ij}p^\ast_{ij}\,\log\hat p_{ij}.
+\]
+
+Because $\KL(p^\ast\,\|\,\hat p)=H(p^\ast,\hat p)-H(p^\ast)$ and $H(p^\ast)$ is independent
+of the weights, minimising cross-entropy \emph{is} minimising the KL divergence. It also
+has a plain reading: \textbf{maximum likelihood}. Each simulated fragment landing is a
+draw from the true field, and cross-entropy is the negative log-likelihood of those draws
+under $\hat p$; training makes the observed landings as likely as possible.
+
+\subsection{The gradient is ``prediction minus target''}
+
+For a softmax over logits $z$ the cross-entropy gradient is famously simple:
+
+\[
+\frac{\partial\mathcal L}{\partial z_{ij}}=\hat p_{ij}-p^\ast_{ij}.
+\]
+
+Each cell nudges the logits by exactly how much the prediction exceeds, or falls short of,
+the target. That single line is the entire training signal; everything in code is its
+scaffolding. (In the implementation this is realised stably via
+$\log\softmax$ rather than forming $\hat p$ explicitly.)
+
+\subsection{Why cheap, noisy targets are enough}
+\label{sec:train:unbiased}
+
+One might fear that few-sample targets are too noisy to learn from. They are not, and the
+reason is exact. Cross-entropy is \emph{linear} in $p^\ast$, so the sampling expectation
+moves inside:
+
+\[
+\E\big[\mathcal L(c)\big]
+=-\sum_{ij}\E[p^\ast_{ij}]\,\log\hat p_{ij}
+=-\sum_{ij}P_{ij}\,\log\hat p_{ij}
+=H(P,\hat p),
+\qquad
+\E[\hat p-p^\ast]=\hat p-P.
+\]
+
+The noise washes out: in expectation we train against the \emph{true} field $P$, whose
+minimiser is $\hat p=P$, and the gradient is unbiased. Hence we may use a small $N$ (the
+default is $N=4$, freshly resampled every step) and still converge to the correct field.
+The averaging that ``paint everything'' would do up front, training performs for free
+across many steps.
+
+\subsection{Optional optimal-transport sharpening}
+\label{sec:train:sinkhorn}
+
+Cross-entropy penalises every wrong cell equally, ignoring how far off it is, which can
+blur edges. An entropic optimal-transport (Sinkhorn) term $W(p^\ast,\hat p)$ that knows
+distance can be added:
+
+\[
+\mathcal L_{\text{total}}=H(p^\ast,\hat p)+\lambda\,W(p^\ast,\hat p).
+\]
+
+It is evaluated on the shared cell-centre support normalised to $[-1,1]$ (so the cost is
+$O(1)$ and $\lambda$ is unit-free), with a blur length $\sim\!\sqrt{\varepsilon}$ set in
+grid-cell units. $\lambda$ is kept small (default $0.05$): cross-entropy does the main work
+and preserves the unbiasedness of \S\ref{sec:train:unbiased}, while the transport term ---
+nonlinear in the target --- trades a little bias for sharper edges. Because its cost is
+$O(\text{batch}\cdot\text{grid}^4)$, it is estimated on a stochastic subset of the batch
+each step.
+
+\subsection{The training loop}
+\label{sec:train:loop}
+
+Repeat until converged:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item Draw a cone $c\sim\mathcal D$ (\S\ref{sec:arch:features}).
+  \item Sample $\tau_1,\dots,\tau_N\sim\pi(\cdot\mid c)$; render, accumulate, and normalise
+  their footprints $\to p^\ast(c)$ in the canonical frame.
+  \item Predict $\hat p=\softmax\!\big(f_\varphi(c)\big)$.
+  \item Loss $\mathcal L=H(p^\ast,\hat p)$ (plus optional $\lambda W$).
+  \item Gradient $\partial\mathcal L/\partial z=\hat p-p^\ast$; backpropagate to $\varphi$;
+  take an AdamW step.
+\end{enumerate}
+
+Pose is applied only when \emph{using} the model, never during training. Targets are
+resampled every step (small $N$) because the gradient stays unbiased under sampling noise.
+The default schedule is $2000$ steps, batch $32$, $N=4$, AdamW at learning rate
+$3\times10^{-4}$ with weight decay $10^{-2}$. The Monte-Carlo physics runs in either a
+NumPy reference path (optionally across a process pool) or a batched Torch path that
+integrates trajectories on the same device as the network; both estimate the same field.
+
+\paragraph{Why this saves time.} Training pays the sampling cost once, while building
+targets. Afterward a brand-new cone gets its full field from a \emph{single forward pass}
+--- no trajectories sampled at query time. The cost moves from ``every query'' to ``once,
+during training,'' amortised across all future queries.
+
+% ============================================================================
+\section{Model architecture and deployment}
+\label{sec:arch}
+% ============================================================================
+
+\subsection{Cone feature encoding}
+\label{sec:arch:features}
+
+A cone is encoded as a fixed-length real vector. Each of the $D=11$ cone fields ---
+$\theta_0,\sigma_\theta,\sigma_\alpha,v,H_b,w_E,w_N$, the Pareto slope $s$, and
+$\log_{10}$ of $m_{\min},m_{\max},n$ --- is affinely mapped from its training range
+$[\mathrm{lo},\mathrm{hi}]$ onto $[-1,1]$:
+
+\[
+x \mapsto \frac{x-\tfrac12(\mathrm{lo}+\mathrm{hi})}{\tfrac12(\mathrm{hi}-\mathrm{lo})},
+\quad\text{then clamped to }[-1,1].
+\]
+
+Normalisation puts every field on a comparable scale regardless of SI units; the clamp
+pins an out-of-range real site (e.g.\ an unusually large mass) to the nearest trained
+value rather than extrapolating into territory the network never saw. The training
+distribution $\mathcal D$ samples each field independently uniform over its range; the
+ranges are aligned to the real per-site cone distribution so the trainer covers what it
+will be asked at inference --- notably $\sigma_\alpha$ spanning tight ($5^\circ$) to
+near-isotropic ($180^\circ$).
+
+\subsection{The network $f_\varphi$}
+\label{sec:arch:net}
+
+The field predictor (\texttt{ConeFieldNet}) is a small multilayer perceptron mapping the
+$D$-dimensional feature vector to $\text{grid}^2$ logits, reshaped to the $48\times48$
+grid:
+
+\[
+f_\varphi:\ \R^{D}\to\R^{\text{grid}\times\text{grid}},\qquad
+f_\varphi(c)=\mathrm{reshape}\big(W_L\,h_{L-1}\big),\quad
+h_\ell=\mathrm{GELU}(W_\ell h_{\ell-1}),\ h_0=c.
+\]
+
+The default body is $3$ hidden layers of width $256$ with GELU activations, followed by a
+linear read-out to $48\times48=2304$ logits. Softmax is applied in the loss (via
+$\log\softmax$), not in the forward pass, for numerical stability. The network is small by
+design: it learns only the field's \emph{shape}, never the pose (\S\ref{sec:cone:pose}).
+
+\subsection{The canonical grid}
+\label{sec:arch:grid}
+
+Both the target and the prediction live on a fixed $48\times48$ lattice over a square of
+half-width $\text{extent}_m$ metres ($60$\,km by default), centred on the impact point
+with $+N$ along the cone's centre direction. The cell edge is
+$2\,\text{extent}_m/\text{grid}$. A fixed extent (no per-cone rescaling) keeps the pose
+transform to rotation $+$ translation only; the extent is generous to accommodate
+elongated synthetic fields, and narrows as the generator is calibrated
+(\S\ref{sec:data:calib}).
+
+\subsection{Pose: the weightless transform}
+\label{sec:arch:pose}
+
+At inference the canonical field is placed in the world by the fixed transform of
+\S\ref{sec:cone:pose}. Rotation by the site's real centre azimuth $\alpha_0$ maps each
+canonical cell centre $(E_c,N_c)$ to
+
+\[
+\begin{pmatrix}E\\N\end{pmatrix}=
+\begin{pmatrix}\cos\alpha_0 & \sin\alpha_0\\ -\sin\alpha_0 & \cos\alpha_0\end{pmatrix}
+\begin{pmatrix}E_c\\N_c\end{pmatrix},
+\]
+
+and translation is just the site origin. No gradient flows through this step; it carries no
+weights.
+
+\subsection{Inference}
+\label{sec:arch:infer}
+
+Deployment loads the trained checkpoint once per process; each request is then a single
+forward pass. Two paths return a geolocated field:
+
+\begin{description}[leftmargin=1.4em]
+  \item[Known site (observed fall).] The site name resolves to a precomputed best-guess
+  entry cone (from the per-site cone table), used with its real azimuth pose.
+  \item[Unknown site (found meteorite).] With no observed trajectory, a
+  maximum-uncertainty cone is synthesised: the widest trained azimuth spread
+  (near-isotropic), prior midpoints for the unmeasured knobs (entry angle, speed, burst
+  altitude, zero wind, fragment count), and a mass law anchored to the find's reported
+  total mass. Feature clamping keeps this in-distribution, so the network returns a broad,
+  diffuse field --- honest for how little is known.
+\end{description}
+
+The predicted $48\times48$ field is rotated into the site azimuth, emitted as ENU-metre
+cells (low-probability tail cells dropped to keep the payload small), and rendered as a
+heat map on the globe. A recoverability gate (a minimum total recoverable mass) flags
+sites where the catalogue mass is too small to expect a hunt-worthy field.
+
+% ============================================================================
+\section{Summary}
+\label{sec:summary}
+% ============================================================================
+
+The field we want is an average of fragment footprints over all trajectories in a cone of
+uncertainty. A forward physics generator --- trajectory sampling, a bounded-Pareto
+fragment population, dark-flight integration, geodetic placement, and a recovery/validity
+model --- produces labelled strewn fields whose distribution matches deployment, anchored
+by NASA, Meteoritical Bulletin, CNEOS, and ERA5 data. We teach a small MLP to output the
+cone-averaged field by maximum likelihood, comparing its predicted $48\times48$
+probability grid to a cheap Monte-Carlo grid from the generator via cross-entropy. The
+gradient is exactly prediction-minus-target; because cross-entropy is linear in the
+target, noisy few-sample targets give unbiased gradients toward the true field, so few
+samples suffice. Pose is stripped into a fixed, weightless transform, keeping the network
+small, and the trained model replaces infinite sampling with a single forward pass.
+
+\end{document}
