@@ -233,6 +233,7 @@ export function StrewnHeatmap({ globe }: { globe: ThreeGlobe }) {
     setState({ status: "loading", heatmap: null });
     fetchSiteHeatmap(name, controller.signal)
       .then((h) => {
+        if (controller.signal.aborted) return;
         setState(h ? { status: "ready", heatmap: h } : { status: "idle", heatmap: null });
       })
       .catch((err: unknown) => {
