@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type TouchEvent } from "react";
-import { useAtomValue } from "jotai";
-import { flySceneAtom } from "../state/atoms";
+import { useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
+import { useAtomValue, useSetAtom } from "jotai";
+import { drawerCoversScreenAtom, flySceneAtom } from "../state/atoms";
 import { SiteTable } from "./SiteTable";
 import { PropertiesPanel, ViewToggle } from "./PropertiesPanel";
 
@@ -18,19 +18,25 @@ type Detent = "peek" | "minimized" | "full" | "list";
 /** A drag shorter than this (px) is treated as a tap, not a swipe, so `onClick` still fires. */
 const TAP_SLOP_PX = 8;
 
-/** Fixed pixel heights for the compact detents; `full`/`list` scale with the viewport. */
+/** Fixed pixel heights for the compact detents; `list` fills the viewport, `full` fits content. */
 const PEEK_PX = 92;
 const MINIMIZED_PX = 116;
 
-/** The detent's height in CSS pixels for the current viewport height `vh`. */
-function detentHeight(detent: Detent, vh: number): number {
+/** Fallback `full` height before the panel content has been measured. */
+const FULL_FALLBACK_FRACTION = 0.46;
+
+/**
+ * The detent's height in CSS pixels. `full` is sized to the measured content height
+ * (`fullPx`) so the sheet grows to contain the details rather than scrolling them.
+ */
+function detentHeight(detent: Detent, vh: number, fullPx: number): number {
   switch (detent) {
     case "peek":
       return PEEK_PX;
     case "minimized":
       return MINIMIZED_PX;
     case "full":
-      return Math.round(vh * 0.46);
+      return Math.min(fullPx, vh);
     case "list":
       return vh;
   }
@@ -42,9 +48,10 @@ function detentOrder(focused: boolean): Detent[] {
 }
 
 /** The reachable detent whose height is closest to `height` px — where a release snaps to. */
-function nearestDetent(height: number, order: Detent[], vh: number): Detent {
+function nearestDetent(height: number, order: Detent[], vh: number, fullPx: number): Detent {
   return order.reduce((best, detent) =>
-    Math.abs(detentHeight(detent, vh) - height) < Math.abs(detentHeight(best, vh) - height)
+    Math.abs(detentHeight(detent, vh, fullPx) - height) <
+    Math.abs(detentHeight(best, vh, fullPx) - height)
       ? detent
       : best,
   );
@@ -67,6 +74,7 @@ function nearestDetent(height: number, order: Detent[], vh: number): Detent {
  */
 export function MobileDrawer() {
   const scene = useAtomValue(flySceneAtom);
+  const setDrawerCoversScreen = useSetAtom(drawerCoversScreenAtom);
   const focused = scene !== null;
   // Identity of the focused site, stable across camera-phase toggles (cone ⇄ field) but
   // changing when a different site is picked — the trigger for the minimized reset below.
@@ -80,9 +88,16 @@ export function MobileDrawer() {
   const [vh, setVh] = useState(() => (typeof window === "undefined" ? 800 : window.innerHeight));
   // Live drag height in px; non-null only mid-drag, when it overrides the detent height.
   const [dragHeight, setDragHeight] = useState<number | null>(null);
+  // Measured natural height of the `full` detent's content, so the sheet grows to contain
+  // the panel instead of scrolling it. Starts as a viewport fraction until measured.
+  const [fullPx, setFullPx] = useState(() =>
+    Math.round((typeof window === "undefined" ? 800 : window.innerHeight) * FULL_FALLBACK_FRACTION),
+  );
   const dragStart = useRef<{ y: number; h: number } | null>(null);
   const dragHeightRef = useRef<number>(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const gripRef = useRef<HTMLButtonElement | null>(null);
+  const fullRef = useRef<HTMLDivElement | null>(null);
 
   // Open at the minimized default whenever a (new) site is focused; fall back to the peek
   // prompt when the scene clears. Only fires on a focus/site change, so manual swipes stick.
@@ -100,12 +115,39 @@ export function MobileDrawer() {
     };
   }, []);
 
+  // While `full` is shown, track the panel's natural height (grip + content) so the sheet
+  // sizes to fit. A ResizeObserver re-measures as the bundle and heatmap status load in.
+  useLayoutEffect(() => {
+    const content = fullRef.current;
+    if (detent !== "full" || content === null) return;
+    const measure = () => {
+      const gripPx = gripRef.current?.offsetHeight ?? 0;
+      // +1 for the top border (border-box height) so the content never overflows into a scroll.
+      setFullPx(content.offsetHeight + gripPx + 1);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(content);
+    return () => {
+      observer.disconnect();
+    };
+  }, [detent, siteKey]);
+
+  // Tell the fixed ExitButton to hide while the sheet covers the screen (the `list` detent),
+  // so it doesn't overlap the list. Reset when the drawer unmounts (e.g. resize to desktop).
+  useEffect(() => {
+    setDrawerCoversScreen(detent === "list");
+    return () => {
+      setDrawerCoversScreen(false);
+    };
+  }, [detent, setDrawerCoversScreen]);
+
   const order = detentOrder(focused);
-  const minHeight = detentHeight(order[0], vh);
-  const height = dragHeight ?? detentHeight(detent, vh);
+  const minHeight = detentHeight(order[0], vh, fullPx);
+  const height = dragHeight ?? detentHeight(detent, vh, fullPx);
 
   const onTouchStart = (event: TouchEvent) => {
-    const startHeight = containerRef.current?.offsetHeight ?? detentHeight(detent, vh);
+    const startHeight = containerRef.current?.offsetHeight ?? detentHeight(detent, vh, fullPx);
     dragStart.current = { y: event.touches[0].clientY, h: startHeight };
     dragHeightRef.current = startHeight;
     setDragHeight(startHeight);
@@ -129,7 +171,7 @@ export function MobileDrawer() {
     const dy = event.changedTouches[0].clientY - start.y;
     if (Math.abs(dy) < TAP_SLOP_PX) return; // a tap — let the grip's onClick handle it
     event.preventDefault(); // suppress the synthesized tap-toggle after a real swipe
-    setDetent(nearestDetent(dragHeightRef.current, order, vh));
+    setDetent(nearestDetent(dragHeightRef.current, order, vh, fullPx));
   };
 
   const dragHandlers = { onTouchStart, onTouchMove, onTouchEnd };
@@ -142,6 +184,7 @@ export function MobileDrawer() {
       data-testid="mobile-drawer"
     >
       <button
+        ref={gripRef}
         type="button"
         className="mdrawer__grip"
         aria-label={detent === "list" ? "Collapse panel" : "Expand panel"}
@@ -165,7 +208,11 @@ export function MobileDrawer() {
             }}
           />
         ) : detent === "full" ? (
-          <PropertiesPanel />
+          // No inner scroll: the sheet is sized to this content (see the measure effect),
+          // and the drag handlers make a swipe here move the whole sheet to a detent.
+          <div className="mdrawer__full" ref={fullRef} {...dragHandlers}>
+            <PropertiesPanel />
+          </div>
         ) : detent === "minimized" && scene ? (
           <div className="mdrawer__mini" {...dragHandlers}>
             <span className="mdrawer__mini-title">{scene.siteName ?? "Impact site"}</span>
@@ -180,8 +227,17 @@ export function MobileDrawer() {
             }}
             {...dragHandlers}
           >
-            <span className="mdrawer__peek-title">Deep Scatter</span>
-            <span className="mdrawer__peek-hint">Search impact sites — swipe up</span>
+            <img
+              className="mdrawer__peek-logo"
+              src="/brand/logo-light.png"
+              alt=""
+              width={34}
+              height={34}
+            />
+            <span className="mdrawer__peek-text">
+              <span className="mdrawer__peek-title">Deep Scatter</span>
+              <span className="mdrawer__peek-hint">Search impact sites — swipe up</span>
+            </span>
           </button>
         )}
       </div>

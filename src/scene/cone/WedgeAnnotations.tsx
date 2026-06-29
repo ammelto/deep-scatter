@@ -297,7 +297,7 @@ export function WedgeAnnotations({
 const TOOLTIP_STYLE: React.CSSProperties = {
   width: "180px",
   padding: "6px 8px",
-  borderRadius: "6px",
+  borderRadius: "3px",
   border: "1px solid",
   background: "rgba(5, 6, 15, 0.92)",
   color: "#e8eaf0",
