@@ -14,8 +14,11 @@ never take the page down.
 ``inference_timeout_seconds``) to keep the event loop free. Two caches matter, and the
 distinction is the whole point: the connected ``Client`` is reused across calls (building
 one does a full handshake with the Space — far too slow to repeat per request), and only
-*successful* lookups are memoised per name. Transport failures are **never** cached, so a
-single cold-start hiccup can't permanently poison a site — the next request retries.
+*successful* lookups are memoised per ``(name, mass_g, lat, lng)`` — the full argument
+tuple forwarded to ``/predict_site`` (for sites without a parquet cone, mass and pose
+change the synthesized cone and therefore the field). Transport failures are **never**
+cached, so a single cold-start hiccup can't permanently poison a site — the next request
+retries.
 """
 
 from __future__ import annotations
@@ -35,14 +38,20 @@ logger = logging.getLogger(__name__)
 _client_lock = threading.Lock()
 _client = None
 
-# Per-name memo of resolved payloads — well-formed outcomes only (a found heatmap or an
-# honest ``found: false`` miss). Deterministic for a given checkpoint, so a hit is
-# permanent; transport failures and odd/partial payloads stay out, so one bad response
-# can't poison a site forever.
-_result_cache: dict[str, dict] = {}
+# Memo of resolved payloads keyed by the full inference inputs — well-formed outcomes
+# only (a found heatmap or an honest ``found: false`` miss). Name alone is not enough:
+# 'Found' sites without a parquet cone synthesize their cone from mass + pose. Transport
+# failures and odd/partial payloads stay out, so one bad response can't poison a site.
+_result_cache: dict[tuple[str, float, float, float], dict] = {}
 
 # One-shot guard so an unconfigured Space logs once, not per request.
 _warned_no_url = False
+
+
+def _cache_key(name: str, mass_g: float, lat: float, lng: float) -> tuple[str, float, float, float]:
+    """Stable cache key for one inference call — all four args forwarded to the Space."""
+
+    return (name, round(mass_g, 3), round(lat, 6), round(lng, 6))
 
 
 def _is_cacheable(result: dict) -> bool:
@@ -81,12 +90,13 @@ def _predict_blocking(name: str, mass_g: float, lat: float, lng: float) -> dict 
 
     ``mass_g``/``lat``/``lng`` let the engine synthesize a wide cone for a 'Found' site
     with no parquet cone (ignored for known observed falls). Returns the parsed payload
-    (memoised by name on success — the inputs are deterministic per site), or ``None`` on
-    any transport/shape error — **without** caching the failure, and dropping the shared
-    client so a broken connection is rebuilt next time.
+    (memoised by the full input tuple on success), or ``None`` on any transport/shape
+    error — **without** caching the failure, and dropping the shared client so a broken
+    connection is rebuilt next time.
     """
 
-    cached = _result_cache.get(name)
+    key = _cache_key(name, mass_g, lat, lng)
+    cached = _result_cache.get(key)
     if cached is not None:
         return cached
 
@@ -103,7 +113,7 @@ def _predict_blocking(name: str, mass_g: float, lat: float, lng: float) -> dict 
         return None
 
     if _is_cacheable(result):
-        _result_cache[name] = result  # deterministic outcome — safe to keep
+        _result_cache[key] = result
     else:
         # A partial/odd payload (e.g. a cold-start blip): don't memoise it, so we retry.
         logger.warning(
